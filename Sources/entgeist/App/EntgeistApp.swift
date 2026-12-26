@@ -108,7 +108,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     }
   }
 
-  /// Links the app's binary into /usr/local/bin, so the app from the zip gets
+  /// Links the app's binary into /usr/local/bin, so the app from the disk image gets
   /// the entgeist command the installer and Homebrew give. Asks first, and
   /// never replaces a file there that isn't a link.
   static func installCommandLineTool() {

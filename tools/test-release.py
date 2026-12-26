@@ -16,7 +16,7 @@ import tempfile
 import unittest
 
 TOOL = Path(__file__).resolve().with_name("release.py")
-ARCHIVES = ["entgeist-darwin-arm64.tar.gz", "entgeist.zip"]
+IMAGE = "entgeist.dmg"
 GH = '''#!/usr/bin/env python3
 import json, os, pathlib, shutil, sys
 store = pathlib.Path(os.environ["GH_STORE"])
@@ -89,10 +89,9 @@ class ReleaseTests(unittest.TestCase):
         self.git("push", "-q", "origin", "main")
 
     def build(self, content):
-        for name in ARCHIVES:
-            data = f"{content} {name}".encode()
-            (self.artifacts / name).write_bytes(data)
-            (self.artifacts / f"{name}.sha256").write_text(f"{hashlib.sha256(data).hexdigest()}  {name}\n")
+        data = content.encode()
+        (self.artifacts / IMAGE).write_bytes(data)
+        (self.artifacts / f"{IMAGE}.sha256").write_text(f"{hashlib.sha256(data).hexdigest()}  {IMAGE}\n")
 
     def release(self, *arguments, **env):
         return subprocess.run([sys.executable, "-B", "tools/release.py", *arguments], cwd=self.work,
@@ -157,20 +156,20 @@ class ReleaseTests(unittest.TestCase):
         self.assertEqual(self.git("ls-remote", "--tags", "origin"), "")
 
     def test_a_wrong_checksum_or_a_missing_file_is_refused_before_the_tag(self):
-        (self.artifacts / ARCHIVES[0]).write_bytes(b"changed")
+        (self.artifacts / IMAGE).write_bytes(b"changed")
         self.refused(self.publish(), "does not match its checksum")
-        (self.artifacts / ARCHIVES[0]).unlink()
+        (self.artifacts / IMAGE).unlink()
         self.refused(self.publish(), "must hold exactly")
         self.assertEqual(self.git("ls-remote", "--tags", "origin"), "")
 
     def test_a_damaged_upload_stays_a_draft_and_the_next_run_corrects_it(self):
-        self.refused(self.publish(GH_DAMAGE=ARCHIVES[1]), "does not match its checksum")
+        self.refused(self.publish(GH_DAMAGE=IMAGE), "does not match its checksum")
         self.assertTrue(self.state()["isDraft"])
         self.build("second build")
         result = self.publish()
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertFalse(self.state()["isDraft"])
-        self.assertEqual((self.store / "v2.0.0/files" / ARCHIVES[1]).read_bytes(), (self.artifacts / ARCHIVES[1]).read_bytes())
+        self.assertEqual((self.store / "v2.0.0/files" / IMAGE).read_bytes(), (self.artifacts / IMAGE).read_bytes())
 
 
 if __name__ == "__main__":

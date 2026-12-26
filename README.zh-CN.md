@@ -7,16 +7,16 @@ entgeist 基于 Om Lahore 的 [RemoveMacAI](https://github.com/omlahore/RemoveMa
 关闭 Mac 上的 Apple Intelligence，并删除它下载的模型。每项更改在执行前都会先列给你看。设置可以恢复。清理储存空间时，快照和不可用的模拟器会立即删除，不会移到废纸篓。应用免费、开源，界面支持简体中文。
 
 <p align="center">
-  <a href="https://github.com/bj-data-eng/entgeist/releases/latest/download/entgeist.zip"><img src="docs/download.svg" alt="下载 Mac 版" width="236" height="56"></a>
+  <a href="https://github.com/bj-data-eng/entgeist/releases/latest/download/entgeist.dmg"><img src="docs/download.svg" alt="下载 Mac 版" width="236" height="56"></a>
 </p>
 
 ## 安装
 
 ### 应用
 
-从[最新版本](https://github.com/bj-data-eng/entgeist/releases/latest)下载 `entgeist.zip`，解压后把 entgeist 拖到“应用程序”。应用只有临时签名，没有经过 Apple 公证，所以 macOS 会阻止用浏览器下载的副本。请在“系统设置” › “隐私与安全性”中点击“仍要打开”。
+从[最新版本](https://github.com/bj-data-eng/entgeist/releases/latest)下载 `entgeist.dmg`，打开后把 entgeist 拖到“应用程序”。应用只有临时签名，没有经过 Apple 公证，所以 macOS 会阻止用浏览器下载的副本。请在“系统设置” › “隐私与安全性”中点击“仍要打开”。
 
-也可以在“终端”里运行下面这行，它会下载最新版本、核对 SHA-256 校验和并打开应用。如果你的网络连不上 raw.githubusercontent.com，请改用上面的 zip。
+也可以在“终端”里运行下面这行，它会下载最新版本、核对 SHA-256 校验和并打开应用。如果你的网络连不上 raw.githubusercontent.com，请改用上面的 dmg。
 
 ```sh
 curl -fsSL https://raw.githubusercontent.com/bj-data-eng/entgeist/main/install.sh | bash -s app

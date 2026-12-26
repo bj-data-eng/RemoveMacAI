@@ -17,13 +17,13 @@ import re
 import subprocess
 import sys
 import tempfile
+import time
 
 ROOT = Path(__file__).resolve().parents[1]
 REPOSITORY = "bj-data-eng/entgeist"
 VERSION_FILE = "Sources/entgeist/Commands.swift"
-CLI = "entgeist-darwin-arm64.tar.gz"
-APP = "entgeist.zip"
-ASSETS = [CLI, CLI + ".sha256", APP, APP + ".sha256"]
+IMAGE = "entgeist.dmg"
+ASSETS = [IMAGE, IMAGE + ".sha256"]
 
 
 class ReleaseError(Exception):
@@ -82,31 +82,29 @@ def digest(path):
 
 def package(output):
     app = ROOT / ".build/entgeist.app"
-    binary = app / "Contents/MacOS/entgeist"
-    built, version = run(str(binary), "--version"), committed_version()
+    built, version = run(str(app / "Contents/MacOS/entgeist"), "--version"), committed_version()
     if built != version:
         raise ReleaseError(f"the app is version {built}, and the commit sets {version}")
+    run("codesign", "--verify", "--strict", str(app))
     output.mkdir(parents=True)
     with tempfile.TemporaryDirectory() as directory:
-        stage = Path(directory)
-        run("cp", str(binary), str(stage / "entgeist"))
-        # Outside the bundle, the bundle's signature is not valid.
-        run("codesign", "--force", "--sign", "-", str(stage / "entgeist"))
-        run("codesign", "--verify", "--strict", str(stage / "entgeist"))
-        run("cp", "LICENSE", "THIRD-PARTY-NOTICES.md", directory)
-        run("/usr/bin/env", "COPYFILE_DISABLE=1", "tar", "-czf", str(output / CLI), "-C", directory,
-            "entgeist", "LICENSE", "THIRD-PARTY-NOTICES.md")
-    run("ditto", "-c", "-k", "--keepParent", str(app), str(output / APP))
-    for name in (CLI, APP):
-        (output / (name + ".sha256")).write_text(f"{digest(output / name)}  {name}\n")
+        run("ditto", str(app), f"{directory}/entgeist.app")
+        Path(directory, "Applications").symlink_to("/Applications")
+        create = ("hdiutil", "create", "-volname", "entgeist", "-srcfolder", directory, "-format", "UDZO",
+                  "-ov", "-quiet", str(output / IMAGE))
+        # macOS can hold a new image for a moment, and hdiutil then reports it as busy.
+        if attempt(*create).returncode:
+            time.sleep(5)
+            run(*create)
+    run("hdiutil", "verify", "-quiet", str(output / IMAGE))
+    (output / (IMAGE + ".sha256")).write_text(f"{digest(output / IMAGE)}  {IMAGE}\n")
 
 
 def check_assets(folder):
     if sorted(path.name for path in folder.iterdir()) != sorted(ASSETS):
         raise ReleaseError(f"{folder} must hold exactly: {', '.join(ASSETS)}")
-    for name in (CLI, APP):
-        if (folder / (name + ".sha256")).read_text() != f"{digest(folder / name)}  {name}\n":
-            raise ReleaseError(f"{name} does not match its checksum")
+    if (folder / (IMAGE + ".sha256")).read_text() != f"{digest(folder / IMAGE)}  {IMAGE}\n":
+        raise ReleaseError(f"{IMAGE} does not match its checksum")
 
 
 def view(tag):
