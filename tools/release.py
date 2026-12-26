@@ -80,6 +80,20 @@ def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+def make_image(app, image):
+    """A disk image with the app and a shortcut to Applications."""
+    with tempfile.TemporaryDirectory() as directory:
+        run("ditto", str(app), f"{directory}/entgeist.app")
+        Path(directory, "Applications").symlink_to("/Applications")
+        create = ("hdiutil", "create", "-volname", "entgeist", "-srcfolder", directory, "-format", "UDZO",
+                  "-ov", "-quiet", str(image))
+        # macOS can hold a new image for a moment, and hdiutil then reports it as busy.
+        if attempt(*create).returncode:
+            time.sleep(5)
+            run(*create)
+    run("hdiutil", "verify", "-quiet", str(image))
+
+
 def package(output):
     app = ROOT / ".build/entgeist.app"
     built, version = run(str(app / "Contents/MacOS/entgeist"), "--version"), committed_version()
@@ -87,16 +101,7 @@ def package(output):
         raise ReleaseError(f"the app is version {built}, and the commit sets {version}")
     run("codesign", "--verify", "--strict", str(app))
     output.mkdir(parents=True)
-    with tempfile.TemporaryDirectory() as directory:
-        run("ditto", str(app), f"{directory}/entgeist.app")
-        Path(directory, "Applications").symlink_to("/Applications")
-        create = ("hdiutil", "create", "-volname", "entgeist", "-srcfolder", directory, "-format", "UDZO",
-                  "-ov", "-quiet", str(output / IMAGE))
-        # macOS can hold a new image for a moment, and hdiutil then reports it as busy.
-        if attempt(*create).returncode:
-            time.sleep(5)
-            run(*create)
-    run("hdiutil", "verify", "-quiet", str(output / IMAGE))
+    make_image(app, output / IMAGE)
     (output / (IMAGE + ".sha256")).write_text(f"{digest(output / IMAGE)}  {IMAGE}\n")
 
 

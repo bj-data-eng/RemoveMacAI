@@ -135,7 +135,10 @@ codesign --verify --strict "$tmp/entgeist.app"
 # Outside the app, the same program is the command. The signature of the app is
 # not valid for it there.
 cp "$tmp/entgeist.app/Contents/MacOS/entgeist" "$tmp/entgeist"
-codesign --force --sign - "$tmp/entgeist" 2>/dev/null
+if ! codesign --force --sign - "$tmp/entgeist" 2> "$tmp/codesign.log"; then
+  cat "$tmp/codesign.log" >&2
+  exit 1
+fi
 
 export ENTGEIST_UNDO="$self -s revert"
 if (exec < /dev/tty) 2>/dev/null; then
