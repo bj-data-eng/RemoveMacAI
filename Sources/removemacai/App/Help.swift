@@ -119,7 +119,7 @@ struct SafetyCard: View {
         }
       }
       HStack(spacing: 18) {
-        Button("Read the code on GitHub") { openURL(URL(string: "https://github.com/omlahore/RemoveMacAI")!) }
+        Button("Read the code on GitHub") { openURL(URL(string: "https://github.com/bj-data-eng/RemoveMacAI")!) }
         Button("How RemoveMacAI works") { showWelcome() }
       }
       .buttonStyle(RoseLinkStyle())

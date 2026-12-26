@@ -29,7 +29,6 @@ body:
       label: How you installed it
       options:
         - Downloaded the app (RemoveMacAI.zip)
-        - Homebrew
         - One-line installer
         - Built from source
     validations:

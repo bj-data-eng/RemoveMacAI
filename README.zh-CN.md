@@ -1,29 +1,31 @@
 # RemoveMacAI
 
+这是 [Om Lahore 的 RemoveMacAI](https://github.com/omlahore/RemoveMacAI) 的修改版。所有功能都不需要许可证密钥。两个项目分别发布。
+
 [English](README.md) | 简体中文
 
 关闭 Mac 上的 Apple Intelligence，并删除它下载的模型。每项更改在执行前都会先列给你看。设置可以恢复。清理储存空间时，快照和不可用的模拟器会立即删除，不会移到废纸篓。应用免费、开源，界面支持简体中文。
 
 <p align="center">
-  <a href="https://github.com/omlahore/RemoveMacAI/releases/latest/download/RemoveMacAI.zip"><img src="docs/download.svg" alt="下载 Mac 版" width="236" height="56"></a>
+  <a href="https://github.com/bj-data-eng/RemoveMacAI/releases/latest/download/RemoveMacAI.zip"><img src="docs/download.svg" alt="下载 Mac 版" width="236" height="56"></a>
 </p>
 
 ## 安装
 
 ### 应用
 
-从[最新版本](https://github.com/omlahore/RemoveMacAI/releases/latest)下载 `RemoveMacAI.zip`，解压后把 RemoveMacAI 拖到“应用程序”。应用已经过 Apple 公证，第一次打开时点击一次“打开”即可。
+从[最新版本](https://github.com/bj-data-eng/RemoveMacAI/releases/latest)下载 `RemoveMacAI.zip`，解压后把 RemoveMacAI 拖到“应用程序”。应用只有临时签名，没有经过 Apple 公证，所以 macOS 会阻止用浏览器下载的副本。请在“系统设置” › “隐私与安全性”中点击“仍要打开”。
 
 也可以在“终端”里运行下面这行，它会下载最新版本、核对 SHA-256 校验和并打开应用。如果你的网络连不上 raw.githubusercontent.com，请改用上面的 zip。
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/omlahore/RemoveMacAI/main/install.sh | bash -s app
+curl -fsSL https://raw.githubusercontent.com/bj-data-eng/RemoveMacAI/main/install.sh | bash -s app
 ```
 
 ### 命令行
 
 ```sh
-brew install omlahore/tap/removemacai
+curl -fsSL https://raw.githubusercontent.com/bj-data-eng/RemoveMacAI/main/install.sh | bash
 ```
 
 ## 使用
@@ -78,6 +80,6 @@ removemacai maintenance clean on
 
 ## 卸载
 
-在应用中点击“全部撤销”，或运行 `removemacai revert`，然后删除应用，或运行 `brew uninstall removemacai`。
+在应用中点击“全部撤销”，或运行 `removemacai revert`，然后删除应用。
 
-更多内容（完整功能列表、MDM 部署、iPhone 和 iPad 描述文件、工作原理）请看[英文说明](README.md)。遇到问题可以在 [Issues](https://github.com/omlahore/RemoveMacAI/issues) 里用中文反馈。
+更多内容（完整功能列表、MDM 部署、iPhone 和 iPad 描述文件、工作原理）请看[英文说明](README.md)。遇到问题可以在 [Issues](https://github.com/bj-data-eng/RemoveMacAI/issues) 里用中文反馈。
