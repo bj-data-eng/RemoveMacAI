@@ -1,5 +1,5 @@
 name: Bug report
-description: Something RemoveMacAI did, or didn't do, on your Mac
+description: Something entgeist did, or didn't do, on your Mac
 body:
   - type: textarea
     id: what
@@ -11,8 +11,8 @@ body:
   - type: textarea
     id: status
     attributes:
-      label: Output of removemacai status
-      description: If you installed the app, run `/Applications/RemoveMacAI.app/Contents/MacOS/RemoveMacAI status` in Terminal.
+      label: Output of entgeist status
+      description: If you installed the app, run `/Applications/entgeist.app/Contents/MacOS/entgeist status` in Terminal.
       render: text
     validations:
       required: true
@@ -28,8 +28,7 @@ body:
     attributes:
       label: How you installed it
       options:
-        - Downloaded the app (RemoveMacAI.zip)
-        - Homebrew
+        - Downloaded the app (entgeist.zip)
         - One-line installer
         - Built from source
     validations:
