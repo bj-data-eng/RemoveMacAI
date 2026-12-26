@@ -16,7 +16,7 @@ English | [简体中文](README.zh-CN.md)
 The app starts with Apple Intelligence alone. More tools stop analytics and ads, quiet pop-ups, switch off the background updaters of other apps, and get disk space back. You see every change before it happens, and settings can be restored. Storage cleanup deletes snapshots and unavailable simulators right away.
 
 <p align="center">
-  <a href="https://github.com/bj-data-eng/entgeist/releases/latest/download/entgeist.zip"><img src="docs/download.svg" alt="Download for Mac" width="236" height="56"></a>
+  <a href="https://github.com/bj-data-eng/entgeist/releases/latest/download/entgeist.dmg"><img src="docs/download.svg" alt="Download for Mac" width="236" height="56"></a>
 </p>
 
 ## Maintenance
@@ -48,7 +48,7 @@ curl -fsSL https://raw.githubusercontent.com/bj-data-eng/entgeist/main/install.s
 
 It downloads the latest release, checks its SHA-256 checksum and code signature, puts entgeist in Applications and opens it. Set `ENTGEIST_DEST` to install in another folder. Set `ENTGEIST_URL` to use another release folder, including a `file://` URL.
 
-To download it yourself instead, get `entgeist.zip` from the [latest release](https://github.com/bj-data-eng/entgeist/releases/latest), unzip it and drag entgeist to Applications. Releases have an ad hoc signature and no Apple notarization, so macOS blocks a copy that a browser downloaded. To open it, go to System Settings > Privacy & Security and click Open Anyway.
+To download it yourself instead, get `entgeist.dmg` from the [latest release](https://github.com/bj-data-eng/entgeist/releases/latest), open it and drag entgeist to Applications. Releases have an ad hoc signature and no Apple notarization, so macOS blocks a copy that a browser downloaded. To open it, go to System Settings > Privacy & Security and click Open Anyway.
 
 After an update, macOS can ask for Full Disk Access again, because each release has a new signature.
 
