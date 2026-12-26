@@ -12,7 +12,6 @@
 "Turn Off" = "Desativar";
 "Customize" = "Personalizar";
 "Clean Up" = "Limpeza";
-"%lld of %lld" = "%1$lld de %2$lld";
 "1 change ready" = "1 alteração pronta";
 "Nothing has changed yet. You'll see the full list first." = "Nada mudou ainda. Você verá a lista completa primeiro.";
 "Discard" = "Descartar";
@@ -66,7 +65,6 @@
 
 "Choose What to Turn Off" = "Escolher o que desativar";
 "You'll see every change first." = "Você verá cada alteração primeiro.";
-"Turn off Apple Intelligence" = "Desativar o Apple Intelligence";
 "Switches off the features below, deletes their models and stops macOS downloading them again. Turn it back on any time and macOS re-downloads what it needs." = "Desativa os recursos abaixo, apaga os modelos deles e impede o macOS de baixá-los de novo. Reative quando quiser e o macOS baixa outra vez o que precisar.";
 "Keep anything you use" = "Mantenha o que você usa";
 "Switch on to keep" = "Ativar para manter";
@@ -80,9 +78,6 @@
 "Managed by another profile on this Mac." = "Gerenciado por outro perfil neste Mac.";
 "Needs macOS %lld.%lld or newer." = "Precisa do macOS %1$lld.%2$lld ou mais recente.";
 "Partly applied. It stays as it is unless you switch it." = "Aplicado em parte. Fica como está até você mudar.";
-"Select All" = "Selecionar tudo";
-"Select Recommended" = "Selecionar os recomendados";
-"Deselect All" = "Desmarcar tudo";
 "Select" = "Selecionar";
 "No background items from other apps." = "Nenhum item em segundo plano de outros apps.";
 "All users" = "Todos os usuários";
@@ -278,7 +273,7 @@
 "Hides widgets on the desktop, including in Stage Manager." = "Oculta widgets na mesa, inclusive no Organizador Visual.";
 "Turn off the play, pause and skip keys" = "Desativar as teclas de reproduzir, pausar e pular";
 "Turns off the service behind the media keys, so the play key can't open Music." = "Desativa o serviço por trás das teclas de mídia, para a tecla de reproduzir não poder abrir o Música.";
-"The keys stop working in every app, including VLC and Spotify. To keep them and only stop Music opening, use Stop Music from opening instead." = "As teclas param de funcionar em todos os apps, inclusive VLC e Spotify. Para mantê-las e só impedir o Música de abrir, use Impedir o Música de abrir.";
+"The keys stop working in every app, including VLC and Spotify. To keep them and only stop Music opening, switch off “Music app can open” instead." = "As teclas param de funcionar em todos os apps, incluindo VLC e Spotify. Para mantê-las e só impedir que o Música abra, desative “O app Música pode abrir”.";
 "Stop Music from opening, even by hand" = "Impedir o Música de abrir, mesmo manualmente";
 "Disables Music's application launch entry, so an AirPod press no longer opens it. No background helper or configuration profile is installed." = "Desativa a entrada de abertura do Música, para um toque nos AirPods não abri-lo mais. Nenhum auxiliar em segundo plano nem perfil de configuração é instalado.";
 "Music won't open at all, not even when you click it, until you undo this. Reapply after a macOS update replaces Music's files." = "O Música não abre de jeito nenhum, nem quando você clica, até desfazer isto. Aplique de novo depois que uma atualização do macOS substituir os arquivos do Música.";
@@ -542,7 +537,6 @@
 "Open Storage" = "Abrir armazenamento";
 "Turn It Off…" = "Desativar…";
 "AI models removed. Downloads blocked." = "Modelos de IA removidos. Downloads bloqueados.";
-"Each switch selects the action beside it. Review changes before applying them." = "Cada opção seleciona a ação ao lado. Revise as alterações antes de aplicá-las.";
 "Choose what to remove" = "Escolha o que remover";
 "Moves to Trash" = "Move para o Lixo";
 "Deletes immediately" = "Exclui imediatamente";
@@ -572,3 +566,40 @@
 "Undo restores settings" = "Desfazer restaura os ajustes";
 
 "The code is public on GitHub." = "O código é público no GitHub.";
+
+/* Switches: named after the feature, on while the feature is on */
+"Mac Analytics" = "Análise do Mac";
+"Personalized ads" = "Anúncios personalizados";
+"Improve Siri and Dictation" = "“Melhorar Siri e Ditado”";
+"Improve Search" = "“Melhorar Busca”";
+"Spotlight internet results" = "Resultados da internet do Spotlight";
+"Look Up suggestions" = "Sugestões de Consultar";
+"Safari search suggestions" = "Sugestões de busca do Safari";
+"Game Center" = "Game Center";
+"Click the wallpaper to show the desktop" = "Clique no papel de parede para mostrar a mesa";
+"Desktop widgets" = "Widgets da mesa";
+"Play, pause and skip keys" = "Teclas de reproduzir, pausar e pular";
+"Music app can open" = "O app Música pode abrir";
+"iPhone Mirroring" = "Espelhamento do iPhone";
+"Apple Music in the Music app" = "Apple Music no app Música";
+"Book Store" = "Book Store";
+"Unused Apple apps in the Dock" = "Apps da Apple sem uso no Dock";
+"Extension change warning" = "Aviso de mudança de extensão";
+".DS_Store files on network drives" = "Arquivos .DS_Store em unidades de rede";
+"Recent apps in the Dock" = "Apps recentes no Dock";
+"Dock auto-hide delay" = "Espera para ocultar o Dock";
+"Bouncing Dock icons" = "Salto dos ícones do Dock";
+"Window opening animations" = "Animações de abertura de janelas";
+"Gaps between tiled windows" = "Espaços entre janelas lado a lado";
+"Shadows in window screenshots" = "Sombras em capturas de janelas";
+"Autocorrect" = "Autocorreção";
+"Smart quotes and dashes" = "Aspas e travessões inteligentes";
+"Period on double space" = "Ponto no espaço duplo";
+"Automatic capitals" = "Maiúsculas automáticas";
+"When off: %@" = "Se desativado: %@";
+"Choose Every Change" = "Escolher todas as alterações";
+"Choose Recommended Changes" = "Escolher as alterações recomendadas";
+"Choose No Changes" = "Não escolher alterações";
+"A switch is on while the feature is on. Review changes before applying them." = "Uma opção fica ativada enquanto o recurso está ativado. Revise as alterações antes de aplicá-las.";
+"%lld changed" = "%lld alterados";
+"%lld of %lld" = "%1$lld de %2$lld";

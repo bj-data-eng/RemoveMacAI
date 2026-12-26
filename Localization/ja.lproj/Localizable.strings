@@ -10,7 +10,6 @@
 "Turn Off" = "オフにする";
 "Customize" = "カスタマイズ";
 "Clean Up" = "クリーンアップ";
-"%lld of %lld" = "%1$lld / %2$lld";
 "1 change ready" = "変更1件の準備ができました";
 "Nothing has changed yet. You'll see the full list first." = "まだ何も変更されていません。最初に全リストが表示されます。";
 "Discard" = "破棄";
@@ -64,7 +63,6 @@
 
 "Choose What to Turn Off" = "オフにする項目を選ぶ";
 "You'll see every change first." = "まずすべての変更が表示されます。";
-"Turn off Apple Intelligence" = "Apple Intelligenceをオフにする";
 "Switches off the features below, deletes their models and stops macOS downloading them again. Turn it back on any time and macOS re-downloads what it needs." = "以下の機能をオフにし、モデルを削除して、macOSが再ダウンロードしないようにします。いつでもオンに戻せば、macOSが必要なものを再ダウンロードします。";
 "Keep anything you use" = "使うものは残せます";
 "Switch on to keep" = "残すにはオンにします";
@@ -78,9 +76,6 @@
 "Managed by another profile on this Mac." = "このMac上の別のプロファイルが管理しています。";
 "Needs macOS %lld.%lld or newer." = "macOS %1$lld.%2$lld以降が必要です。";
 "Partly applied. It stays as it is unless you switch it." = "部分的に適用済みです。切り替えない限り現状のままです。";
-"Select All" = "すべて選択";
-"Select Recommended" = "推奨を選択";
-"Deselect All" = "すべて選択解除";
 "Select" = "選択";
 "No background items from other apps." = "ほかのアプリのバックグラウンド項目はありません。";
 "All users" = "すべてのユーザ";
@@ -276,7 +271,7 @@
 "Hides widgets on the desktop, including in Stage Manager." = "デスクトップのウィジェットを隠します。ステージマネージャでも同様です。";
 "Turn off the play, pause and skip keys" = "再生、一時停止、スキップのキーをオフにする";
 "Turns off the service behind the media keys, so the play key can't open Music." = "メディアキーの背後にあるサービスをオフにし、再生キーでミュージックが開かないようにします。";
-"The keys stop working in every app, including VLC and Spotify. To keep them and only stop Music opening, use Stop Music from opening instead." = "このキーはVLCやSpotifyを含むすべてのアプリで動作しなくなります。キーを残してミュージックが開くことだけを止めたい場合は、代わりに「ミュージックの起動を止める」を使ってください。";
+"The keys stop working in every app, including VLC and Spotify. To keep them and only stop Music opening, switch off “Music app can open” instead." = "VLCやSpotifyを含むすべてのアプリでキーが使えなくなります。キーを残してミュージックが開くのだけを止めるには、代わりに「ミュージックアプリを開ける」をオフにしてください。";
 "Stop Music from opening, even by hand" = "手動でもミュージックを開けないようにする";
 "Disables Music's application launch entry, so an AirPod press no longer opens it. No background helper or configuration profile is installed." = "ミュージックの起動登録を無効化し、AirPodsを押しても開かないようにします。バックグラウンドヘルパーも構成プロファイルもインストールしません。";
 "Music won't open at all, not even when you click it, until you undo this. Reapply after a macOS update replaces Music's files." = "取り消すまで、ミュージックはクリックしてもまったく開けなくなります。macOSの更新がミュージックのファイルを置き換えたら、もう一度適用してください。";
@@ -541,7 +536,6 @@
 "Open Storage" = "ストレージを開く";
 "Turn It Off…" = "オフにする…";
 "AI models removed. Downloads blocked." = "AIモデルを削除済み。ダウンロードをブロック中。";
-"Each switch selects the action beside it. Review changes before applying them." = "各スイッチで横にある操作を選びます。適用前に変更を確認してください。";
 "Choose what to remove" = "削除する項目を選ぶ";
 "Moves to Trash" = "ゴミ箱に移動";
 "Deletes immediately" = "すぐに削除";
@@ -571,3 +565,40 @@
 "Undo restores settings" = "元に戻すと設定が復元されます";
 
 "The code is public on GitHub." = "コードはGitHubで公開されています。";
+
+/* Switches: named after the feature, on while the feature is on */
+"Mac Analytics" = "Macの分析";
+"Personalized ads" = "パーソナライズされた広告";
+"Improve Siri and Dictation" = "「Siriとディクテーションを改善」";
+"Improve Search" = "「検索を改善」";
+"Spotlight internet results" = "Spotlightのインターネット検索結果";
+"Look Up suggestions" = "「調べる」の候補";
+"Safari search suggestions" = "Safariの検索候補";
+"Game Center" = "Game Center";
+"Click the wallpaper to show the desktop" = "壁紙をクリックしてデスクトップを表示";
+"Desktop widgets" = "デスクトップのウィジェット";
+"Play, pause and skip keys" = "再生、一時停止、スキップのキー";
+"Music app can open" = "ミュージックアプリを開ける";
+"iPhone Mirroring" = "iPhoneミラーリング";
+"Apple Music in the Music app" = "ミュージックアプリのApple Music";
+"Book Store" = "ブックストア";
+"Unused Apple apps in the Dock" = "Dockにある使っていないAppleアプリ";
+"Extension change warning" = "拡張子変更の警告";
+".DS_Store files on network drives" = "ネットワークドライブの.DS_Storeファイル";
+"Recent apps in the Dock" = "Dockの最近使ったアプリ";
+"Dock auto-hide delay" = "Dockの自動表示の遅延";
+"Bouncing Dock icons" = "Dockのアイコンのバウンド";
+"Window opening animations" = "ウインドウを開くアニメーション";
+"Gaps between tiled windows" = "タイル表示のウインドウ間の隙間";
+"Shadows in window screenshots" = "ウインドウスクリーンショットの影";
+"Autocorrect" = "自動校正";
+"Smart quotes and dashes" = "スマート引用符とダッシュ";
+"Period on double space" = "スペース2回でピリオド";
+"Automatic capitals" = "自動大文字";
+"When off: %@" = "オフのとき: %@";
+"Choose Every Change" = "すべての変更を選ぶ";
+"Choose Recommended Changes" = "推奨の変更を選ぶ";
+"Choose No Changes" = "変更を選ばない";
+"A switch is on while the feature is on. Review changes before applying them." = "機能がオンの間、スイッチもオンになります。適用前に変更を確認してください。";
+"%lld changed" = "%lld件変更";
+"%lld of %lld" = "%1$lld / %2$lld";

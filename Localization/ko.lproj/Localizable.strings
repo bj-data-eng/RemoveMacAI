@@ -12,7 +12,6 @@
 "Turn Off" = "끄기";
 "Customize" = "사용자화";
 "Clean Up" = "정리";
-"%lld of %lld" = "%1$lld/%2$lld";
 "1 change ready" = "변경 1건이 준비됨";
 "Nothing has changed yet. You'll see the full list first." = "아직 바뀐 것이 없습니다. 전체 목록이 먼저 표시됩니다.";
 "Discard" = "버리기";
@@ -66,7 +65,6 @@
 
 "Choose What to Turn Off" = "끌 항목 선택";
 "You'll see every change first." = "모든 변경 사항을 먼저 보게 됩니다.";
-"Turn off Apple Intelligence" = "Apple Intelligence 끄기";
 "Switches off the features below, deletes their models and stops macOS downloading them again. Turn it back on any time and macOS re-downloads what it needs." = "아래 기능을 끄고 해당 모델을 삭제한 뒤 macOS가 다시 다운로드하지 못하게 합니다. 언제든 다시 켜면 macOS가 필요한 것을 다시 받습니다.";
 "Keep anything you use" = "쓰는 것은 유지";
 "Switch on to keep" = "켜서 유지";
@@ -80,9 +78,6 @@
 "Managed by another profile on this Mac." = "이 Mac의 다른 프로파일이 관리합니다.";
 "Needs macOS %lld.%lld or newer." = "macOS %1$lld.%2$lld 이상이 필요합니다.";
 "Partly applied. It stays as it is unless you switch it." = "일부만 적용되었습니다. 전환하기 전까지 그대로 둡니다.";
-"Select All" = "모두 선택";
-"Select Recommended" = "권장 항목 선택";
-"Deselect All" = "모두 선택 해제";
 "Select" = "선택";
 "No background items from other apps." = "다른 앱의 백그라운드 항목이 없습니다.";
 "All users" = "모든 사용자";
@@ -278,7 +273,7 @@
 "Hides widgets on the desktop, including in Stage Manager." = "스테이지 매니저를 포함해 데스크탑의 위젯을 가립니다.";
 "Turn off the play, pause and skip keys" = "재생, 일시 정지, 건너뛰기 키 끄기";
 "Turns off the service behind the media keys, so the play key can't open Music." = "미디어 키 뒤의 서비스를 꺼서 재생 키가 음악을 열지 못하게 합니다.";
-"The keys stop working in every app, including VLC and Spotify. To keep them and only stop Music opening, use Stop Music from opening instead." = "VLC와 Spotify를 포함한 모든 앱에서 키가 동작하지 않습니다. 키는 두고 음악만 열리지 않게 하려면 대신 “음악이 열리지 않게 하기”를 사용하십시오.";
+"The keys stop working in every app, including VLC and Spotify. To keep them and only stop Music opening, switch off “Music app can open” instead." = "VLC와 Spotify를 포함한 모든 앱에서 키가 작동하지 않습니다. 키는 유지하고 음악 앱이 열리는 것만 막으려면 대신 “음악 앱 열기 허용”을 끄세요.";
 "Stop Music from opening, even by hand" = "직접 열어도 음악이 열리지 않게 하기";
 "Disables Music's application launch entry, so an AirPod press no longer opens it. No background helper or configuration profile is installed." = "음악의 실행 항목을 꺼서 AirPods를 눌러도 열리지 않게 합니다. 백그라운드 도우미나 구성 프로파일은 설치되지 않습니다.";
 "Music won't open at all, not even when you click it, until you undo this. Reapply after a macOS update replaces Music's files." = "실행 취소하기 전에는 클릭해도 음악이 전혀 열리지 않습니다. macOS 업데이트가 음악 파일을 바꾸면 다시 적용하십시오.";
@@ -542,7 +537,6 @@
 "Open Storage" = "저장 공간 열기";
 "Turn It Off…" = "끄기…";
 "AI models removed. Downloads blocked." = "AI 모델 삭제됨. 다운로드 차단됨.";
-"Each switch selects the action beside it. Review changes before applying them." = "각 스위치는 옆에 있는 작업을 선택합니다. 적용 전에 변경 사항을 검토하세요.";
 "Choose what to remove" = "삭제할 항목 선택";
 "Moves to Trash" = "휴지통으로 이동";
 "Deletes immediately" = "즉시 삭제";
@@ -572,3 +566,40 @@
 "Undo restores settings" = "실행 취소는 설정을 복원합니다";
 
 "The code is public on GitHub." = "코드는 GitHub에 공개되어 있습니다.";
+
+/* Switches: named after the feature, on while the feature is on */
+"Mac Analytics" = "Mac 분석";
+"Personalized ads" = "맞춤형 광고";
+"Improve Siri and Dictation" = "“Siri 및 받아쓰기 개선”";
+"Improve Search" = "“검색 개선”";
+"Spotlight internet results" = "Spotlight 인터넷 결과";
+"Look Up suggestions" = "찾아보기 제안";
+"Safari search suggestions" = "Safari 검색 제안";
+"Game Center" = "Game Center";
+"Click the wallpaper to show the desktop" = "배경화면을 클릭하여 데스크탑 보기";
+"Desktop widgets" = "데스크탑 위젯";
+"Play, pause and skip keys" = "재생, 일시 정지, 건너뛰기 키";
+"Music app can open" = "음악 앱 열기 허용";
+"iPhone Mirroring" = "iPhone 미러링";
+"Apple Music in the Music app" = "음악 앱의 Apple Music";
+"Book Store" = "Book Store";
+"Unused Apple apps in the Dock" = "Dock의 쓰지 않는 Apple 앱";
+"Extension change warning" = "확장자 변경 경고";
+".DS_Store files on network drives" = "네트워크 드라이브의 .DS_Store 파일";
+"Recent apps in the Dock" = "Dock의 최근 사용 앱";
+"Dock auto-hide delay" = "Dock 자동 가리기 지연";
+"Bouncing Dock icons" = "Dock 아이콘 튕김";
+"Window opening animations" = "윈도우 열기 애니메이션";
+"Gaps between tiled windows" = "타일된 윈도우 사이 간격";
+"Shadows in window screenshots" = "윈도우 스크린샷의 그림자";
+"Autocorrect" = "자동 수정";
+"Smart quotes and dashes" = "스마트 인용부호와 대시";
+"Period on double space" = "스페이스 두 번으로 마침표";
+"Automatic capitals" = "자동 대문자";
+"When off: %@" = "끄면: %@";
+"Choose Every Change" = "모든 변경 사항 선택";
+"Choose Recommended Changes" = "권장 변경 사항 선택";
+"Choose No Changes" = "변경 사항 선택 안 함";
+"A switch is on while the feature is on. Review changes before applying them." = "기능이 켜져 있으면 스위치도 켜져 있습니다. 적용 전에 변경 사항을 검토하세요.";
+"%lld changed" = "%lld개 변경됨";
+"%lld of %lld" = "%1$lld/%2$lld";

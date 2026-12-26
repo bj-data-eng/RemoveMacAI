@@ -58,7 +58,7 @@ struct OverviewView: View {
     VStack(alignment: .leading, spacing: 0) {
       Text("Elsewhere on this Mac").font(.system(size: 15, weight: .semibold)).padding(.bottom, 10)
       summary("Settings changed", String(localized: "\(model.appliedCount) of \(model.availableCount)"), "Browse settings") {
-        model.page = .group(TweakGroup.allCases.first { model.switchedOn(in: $0).on > 0 } ?? .privacy)
+        model.page = .group(TweakGroup.allCases.first { model.chosenCount(in: $0) > 0 } ?? .privacy)
       }
       summary("Apps running in the background", model.background.count.formatted(), "See what they are") { model.page = .background }
       summary("Space you can get back", model.scanned ? UISize.of(model.storage.reduce(0) { $0 + $1.bytes }) : L("Not checked"), "Open Storage") {
@@ -223,10 +223,10 @@ struct IntelligenceView: View {
     @Bindable var model = model
     Form {
       Section {
-        Toggle(isOn: $model.aiOff) {
+        Toggle(isOn: Binding(get: { !model.aiOff }, set: { model.aiOff = !$0 })) {
           VStack(alignment: .leading, spacing: 3) {
-            Text("Turn off Apple Intelligence").font(.headline)
-            Text("Switches off the features below, deletes their models and stops macOS downloading them again. Turn it back on any time and macOS re-downloads what it needs.")
+            Text("Apple Intelligence").font(.headline)
+            Text("When off: \(L("Switches off the features below, deletes their models and stops macOS downloading them again. Turn it back on any time and macOS re-downloads what it needs."))")
               .foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
           }
         }
@@ -247,7 +247,7 @@ struct IntelligenceView: View {
         }
         ForEach(Catalog.availableFeatures, id: \.id) { feature in
           Toggle(isOn: Binding(
-            get: { model.aiKept.contains(feature.id) },
+            get: { !model.aiOff || model.aiKept.contains(feature.id) },
             set: { if $0 { model.aiKept.insert(feature.id) } else { model.aiKept.remove(feature.id) } }
           )) {
             VStack(alignment: .leading, spacing: 2) {
@@ -338,7 +338,7 @@ struct TweakGroupView: View {
       Section {
         ForEach(tweaks.filter { $0.id != graphTweak?.id }) { TweakRow(tweak: $0) }
       } header: {
-        Text(group == .privacy ? L("Each switch selects the action beside it. Review changes before applying them.") : L(group.summary)).font(.body).foregroundStyle(.secondary).textCase(nil)
+        Text(group == .privacy ? L("A switch is on while the feature is on. Review changes before applying them.") : L(group.summary)).font(.body).foregroundStyle(.secondary).textCase(nil)
       } footer: {
         if tweaks.contains(where: \.inProfile) {
           HStack(alignment: .firstTextBaseline, spacing: 6) {
@@ -353,8 +353,8 @@ struct TweakGroupView: View {
     .toolbar {
       ToolbarItem {
         Menu {
-          Button("Select All") { for t in tweaks where t.supported { model.toggle(t, true) } }
-          Button("Select Recommended") {
+          Button("Choose Every Change") { for t in tweaks where t.supported { model.toggle(t, true) } }
+          Button("Choose Recommended Changes") {
             for t in tweaks {
               let recommended = t.presets.contains(.recommended)
               if model.state(t) == .partial && !recommended {
@@ -364,7 +364,7 @@ struct TweakGroupView: View {
               }
             }
           }
-          Button("Deselect All") { for t in tweaks { model.toggle(t, false) } }
+          Button("Choose No Changes") { for t in tweaks { model.toggle(t, false) } }
         } label: {
           Label("Select", systemImage: "checklist")
         }
@@ -380,10 +380,10 @@ struct TweakRow: View {
   var body: some View {
     let state = model.state(tweak)
     let wanted = model.isOn(tweak)
-    Toggle(isOn: Binding(get: { wanted }, set: { model.toggle(tweak, $0) })) {
+    Toggle(isOn: Binding(get: { model.switchIsOn(tweak) }, set: { model.setSwitch(tweak, $0) })) {
       VStack(alignment: .leading, spacing: 3) {
         HStack(spacing: 6) {
-          Text(L(tweak.title))
+          Text(L(tweak.switchTitle))
           if tweak.inProfile {
             Image(systemName: "lock.fill").font(.caption2).foregroundStyle(.secondary)
               .help("Kept in place by the entgeist profile")
@@ -392,7 +392,8 @@ struct TweakRow: View {
             Text(L(note)).font(.caption.weight(.medium)).foregroundStyle(.tint)
           }
         }
-        Text(L(tweak.detail)).font(.callout).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+        Text(tweak.feature == nil ? L(tweak.detail) : String(localized: "When off: \(L(tweak.detail))"))
+          .font(.callout).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
         if let caveat = tweak.caveat {
           Label(L(caveat), systemImage: "exclamationmark.triangle").font(.caption).foregroundStyle(AppStyle.warning)
         }
