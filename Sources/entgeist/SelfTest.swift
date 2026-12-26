@@ -948,6 +948,18 @@ func selfTest() -> Bool {
     model.aiKept = ["siri"]
     check(reported == [true, false, false] && ["genmoji", "siri"].map(model.featureSwitchIsOn) == [false, true],
       "a feature switch shows what macOS reports, and what is kept once Apple Intelligence is off")
+    model.snapshot.profile = Profile.Installed(on: true, ai: true, kept: ["genmoji"])
+    model.featureStates = ["genmoji": .off, "siri": .lockedOff]
+    model.aiOff = false
+    check(["genmoji", "siri"].map(model.featureSwitchIsOn) == [false, true],
+      "turning Apple Intelligence back on switches on what the entgeist profile holds off")
+    model.snapshot.profile = Profile.Installed()
+    model.states = [autocorrect.id: .partial, pathBar.id: .applied]
+    model.wanted = [pathBar.id]
+    model.touched = []
+    [autocorrect, pathBar, Tweaks.tweak("status-bar")!].forEach(model.putBack)
+    check(Set(model.pendingTweaks.filter { !$0.apply }.map(\.tweak.id)) == [autocorrect.id, pathBar.id] && model.pendingTweaks.count == 2,
+      "putting everything back also undoes a partly applied tweak")
   }
 
   if let local = Tweaks.all.first(where: { !$0.inProfile && $0.changes != [.knowledgeGraph] }), let profiled = Tweaks.all.first(where: { $0.inProfile }) {

@@ -364,7 +364,7 @@ struct TweakGroupView: View {
               }
             }
           }
-          Button("Put Everything Back") { for t in tweaks { model.toggle(t, false) } }
+          Button("Put Everything Back") { tweaks.forEach(model.putBack) }
         } label: {
           Label("Select", systemImage: "checklist")
         }
