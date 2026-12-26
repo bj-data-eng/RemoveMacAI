@@ -58,7 +58,7 @@ struct OverviewView: View {
     VStack(alignment: .leading, spacing: 0) {
       Text("Elsewhere on this Mac").font(.system(size: 15, weight: .semibold)).padding(.bottom, 10)
       summary("Settings changed", String(localized: "\(model.appliedCount) of \(model.availableCount)"), "Browse settings") {
-        model.page = .group(TweakGroup.allCases.first { model.chosenCount(in: $0) > 0 } ?? .privacy)
+        model.page = .group(TweakGroup.allCases.first { model.changedCount(in: $0) > 0 } ?? .privacy)
       }
       summary("Apps running in the background", model.background.count.formatted(), "See what they are") { model.page = .background }
       summary("Space you can get back", model.scanned ? UISize.of(model.storage.reduce(0) { $0 + $1.bytes }) : L("Not checked"), "Open Storage") {
@@ -247,7 +247,7 @@ struct IntelligenceView: View {
         }
         ForEach(Catalog.availableFeatures, id: \.id) { feature in
           Toggle(isOn: Binding(
-            get: { !model.aiOff || model.aiKept.contains(feature.id) },
+            get: { model.featureSwitchIsOn(feature.id) },
             set: { if $0 { model.aiKept.insert(feature.id) } else { model.aiKept.remove(feature.id) } }
           )) {
             VStack(alignment: .leading, spacing: 2) {
@@ -364,7 +364,7 @@ struct TweakGroupView: View {
               }
             }
           }
-          Button("Choose No Changes") { for t in tweaks { model.toggle(t, false) } }
+          Button("Put Everything Back") { for t in tweaks { model.toggle(t, false) } }
         } label: {
           Label("Select", systemImage: "checklist")
         }
@@ -392,10 +392,10 @@ struct TweakRow: View {
             Text(L(note)).font(.caption.weight(.medium)).foregroundStyle(.tint)
           }
         }
-        Text(tweak.feature == nil ? L(tweak.detail) : String(localized: "When off: \(L(tweak.detail))"))
+        Text(effect(tweak.detail))
           .font(.callout).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
         if let caveat = tweak.caveat {
-          Label(L(caveat), systemImage: "exclamationmark.triangle").font(.caption).foregroundStyle(AppStyle.warning)
+          Label(effect(caveat), systemImage: "exclamationmark.triangle").font(.caption).foregroundStyle(AppStyle.warning)
         }
         if state == .managed {
           Text("Managed by another profile on this Mac.").font(.caption).foregroundStyle(.secondary)
@@ -409,6 +409,11 @@ struct TweakRow: View {
     }
     .toggleStyle(.switch)
     .disabled(state == .managed || state == .unsupported)
+  }
+
+  /// A detail or warning is about the applied tweak, which for a feature is its off position.
+  func effect(_ text: String) -> String {
+    tweak.feature == nil ? L(text) : String(localized: "When off: \(L(text))")
   }
 
   func pendingNote(state: TweakState, wanted: Bool, undoes: Bool) -> String? {

@@ -132,7 +132,7 @@ struct Sidebar: View {
   }
 
   func count(_ group: TweakGroup) -> Text? {
-    let count = model.chosenCount(in: group)
+    let count = model.changedCount(in: group)
     return count > 0 ? Text("\(count) changed") : nil
   }
 }

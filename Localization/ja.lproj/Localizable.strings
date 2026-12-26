@@ -271,7 +271,7 @@
 "Hides widgets on the desktop, including in Stage Manager." = "デスクトップのウィジェットを隠します。ステージマネージャでも同様です。";
 "Turn off the play, pause and skip keys" = "再生、一時停止、スキップのキーをオフにする";
 "Turns off the service behind the media keys, so the play key can't open Music." = "メディアキーの背後にあるサービスをオフにし、再生キーでミュージックが開かないようにします。";
-"The keys stop working in every app, including VLC and Spotify. To keep them and only stop Music opening, switch off “Music app can open” instead." = "VLCやSpotifyを含むすべてのアプリでキーが使えなくなります。キーを残してミュージックが開くのだけを止めるには、代わりに「ミュージックアプリを開ける」をオフにしてください。";
+"The keys stop working in every app, including VLC and Spotify. To keep the keys, stop only the Music app from opening instead." = "VLCやSpotifyを含むすべてのアプリでキーが使えなくなります。キーを残すには、代わりにミュージックアプリが開くのだけを止めてください。";
 "Stop Music from opening, even by hand" = "手動でもミュージックを開けないようにする";
 "Disables Music's application launch entry, so an AirPod press no longer opens it. No background helper or configuration profile is installed." = "ミュージックの起動登録を無効化し、AirPodsを押しても開かないようにします。バックグラウンドヘルパーも構成プロファイルもインストールしません。";
 "Music won't open at all, not even when you click it, until you undo this. Reapply after a macOS update replaces Music's files." = "取り消すまで、ミュージックはクリックしてもまったく開けなくなります。macOSの更新がミュージックのファイルを置き換えたら、もう一度適用してください。";
@@ -481,7 +481,7 @@
 "conversations" = "件の会話";
 "facts" = "件の事実";
 
-"Personal knowledge graph" = "パーソナルナレッジグラフ";
+"Personal knowledge graph" = "個人のナレッジグラフ";
 "macOS has logged %@ of your conversations." = "macOS はあなたの会話を %@ 件記録しています。";
 "macOS has logged %@ people in your life." = "macOS はあなたの周りの人を %@ 人記録しています。";
 
@@ -598,7 +598,7 @@
 "When off: %@" = "オフのとき: %@";
 "Choose Every Change" = "すべての変更を選ぶ";
 "Choose Recommended Changes" = "推奨の変更を選ぶ";
-"Choose No Changes" = "変更を選ばない";
+"Put Everything Back" = "すべて元に戻す";
 "A switch is on while the feature is on. Review changes before applying them." = "機能がオンの間、スイッチもオンになります。適用前に変更を確認してください。";
 "%lld changed" = "%lld件変更";
 "%lld of %lld" = "%1$lld / %2$lld";

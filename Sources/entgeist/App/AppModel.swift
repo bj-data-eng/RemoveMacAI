@@ -284,6 +284,13 @@ final class AppModel {
     return inEffect != (tweak.feature != nil)
   }
 
+  /// Where a feature's switch stands: kept or not while Apple Intelligence is
+  /// off, and otherwise what macOS reports.
+  func featureSwitchIsOn(_ id: String) -> Bool {
+    if aiOff { return aiKept.contains(id) }
+    return featureStates[id] != .off && featureStates[id] != .lockedOff
+  }
+
   func setSwitch(_ tweak: Tweak, _ on: Bool) { toggle(tweak, on != (tweak.feature != nil)) }
 
   func toggle(_ tweak: Tweak, _ on: Bool) {
@@ -336,10 +343,8 @@ final class AppModel {
 
   func pending(in group: TweakGroup) -> Int { pendingTweaks.filter { $0.tweak.group == group }.count }
 
-  /// Tweaks chosen in a group, for the sidebar.
-  func chosenCount(in group: TweakGroup) -> Int {
-    Tweaks.all.filter { $0.group == group && state($0) != .unsupported && state($0) != .managed && isOn($0) }.count
-  }
+  /// Tweaks in effect on this Mac in a group, for the sidebar.
+  func changedCount(in group: TweakGroup) -> Int { Tweaks.all.filter { $0.group == group && state($0) == .applied }.count }
 
   func checkUpdateReset() {
     guard !SampleMode.active else { return }

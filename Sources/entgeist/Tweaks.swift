@@ -220,7 +220,7 @@ enum Tweaks {
     Tweak(
       id: "media-keys", group: .annoyances, title: "Turn off the play, pause and skip keys", feature: "Play, pause and skip keys",
       detail: "Turns off the service behind the media keys, so the play key can't open Music.",
-      caveat: "The keys stop working in every app, including VLC and Spotify. To keep them and only stop Music opening, switch off “Music app can open” instead.",
+      caveat: "The keys stop working in every app, including VLC and Spotify. To keep the keys, stop only the Music app from opening instead.",
       changes: [.service("com.apple.rcd")]),
     Tweak(
       id: "music-launches", group: .annoyances, title: "Stop Music from opening, even by hand", feature: "Music app can open",

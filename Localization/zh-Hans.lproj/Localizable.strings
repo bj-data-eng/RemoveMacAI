@@ -269,7 +269,7 @@
 "Hides widgets on the desktop, including in Stage Manager." = "隐藏桌面上的小组件，包括在“台前调度”中。";
 "Turn off the play, pause and skip keys" = "关闭播放、暂停和跳转按键";
 "Turns off the service behind the media keys, so the play key can't open Music." = "关闭媒体键背后的服务，这样播放键就不会打开“音乐”。";
-"The keys stop working in every app, including VLC and Spotify. To keep them and only stop Music opening, switch off “Music app can open” instead." = "这些按键在所有应用中都会停止工作，包括 VLC 和 Spotify。如果想保留按键，只阻止“音乐”打开，请改为关闭“‘音乐’应用可以打开”。";
+"The keys stop working in every app, including VLC and Spotify. To keep the keys, stop only the Music app from opening instead." = "这些按键在所有应用中都会停止工作，包括 VLC 和 Spotify。如果想保留按键，请改为只阻止“音乐”应用打开。";
 "Stop Music from opening, even by hand" = "阻止“音乐”打开，即使手动也不行";
 "Disables Music's application launch entry, so an AirPod press no longer opens it. No background helper or configuration profile is installed." = "禁用“音乐”的应用启动入口，这样按 AirPods 就不再打开它。不会安装后台助手或描述文件。";
 "Music won't open at all, not even when you click it, until you undo this. Reapply after a macOS update replaces Music's files." = "“音乐”将完全无法打开（即使点击也不行），直到你撤销此设置。macOS 更新替换“音乐”的文件后需重新应用。";
@@ -596,7 +596,7 @@
 "When off: %@" = "关闭时：%@";
 "Choose Every Change" = "选择所有更改";
 "Choose Recommended Changes" = "选择推荐的更改";
-"Choose No Changes" = "不选择任何更改";
+"Put Everything Back" = "全部恢复";
 "A switch is on while the feature is on. Review changes before applying them." = "功能打开时，开关也处于打开状态。应用前请检查更改。";
 "%lld changed" = "%lld 项已更改";
 "%lld of %lld" = "%1$lld / %2$lld";
