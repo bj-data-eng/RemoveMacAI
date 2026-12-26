@@ -272,7 +272,7 @@
 "Hides widgets on the desktop, including in Stage Manager." = "ڈیسک ٹاپ پر ویجٹس چھپاتا ہے، Stage Manager میں بھی۔";
 "Turn off the play, pause and skip keys" = "پلے، پاز اور اسکِپ کیز بند کریں";
 "Turns off the service behind the media keys, so the play key can't open Music." = "میڈیا کیز کے پیچھے کی سروس بند کرتا ہے، تاکہ پلے کی Music نہ کھول سکے۔";
-"The keys stop working in every app, including VLC and Spotify. To keep them and only stop Music opening, switch off “Music app can open” instead." = "یہ کیز VLC اور Spotify سمیت ہر ایپ میں کام کرنا بند کر دیں گی۔ انہیں رکھنے اور صرف Music کو کھلنے سے روکنے کے لیے، اس کے بجائے “Music ایپ کھل سکتی ہے” بند کریں۔";
+"The keys stop working in every app, including VLC and Spotify. To keep the keys, stop only the Music app from opening instead." = "یہ کیز VLC اور Spotify سمیت ہر ایپ میں کام کرنا بند کر دیں گی۔ کیز رکھنے کے لیے، اس کے بجائے صرف Music ایپ کو کھلنے سے روکیں۔";
 "Stop Music from opening, even by hand" = "Music کو کھلنے سے روکیں، ہاتھ سے بھی";
 "Disables Music's application launch entry, so an AirPod press no longer opens it. No background helper or configuration profile is installed." = "Music کی ایپ لانچ اینٹری بند کرتا ہے، تاکہ AirPod دبانے سے وہ نہ کھلے۔ کوئی بیک گراؤنڈ ہیلپر یا کنفیگریشن پروفائل انسٹال نہیں ہوتا۔";
 "Music won't open at all, not even when you click it, until you undo this. Reapply after a macOS update replaces Music's files." = "جب تک آپ اسے واپس نہ کریں، Music بالکل نہیں کھلے گا، کلک کرنے پر بھی نہیں۔ macOS اپڈیٹ کے Music کی فائلیں بدلنے کے بعد اسے دوبارہ لاگو کریں۔";
@@ -599,7 +599,7 @@
 "When off: %@" = "بند ہونے پر: %@";
 "Choose Every Change" = "سب تبدیلیاں چنیں";
 "Choose Recommended Changes" = "تجویز کردہ تبدیلیاں چنیں";
-"Choose No Changes" = "کوئی تبدیلی نہ چنیں";
+"Put Everything Back" = "سب کچھ واپس رکھیں";
 "A switch is on while the feature is on. Review changes before applying them." = "فیچر آن ہو تو سوئچ بھی آن ہوتا ہے۔ لاگو کرنے سے پہلے تبدیلیاں دیکھیں۔";
 "%lld changed" = "%lld تبدیل";
 "%lld of %lld" = "%2$lld میں سے %1$lld";

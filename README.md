@@ -71,7 +71,7 @@ The app and the command line are the same program and share the same undo histor
   </picture>
 </p>
 
-The app opens on Apple Intelligence alone. **Show More Tools** in the sidebar brings in the rest. A switch is on while its feature is on, and nothing changes until you review it.
+The app opens on Apple Intelligence alone. **Show More Tools** in the sidebar brings in the rest. A switch is on while its feature is on. Changes wait for your review, except on the Background Items and Maintenance pages, where a switch acts at once.
 
 | Section | What you can turn off or change |
 |---|---|

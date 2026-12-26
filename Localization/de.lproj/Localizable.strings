@@ -273,7 +273,7 @@
 "Hides widgets on the desktop, including in Stage Manager." = "Blendet Widgets auf dem Schreibtisch aus, auch im Stage Manager.";
 "Turn off the play, pause and skip keys" = "Tasten für Wiedergabe, Pause und Überspringen ausschalten";
 "Turns off the service behind the media keys, so the play key can't open Music." = "Schaltet den Dienst hinter den Medientasten aus, damit die Wiedergabetaste die Musik-App nicht öffnen kann.";
-"The keys stop working in every app, including VLC and Spotify. To keep them and only stop Music opening, switch off “Music app can open” instead." = "Die Tasten funktionieren in keiner App mehr, auch nicht in VLC und Spotify. Wenn du sie behalten und nur verhindern willst, dass sich die Musik-App öffnet, schalte stattdessen „Musik-App lässt sich öffnen“ aus.";
+"The keys stop working in every app, including VLC and Spotify. To keep the keys, stop only the Music app from opening instead." = "Die Tasten funktionieren in keiner App mehr, auch nicht in VLC und Spotify. Wenn du die Tasten behalten willst, verhindere stattdessen nur, dass sich die Musik-App öffnet.";
 "Stop Music from opening, even by hand" = "Musik am Öffnen hindern, auch von Hand";
 "Disables Music's application launch entry, so an AirPod press no longer opens it. No background helper or configuration profile is installed." = "Deaktiviert den Starteintrag der Musik-App, damit ein Druck auf die AirPods sie nicht mehr öffnet. Es wird kein Hintergrundhelfer und kein Konfigurationsprofil installiert.";
 "Music won't open at all, not even when you click it, until you undo this. Reapply after a macOS update replaces Music's files." = "Die Musik-App öffnet sich gar nicht mehr, auch nicht wenn du sie anklickst, bis du das widerrufst. Wende es erneut an, nachdem ein macOS-Update die Dateien der Musik-App ersetzt hat.";
@@ -599,7 +599,7 @@
 "When off: %@" = "Wenn aus: %@";
 "Choose Every Change" = "Alle Änderungen wählen";
 "Choose Recommended Changes" = "Empfohlene Änderungen wählen";
-"Choose No Changes" = "Keine Änderungen wählen";
+"Put Everything Back" = "Alles zurücksetzen";
 "A switch is on while the feature is on. Review changes before applying them." = "Ein Schalter ist an, solange die Funktion an ist. Prüfe die Änderungen vor dem Anwenden.";
 "%lld changed" = "%lld geändert";
 "%lld of %lld" = "%1$lld von %2$lld";

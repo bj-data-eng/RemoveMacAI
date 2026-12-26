@@ -272,7 +272,7 @@
 "Hides widgets on the desktop, including in Stage Manager." = "डेस्कटॉप पर विजेट छिपाता है, Stage Manager में भी।";
 "Turn off the play, pause and skip keys" = "प्ले, पॉज़ और स्किप कुंजियाँ बंद करें";
 "Turns off the service behind the media keys, so the play key can't open Music." = "मीडिया कुंजियों के पीछे की सेवा बंद करता है, ताकि प्ले कुंजी Music न खोल सके।";
-"The keys stop working in every app, including VLC and Spotify. To keep them and only stop Music opening, switch off “Music app can open” instead." = "ये कुंजियाँ VLC और Spotify समेत हर ऐप में काम करना बंद कर देंगी। इन्हें रखने और सिर्फ़ Music को खुलने से रोकने के लिए, इसके बजाय “Music ऐप खुल सकता है” बंद करें।";
+"The keys stop working in every app, including VLC and Spotify. To keep the keys, stop only the Music app from opening instead." = "ये कुंजियाँ VLC और Spotify समेत हर ऐप में काम करना बंद कर देंगी। कुंजियाँ रखने के लिए, इसके बजाय सिर्फ़ Music ऐप को खुलने से रोकें।";
 "Stop Music from opening, even by hand" = "Music को खुलने से रोकें, हाथ से भी";
 "Disables Music's application launch entry, so an AirPod press no longer opens it. No background helper or configuration profile is installed." = "Music की ऐप लॉन्च एंट्री बंद करता है, ताकि AirPod दबाने से वह न खुले। कोई बैकग्राउंड हेल्पर या कॉन्फ़िगरेशन प्रोफ़ाइल इंस्टॉल नहीं होती।";
 "Music won't open at all, not even when you click it, until you undo this. Reapply after a macOS update replaces Music's files." = "जब तक आप इसे पूर्ववत न करें, Music बिल्कुल नहीं खुलेगा, क्लिक करने पर भी नहीं। macOS अपडेट के Music की फ़ाइलें बदलने के बाद इसे फिर से लागू करें।";
@@ -482,7 +482,7 @@
 "conversations" = "बातचीत";
 "facts" = "तथ्य";
 
-"Personal knowledge graph" = "पर्सनल नॉलेज ग्राफ़";
+"Personal knowledge graph" = "निजी नॉलेज ग्राफ़";
 "macOS has logged %@ of your conversations." = "macOS ने आपकी %@ बातचीत दर्ज की है।";
 "macOS has logged %@ people in your life." = "macOS ने आपकी ज़िंदगी के %@ लोगों को दर्ज किया है।";
 
@@ -599,7 +599,7 @@
 "When off: %@" = "बंद होने पर: %@";
 "Choose Every Change" = "सभी बदलाव चुनें";
 "Choose Recommended Changes" = "सुझाए गए बदलाव चुनें";
-"Choose No Changes" = "कोई बदलाव न चुनें";
+"Put Everything Back" = "सब कुछ वापस रखें";
 "A switch is on while the feature is on. Review changes before applying them." = "फ़ीचर चालू रहने पर स्विच चालू रहता है। लागू करने से पहले बदलावों की समीक्षा करें।";
-"%lld changed" = "%lld बदले गए";
+"%lld changed" = "बदलाव: %lld";
 "%lld of %lld" = "%2$lld में से %1$lld";

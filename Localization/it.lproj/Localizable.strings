@@ -271,7 +271,7 @@
 "Hides widgets on the desktop, including in Stage Manager." = "Nasconde i widget sulla scrivania, anche in Stage Manager.";
 "Turn off the play, pause and skip keys" = "Disattiva i tasti di riproduzione, pausa e salto";
 "Turns off the service behind the media keys, so the play key can't open Music." = "Disattiva il servizio dei tasti multimediali, così il tasto di riproduzione non può aprire Musica.";
-"The keys stop working in every app, including VLC and Spotify. To keep them and only stop Music opening, switch off “Music app can open” instead." = "I tasti smettono di funzionare in tutte le app, comprese VLC e Spotify. Per tenerli e impedire solo l’apertura di Musica, disattiva invece “L’app Musica può aprirsi”.";
+"The keys stop working in every app, including VLC and Spotify. To keep the keys, stop only the Music app from opening instead." = "I tasti smettono di funzionare in tutte le app, comprese VLC e Spotify. Per tenerli, impedisci invece solo l’apertura dell’app Musica.";
 "Stop Music from opening, even by hand" = "Impedisci l'apertura di Musica, anche manualmente";
 "Disables Music's application launch entry, so an AirPod press no longer opens it. No background helper or configuration profile is installed." = "Disattiva la voce di avvio dell'app Musica, così la pressione degli AirPods non la apre più. Non viene installato alcun helper in background né un profilo di configurazione.";
 "Music won't open at all, not even when you click it, until you undo this. Reapply after a macOS update replaces Music's files." = "Musica non si aprirà affatto, nemmeno con un clic, finché non annulli questa modifica. Riapplicala dopo che un aggiornamento di macOS sostituisce i file di Musica.";
@@ -598,7 +598,7 @@
 "When off: %@" = "Se disattivato: %@";
 "Choose Every Change" = "Scegli tutte le modifiche";
 "Choose Recommended Changes" = "Scegli le modifiche consigliate";
-"Choose No Changes" = "Non scegliere modifiche";
+"Put Everything Back" = "Ripristina tutto";
 "A switch is on while the feature is on. Review changes before applying them." = "Un interruttore è attivo quando la funzione è attiva. Controlla le modifiche prima di applicarle.";
-"%lld changed" = "%lld modificati";
+"%lld changed" = "Modifiche: %lld";
 "%lld of %lld" = "%1$lld di %2$lld";

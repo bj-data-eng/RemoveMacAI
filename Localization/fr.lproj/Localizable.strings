@@ -273,7 +273,7 @@
 "Hides widgets on the desktop, including in Stage Manager." = "Masque les widgets sur le bureau, y compris dans Stage Manager.";
 "Turn off the play, pause and skip keys" = "Désactiver les touches lecture, pause et suivant";
 "Turns off the service behind the media keys, so the play key can't open Music." = "Désactive le service derrière les touches multimédias, pour que la touche lecture ne puisse pas ouvrir Musique.";
-"The keys stop working in every app, including VLC and Spotify. To keep them and only stop Music opening, switch off “Music app can open” instead." = "Les touches ne fonctionnent plus dans aucune app, y compris VLC et Spotify. Pour les garder et empêcher seulement Musique de s’ouvrir, désactivez plutôt « L’app Musique peut s’ouvrir ».";
+"The keys stop working in every app, including VLC and Spotify. To keep the keys, stop only the Music app from opening instead." = "Les touches ne fonctionnent plus dans aucune app, y compris VLC et Spotify. Pour les garder, empêchez seulement l’app Musique de s’ouvrir.";
 "Stop Music from opening, even by hand" = "Empêcher Musique de s'ouvrir, même à la main";
 "Disables Music's application launch entry, so an AirPod press no longer opens it. No background helper or configuration profile is installed." = "Désactive l'entrée de lancement de Musique, pour qu'une pression sur les AirPods ne l'ouvre plus. Aucun assistant en arrière-plan ni profil de configuration n'est installé.";
 "Music won't open at all, not even when you click it, until you undo this. Reapply after a macOS update replaces Music's files." = "Musique ne s'ouvrira plus du tout, même si vous cliquez dessus, tant que vous n'annulez pas cela. Réappliquez-le après qu'une mise à jour de macOS a remplacé les fichiers de Musique.";
@@ -599,7 +599,7 @@
 "When off: %@" = "Si désactivé : %@";
 "Choose Every Change" = "Choisir tous les changements";
 "Choose Recommended Changes" = "Choisir les changements recommandés";
-"Choose No Changes" = "Ne choisir aucun changement";
+"Put Everything Back" = "Tout rétablir";
 "A switch is on while the feature is on. Review changes before applying them." = "Un interrupteur est activé quand la fonction est activée. Vérifiez les changements avant de les appliquer.";
-"%lld changed" = "%lld modifiés";
+"%lld changed" = "Changements : %lld";
 "%lld of %lld" = "%1$lld sur %2$lld";

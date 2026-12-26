@@ -931,8 +931,23 @@ func selfTest() -> Bool {
     model.setSwitch(pathBar, false)
     check(model.pendingTweaks.isEmpty, "moving a switch back drops the change")
     model.states[autocorrect.id] = .managed
-    let another = Tweak(id: autocorrect.id, group: .typing, title: "", feature: "", detail: "", changes: [])
-    check(!model.switchIsOn(another), "a switch another profile holds off shows as off")
+    let another = Tweak(id: autocorrect.id, group: .typing, title: "", feature: "", detail: "", changes: [.service("sample")])
+    model.snapshot.disabledServices = ["sample"]
+    let heldOff = model.switchIsOn(another)
+    model.snapshot.disabledServices = []
+    check(!heldOff && model.switchIsOn(another), "a switch another profile controls shows the value of that profile")
+    model.states = Dictionary(uniqueKeysWithValues: Tweaks.all.map { ($0.id, TweakState.notApplied) })
+    model.states[autocorrect.id] = .applied
+    model.setSwitch(Tweaks.tweak("auto-capitalize")!, false)
+    check(model.changedCount(in: .typing) == 1, "the sidebar counts what is changed on this Mac, not what is chosen")
+    model.aiOff = false
+    model.aiKept = []
+    model.featureStates = ["genmoji": .on, "siri": .off, "mail": .lockedOff]
+    let reported = ["genmoji", "siri", "mail"].map(model.featureSwitchIsOn)
+    model.aiOff = true
+    model.aiKept = ["siri"]
+    check(reported == [true, false, false] && ["genmoji", "siri"].map(model.featureSwitchIsOn) == [false, true],
+      "a feature switch shows what macOS reports, and what is kept once Apple Intelligence is off")
   }
 
   if let local = Tweaks.all.first(where: { !$0.inProfile && $0.changes != [.knowledgeGraph] }), let profiled = Tweaks.all.first(where: { $0.inProfile }) {

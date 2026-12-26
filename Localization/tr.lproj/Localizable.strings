@@ -273,7 +273,7 @@
 "Hides widgets on the desktop, including in Stage Manager." = "Sahne Yöneticisi dahil, masaüstündeki widget'ları gizler.";
 "Turn off the play, pause and skip keys" = "Oynat, duraklat ve atla tuşlarını kapat";
 "Turns off the service behind the media keys, so the play key can't open Music." = "Medya tuşlarının arkasındaki hizmeti kapatır, böylece oynat tuşu Müzik'i açamaz.";
-"The keys stop working in every app, including VLC and Spotify. To keep them and only stop Music opening, switch off “Music app can open” instead." = "Tuşlar VLC ve Spotify dahil hiçbir uygulamada çalışmaz. Tuşları koruyup yalnızca Müzik'in açılmasını durdurmak için bunun yerine “Müzik uygulaması açılabilir” anahtarını kapatın.";
+"The keys stop working in every app, including VLC and Spotify. To keep the keys, stop only the Music app from opening instead." = "Tuşlar VLC ve Spotify dahil hiçbir uygulamada çalışmaz. Tuşları korumak için bunun yerine yalnızca Müzik uygulamasının açılmasını durdurun.";
 "Stop Music from opening, even by hand" = "Müzik'in açılmasını durdur, elle bile";
 "Disables Music's application launch entry, so an AirPod press no longer opens it. No background helper or configuration profile is installed." = "Müzik'in uygulama başlatma kaydını devre dışı bırakır, böylece AirPod'a basmak artık onu açmaz. Arka planda çalışan bir yardımcı veya yapılandırma profili yüklenmez.";
 "Music won't open at all, not even when you click it, until you undo this. Reapply after a macOS update replaces Music's files." = "Siz bunu geri alana kadar Müzik hiç açılmaz, üzerine tıkladığınızda bile. Bir macOS güncellemesi Müzik'in dosyalarını değiştirirse yeniden uygulayın.";
@@ -598,7 +598,7 @@
 "When off: %@" = "Kapalıyken: %@";
 "Choose Every Change" = "Tüm Değişiklikleri Seç";
 "Choose Recommended Changes" = "Önerilen Değişiklikleri Seç";
-"Choose No Changes" = "Hiçbir Değişikliği Seçme";
+"Put Everything Back" = "Her Şeyi Geri Al";
 "A switch is on while the feature is on. Review changes before applying them." = "Özellik açıkken anahtar da açıktır. Uygulamadan önce değişiklikleri gözden geçirin.";
 "%lld changed" = "%lld değişti";
 "%lld of %lld" = "%1$lld / %2$lld";
