@@ -114,7 +114,7 @@ Two presets get you started. **Recommended** turns Apple Intelligence, analytics
 | `entgeist revert` | Undo everything entgeist changed |
 | `entgeist app` | Open the app |
 
-`apply`, `undo`, `background` and `clean` show the change first and ask. `--dry-run` shows it and stops, and `--yes` skips the question.
+`apply`, `undo`, `background` and `clean` show the change first and ask. `--yes` skips the question. For all of these except `background`, `--dry-run` shows the change and stops.
 
 Tab completion for zsh, bash and fish is in [completions](completions). Each script says where it goes.
 
@@ -188,7 +188,7 @@ Run `entgeist revert` or click Undo Everything in the app, then delete the app.
 
 ## Change from RemoveMacAI
 
-entgeist has its own profile, settings and undo history, so it cannot undo what RemoveMacAI changed. Undo those changes with RemoveMacAI first. While the RemoveMacAI profile is installed, entgeist shows its settings as managed.
+entgeist has its own profile, settings and undo history, so it cannot undo what RemoveMacAI changed. Undo those changes with RemoveMacAI first. While the RemoveMacAI profile is installed, entgeist shows the Apple Intelligence features as locked off and the other settings of that profile as managed. `entgeist revert` leaves that profile in place. Remove it in System Settings > General > Device Management.
 
 ## License
 

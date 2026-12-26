@@ -38,7 +38,7 @@ With Command Line Tools alone, the macOS 27 SDK has no SwiftUI macros. Install X
 
 To publish a release:
 
-1. In a pull request, set the new version in `Sources/entgeist/Commands.swift`. In `CHANGELOG.md`, change the heading `Unreleased` to the same number. The release notes use that section, and a version without one is refused.
+1. In a pull request, set the new version in `Sources/entgeist/Commands.swift`. At the top of `CHANGELOG.md`, add a section with the same number, or give that number to the `Unreleased` section. The release notes use that section, and a version without one is refused.
 2. Merge the pull request.
 3. Open Actions and select Release. Choose Run workflow on `main`.
 

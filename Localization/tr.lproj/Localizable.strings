@@ -112,7 +112,7 @@
 "Puts every setting back as it was before entgeist changed it, and removes the profile." = "Her ayarı entgeist değiştirmeden önceki haline getirir ve profili kaldırır.";
 "Undo Everything…" = "Her Şeyi Geri Al…";
 "Undo" = "Geri Al";
-"Undo everything entgeist changed?" = "entgeist'ın değiştirdiği her şey geri alınsın mı?";
+"Undo everything entgeist changed?" = "entgeist'in değiştirdiği her şey geri alınsın mı?";
 "Undo Everything" = "Her Şeyi Geri Al";
 "macOS asks you to remove the profile in System Settings. Deleted models download again when a feature needs them, and files in the Trash stay there." = "macOS, profili Sistem Ayarları'nda kaldırmanızı ister. Silinen modeller bir özellik onlara ihtiyaç duyduğunda yeniden indirilir; Çöp Sepeti'ndeki dosyalar orada kalır.";
 "About %@" = "%@ Hakkında";
@@ -135,7 +135,7 @@
 "Three steps, and you can stop at any of them." = "Üç adım; herhangi birinde durabilirsiniz.";
 "Why does macOS ask for a profile?" = "macOS neden bir profil istiyor?";
 "macOS only lets these settings stay locked through a configuration profile, the same thing schools and companies use to manage their Macs. You can read what's in it before you install it." = "macOS bu ayarların kilitli kalmasına yalnızca bir yapılandırma profiliyle izin verir; okulların ve şirketlerin Mac'lerini yönetmek için kullandığı şeyin aynısı. Yüklemeden önce içinde ne olduğunu okuyabilirsiniz.";
-"Remove it any time in System Settings › General › Device Management, or with Undo in entgeist." = "İstediğiniz zaman Sistem Ayarları › Genel › Aygıt Yönetimi'nden veya entgeist'taki Geri Al ile kaldırın.";
+"Remove it any time in System Settings › General › Device Management, or with Undo in entgeist." = "İstediğiniz zaman Sistem Ayarları › Genel › Aygıt Yönetimi'nden veya entgeist'teki Geri Al ile kaldırın.";
 "Where do you want to start?" = "Nereden başlamak istersiniz?";
 "You can change any of this later. Nothing changes until you review it." = "Bunların hepsini daha sonra değiştirebilirsiniz. Siz gözden geçirene kadar hiçbir şey değişmez.";
 "Most people" = "Çoğu kişi için";
@@ -160,12 +160,12 @@
 "Changing settings" = "Ayarlar değiştiriliyor";
 "Deleting Apple Intelligence models" = "Apple Intelligence modelleri siliniyor";
 "Undoing changes" = "Değişiklikler geri alınıyor";
-"Select entgeist" = "entgeist'ı seçin";
+"Select entgeist" = "entgeist'i seçin";
 "It's under General › Device Management." = "Genel › Aygıt Yönetimi altında.";
 "Click the minus button, then Remove" = "Eksi düğmesine, sonra Kaldır'a tıklayın";
 "Enter your password if macOS asks." = "macOS sorarsa parolanızı girin.";
 "Settings that don't need the profile are done" = "Profile ihtiyaç duymayan ayarlar tamamlandı";
-"Double-click entgeist under Downloaded" = "İndirilenler altındaki entgeist'a çift tıklayın";
+"Double-click entgeist under Downloaded" = "İndirilenler altındaki entgeist'e çift tıklayın";
 "It's in General › Device Management." = "Genel › Aygıt Yönetimi'nde.";
 "Click Install, then enter your password" = "Yükle'ye tıklayın, sonra parolanızı girin";
 "Settings changed" = "Değişen ayarlar";
@@ -358,7 +358,7 @@
 "Deleted right away, not moved to the Trash." = "Hemen silinir, Çöp Sepeti'ne taşınmaz.";
 "App caches" = "Uygulama önbellekleri";
 "Files apps keep to load faster. Apps rebuild them, so the first launch afterwards can be slower." = "Uygulamaların daha hızlı açılmak için tuttuğu dosyalar. Uygulamalar onları yeniden oluşturur, bu yüzden sonraki ilk açılış daha yavaş olabilir.";
-"Quit your apps first. The macOS caches entgeist knows about are left alone." = "Önce uygulamalarınızdan çıkın. entgeist'ın bildiği macOS önbelleklerine dokunulmaz.";
+"Quit your apps first. The macOS caches entgeist knows about are left alone." = "Önce uygulamalarınızdan çıkın. entgeist'in bildiği macOS önbelleklerine dokunulmaz.";
 "One of Apple's optional apps. It reinstalls free from the App Store." = "Apple'ın isteğe bağlı uygulamalarından biri. App Store'dan ücretsiz olarak yeniden yüklenebilir.";
 "Time Machine local snapshots" = "Time Machine yerel anlık görüntüleri";
 "Hourly copies Time Machine keeps on this disk between backups. macOS counts them as System Data." = "Time Machine'in yedeklemeler arasında bu diskte tuttuğu saatlik kopyalar. macOS onları Sistem Verileri olarak sayar.";
@@ -393,7 +393,7 @@
 "macOS asks you to install a profile in System Settings. Only you can make that click." = "macOS, Sistem Ayarları'nda bir profil yüklemenizi ister. O tıklamayı yalnızca siz yapabilirsiniz.";
 "Changes macOS settings and can restore them.\n\nThe Apple Intelligence part builds on pared by 4evy, which first mapped Apple's asset service and model sets." = "macOS ayarlarını değiştirir ve geri yükleyebilir.\n\nApple Intelligence kısmı, Apple'ın varlık hizmetini ve model setlerini ilk kez haritalayan 4evy'nin pared projesi üzerine kuruludur.";
 "Could not write the profile: %@" = "Profil yazılamadı: %@";
-"The profile is still installed. Remove entgeist in System Settings > General > Device Management." = "Profil hâlâ yüklü. entgeist'ı Sistem Ayarları > Genel > Aygıt Yönetimi'nden kaldırın.";
+"The profile is still installed. Remove entgeist in System Settings > General > Device Management." = "Profil hâlâ yüklü. entgeist'i Sistem Ayarları > Genel > Aygıt Yönetimi'nden kaldırın.";
 "The profile wasn't approved, so the locked settings and Apple Intelligence didn't change." = "Profil onaylanmadı, bu yüzden kilitli ayarlar ve Apple Intelligence değişmedi.";
 "Apple's asset service didn't answer, so the models stay for now." = "Apple'ın varlık hizmeti yanıt vermedi, bu yüzden modeller şimdilik kalıyor.";
 "%@ stayed: %@" = "%1$@ kaldı: %2$@";
@@ -402,13 +402,13 @@
 "Moved %@ to the Trash. Empty the Trash to free the space." = "%@ Çöp Sepeti'ne taşındı. Yer açmak için Çöp Sepeti'ni boşaltın.";
 "Deleted %@." = "%@ silindi.";
 "1 item macOS protects stayed where it was." = "macOS'un koruduğu 1 öğe yerinde kaldı.";
-"entgeist needs your password to change background items for all users." = "entgeist'ın tüm kullanıcılar için arka plan öğelerini değiştirmek üzere parolanıza ihtiyacı var.";
-"entgeist needs your password to move items only an administrator can change." = "entgeist'ın yalnızca bir yöneticinin değiştirebileceği öğeleri taşımak için parolanıza ihtiyacı var.";
+"entgeist needs your password to change background items for all users." = "entgeist'in tüm kullanıcılar için arka plan öğelerini değiştirmek üzere parolanıza ihtiyacı var.";
+"entgeist needs your password to move items only an administrator can change." = "entgeist'in yalnızca bir yöneticinin değiştirebileceği öğeleri taşımak için parolanıza ihtiyacı var.";
 "Turn off everything except 1 kept feature" = "Açık tutulan 1 özellik dışında her şeyi kapat";
 "What it runs is gone, so it's left over from a deleted app." = "Çalıştırdığı şey artık yok; yani silinmiş bir uygulamadan kalmış.";
 "Move this leftover background item to the Trash?" = "Kalan bu arka plan öğesi Çöp Sepeti'ne taşınsın mı?";
 "%@ runs something that is no longer on this Mac. It goes to the Trash, so you can drag it back to restore it. Items marked All users ask for your password." = "%@ artık bu Mac'te olmayan bir şeyi çalıştırıyor. Çöp Sepeti'ne gider, geri yüklemek için oradan geri sürükleyebilirsiniz. Tüm kullanıcılar olarak işaretlenen öğeler parolanızı sorar.";
-"entgeist needs your password to move background items only an administrator can change." = "entgeist'ın yalnızca bir yöneticinin değiştirebileceği arka plan öğelerini taşımak için parolanıza ihtiyacı var.";
+"entgeist needs your password to move background items only an administrator can change." = "entgeist'in yalnızca bir yöneticinin değiştirebileceği arka plan öğelerini taşımak için parolanıza ihtiyacı var.";
 "entgeist %@ is available." = "entgeist %@ yayımlandı.";
 "You have %@. Download the new version from GitHub and replace this app with it." = "Sizdeki sürüm %@. Yeni sürümü GitHub'dan indirin ve bu uygulamayı onunla değiştirin.";
 "Download" = "İndir";
@@ -423,7 +423,7 @@
 "Install the entgeist command?" = "entgeist komutu yüklensin mi?";
 "This links %@ to this app, so you can run entgeist in Terminal. If you move or delete the app, the command stops working. macOS asks for your password." = "Bu, %@ konumunu bu uygulamaya bağlar, böylece Terminal'de entgeist çalıştırabilirsiniz. Uygulamayı taşırsanız veya silerseniz komut çalışmayı bırakır. macOS parolanızı sorar.";
 "Install" = "Yükle";
-"entgeist needs your password to install the entgeist command." = "entgeist'ın entgeist komutunu yüklemek için parolanıza ihtiyacı var.";
+"entgeist needs your password to install the entgeist command." = "entgeist'in entgeist komutunu yüklemek için parolanıza ihtiyacı var.";
 "The entgeist command is installed." = "entgeist komutu yüklendi.";
 "Open a new Terminal window and run entgeist status." = "Yeni bir Terminal penceresi açın ve entgeist status komutunu çalıştırın.";
 "The entgeist command wasn't installed." = "entgeist komutu yüklenmedi.";
@@ -433,7 +433,7 @@
 
 "Just Apple Intelligence" = "Yalnızca Apple Intelligence";
 "Turn off its features and delete its models. Nothing else on your Mac changes." = "Özelliklerini kapatır ve modellerini siler. Mac'inizde başka hiçbir şey değişmez.";
-"macOS kept some files out of reach. Full Disk Access can let entgeist move them." = "macOS bazı dosyalara erişimi engelledi. Tam Disk Erişimi, entgeist'ın bunları taşımasını sağlayabilir.";
+"macOS kept some files out of reach. Full Disk Access can let entgeist move them." = "macOS bazı dosyalara erişimi engelledi. Tam Disk Erişimi, entgeist'in bunları taşımasını sağlayabilir.";
 "Open Full Disk Access Settings" = "Tam Disk Erişimi Ayarlarını Aç";
 
 /* Maintenance */
@@ -452,23 +452,23 @@
 "The clean-up moves Xcode build data and device support, iPhone and iPad updates, and old macOS installers to the Trash. It never asks for your password." = "Temizlik; Xcode derleme verilerini ve aygıt desteğini, iPhone ve iPad güncellemelerini ve eski macOS yükleyicilerini Çöp Sepeti'ne taşır. Parolanızı hiçbir zaman sormaz.";
 "Could not write %@." = "%@ yazılamadı.";
 "The macOS update reset %lld of your settings, and entgeist put them back." = "macOS güncellemesi ayarlarınızdan %lld tanesini sıfırladı ve entgeist onları geri getirdi.";
-"Some didn't change. Open entgeist to see them." = "Bazıları değişmedi. Görmek için entgeist'ı açın.";
-"This macOS has Apple Intelligence features the profile doesn't cover yet. Open entgeist to turn them off." = "Bu macOS'te profilin henüz kapsamadığı Apple Intelligence özellikleri var. Kapatmak için entgeist'ı açın.";
+"Some didn't change. Open entgeist to see them." = "Bazıları değişmedi. Görmek için entgeist'i açın.";
+"This macOS has Apple Intelligence features the profile doesn't cover yet. Open entgeist to turn them off." = "Bu macOS'te profilin henüz kapsamadığı Apple Intelligence özellikleri var. Kapatmak için entgeist'i açın.";
 "Moved %@ of files that rebuild themselves to the Trash. Empty the Trash to free the space." = "Kendiliğinden yeniden oluşan %@ dosya Çöp Sepeti'ne taşındı. Alanı boşaltmak için Çöp Sepeti'ni boşaltın.";
 "The macOS update reset %lld of your settings" = "macOS güncellemesi ayarlarınızdan %lld tanesini sıfırladı";
 "Put Them Back" = "Geri Al";
 "Stop the personal knowledge graph" = "Kişisel bilgi grafiğini durdur";
 "Stops macOS building its database of the people, places and messages in your life, and empties the one it has." = "macOS'un hayatınızdaki kişiler, yerler ve mesajlarla ilgili veritabanını oluşturmasını durdurur ve mevcut olanı boşaltır.";
 "Needs Full Disk Access. Siri and Spotlight may suggest people and places less well. Apps and Siri still keep their own activity logs on your Mac. Undo lets macOS build the database again." = "Tam Disk Erişimi gerekir. Siri ve Spotlight kişileri ve yerleri daha kötü önerebilir. Uygulamalar ve Siri, Mac'inizde kendi etkinlik günlüklerini tutmaya devam eder. Geri aldığınızda macOS veritabanını yeniden oluşturabilir.";
-"entgeist needs Full Disk Access to change this. Turn it on in System Settings > Privacy & Security, then try again." = "entgeist'ın bunu değiştirmesi için Tam Disk Erişimi gerekir. Sistem Ayarları > Gizlilik ve Güvenlik bölümünde açıp yeniden deneyin.";
+"entgeist needs Full Disk Access to change this. Turn it on in System Settings > Privacy & Security, then try again." = "entgeist'in bunu değiştirmesi için Tam Disk Erişimi gerekir. Sistem Ayarları > Gizlilik ve Güvenlik bölümünde açıp yeniden deneyin.";
 "entgeist can't check the personal knowledge graph. Give it Full Disk Access again in System Settings > Privacy & Security." = "entgeist kişisel bilgi grafiğini denetleyemiyor. Sistem Ayarları > Gizlilik ve Güvenlik bölümünde yeniden Tam Disk Erişimi verin.";
-"The personal knowledge graph is back on. Open entgeist to turn it off again." = "Kişisel bilgi grafiği yeniden açık. Kapatmak için entgeist'ı açın.";
+"The personal knowledge graph is back on. Open entgeist to turn it off again." = "Kişisel bilgi grafiği yeniden açık. Kapatmak için entgeist'i açın.";
 "macOS hasn't built a personal knowledge graph on this Mac." = "macOS bu Mac'te kişisel bir bilgi grafiği oluşturmadı.";
 "Check for updates every week" = "Güncellemeleri her hafta denetle";
 "It asks GitHub for the latest version number and sends nothing about your Mac." = "GitHub'a en son sürüm numarasını sorar ve Mac'inle ilgili hiçbir şey göndermez.";
 "entgeist %@ is available. Open the app and choose Check for Updates." = "entgeist %@ çıktı. Uygulamayı aç ve Güncellemeleri Denetle'yi seç.";
 "Hear about new versions?" = "Yeni sürümlerden haberdar olmak ister misiniz?";
-"macOS updates switch things back on, and new versions of entgeist keep up with them. Once a week the app can ask GitHub for the latest version number. It sends nothing about your Mac." = "macOS güncellemeleri bazı şeyleri yeniden açar, entgeist'nin yeni sürümleri de buna ayak uydurur. Uygulama haftada bir GitHub'a en son sürüm numarasını sorabilir. Mac'iniz hakkında hiçbir şey göndermez.";
+"macOS updates switch things back on, and new versions of entgeist keep up with them. Once a week the app can ask GitHub for the latest version number. It sends nothing about your Mac." = "macOS güncellemeleri bazı şeyleri yeniden açar, entgeist'in yeni sürümleri de buna ayak uydurur. Uygulama haftada bir GitHub'a en son sürüm numarasını sorabilir. Mac'iniz hakkında hiçbir şey göndermez.";
 "Check Every Week" = "Her hafta denetle";
 "No Thanks" = "Hayır, teşekkürler";
 
@@ -478,7 +478,7 @@
 
 "macOS builds this database even with Apple Intelligence off, and has no setting to stop it. entgeist counted it on this Mac and sent nothing." = "macOS bu veritabanını Apple Intelligence kapalıyken bile oluşturur ve durdurmak için bir ayarı yoktur. entgeist onu bu Mac'te saydı ve hiçbir şey göndermedi.";
 "See what macOS has collected about you" = "macOS'in sizin hakkınızda topladıklarını görün";
-"macOS keeps a database of the people, messages and places in your life, even with Apple Intelligence off. To count what's in it, entgeist needs Full Disk Access. macOS will warn that the app can read your data. It only reads this one folder and sends nothing." = "macOS, Apple Intelligence kapalıyken bile hayatınızdaki kişilerin, mesajların ve yerlerin bir veritabanını tutar. İçinde ne olduğunu saymak için entgeist'nin Tam Disk Erişimi'ne ihtiyacı var. macOS, uygulamanın verilerinizi okuyabileceği konusunda uyaracak. Uygulama yalnızca bu klasörü okur ve hiçbir şey göndermez.";
+"macOS keeps a database of the people, messages and places in your life, even with Apple Intelligence off. To count what's in it, entgeist needs Full Disk Access. macOS will warn that the app can read your data. It only reads this one folder and sends nothing." = "macOS, Apple Intelligence kapalıyken bile hayatınızdaki kişilerin, mesajların ve yerlerin bir veritabanını tutar. İçinde ne olduğunu saymak için entgeist'in Tam Disk Erişimi'ne ihtiyacı var. macOS, uygulamanın verilerinizi okuyabileceği konusunda uyaracak. Uygulama yalnızca bu klasörü okur ve hiçbir şey göndermez.";
 "Check Again" = "Yeniden denetle";
 "Stop It…" = "Durdur…";
 "people" = "kişi";
@@ -493,9 +493,9 @@
 "It holds who you talk to and how often, the names you gave faces in Photos, relationships like Mother or Partner, and places you have been." = "Kiminle ne sıklıkla konuştuğunu, Fotoğraflar'da yüzlere verdiğin adları, Anne veya Partner gibi ilişkileri ve gittiğin yerleri tutuyor.";
 "Your Mac keeps a record of who you talk to." = "Mac'in kiminle konuştuğunun kaydını tutuyor.";
 "Apple calls it the knowledge graph. macOS fills it from your messages, calls and photos, even with Apple Intelligence turned off, and System Settings has nothing that stops it." = "Apple buna bilgi grafiği diyor. macOS, Apple Intelligence kapalıyken bile onu mesajlarından, aramalarından ve fotoğraflarından dolduruyor ve Sistem Ayarları'nda bunu durduracak bir şey yok.";
-"To count it, entgeist needs Full Disk Access" = "Saymak için entgeist'ın Tam Disk Erişimi'ne ihtiyacı var";
+"To count it, entgeist needs Full Disk Access" = "Saymak için entgeist'in Tam Disk Erişimi'ne ihtiyacı var";
 "Open Full Disk Access Settings." = "Tam Disk Erişimi ayarlarını aç.";
-"Turn on entgeist." = "entgeist'ı aç.";
+"Turn on entgeist." = "entgeist'i aç.";
 
 "Siri and Spotlight will be worse at suggesting people and places. Undo lets macOS start logging again." = "Siri ve Spotlight kişi ve yer önerilerinde daha kötü olur. Geri al, macOS'in yeniden kayıt tutmasına izin verir.";
 
@@ -511,7 +511,7 @@
 "Could not restore %@ %@." = "%@ %@ geri yüklenemedi.";
 "Could not restore Library visibility." = "Kitaplık klasörünün görünürlüğü geri yüklenemedi.";
 "Install the entgeist app first, then open it again." = "Önce entgeist uygulamasını yükleyin, ardından yeniden açın.";
-"Move entgeist to Applications and open it again." = "entgeist’ı Uygulamalar’a taşıyın ve yeniden açın.";
+"Move entgeist to Applications and open it again." = "entgeist’i Uygulamalar’a taşıyın ve yeniden açın.";
 "GitHub is limiting requests right now. Try again in a while." = "GitHub şu anda istekleri sınırlıyor. Bir süre sonra yeniden deneyin.";
 "GitHub answered with HTTP %lld." = "GitHub HTTP %lld ile yanıt verdi.";
 "The latest release is tagged \"%@\", which isn't a version number." = "En son sürümün etiketi “%@”, bir sürüm numarası değil.";
