@@ -78,7 +78,3 @@ struct RoseLinkStyle: ButtonStyle {
       .contentShape(Rectangle())
   }
 }
-
-enum ProLayout {
-  static func sideBySide(_ width: CGFloat) -> Bool { width >= 570 }
-}

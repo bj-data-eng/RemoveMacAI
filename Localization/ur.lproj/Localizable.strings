@@ -49,8 +49,6 @@
 "All done" = "سب ہو گیا";
 "Finished, with a few problems" = "مکمل ہو گیا، کچھ مسائل کے ساتھ";
 "Deleted %@ of Apple Intelligence models. macOS clears the files on its own schedule, so Storage settings may show the old size for a while." = "Apple Intelligence کے %@ ماڈلز حذف ہو گئے۔ macOS فائلیں اپنے وقت پر صاف کرتا ہے، اس لیے Storage سیٹنگز کچھ دیر تک پرانا سائز دکھا سکتی ہیں۔";
-"I make RemoveMacAI by myself in my spare time. If it was useful to you, you can sponsor it on GitHub." = "RemoveMacAI میرا فارغ وقت میں اکیلے کیا گیا پروجیکٹ ہے۔ اگر یہ آپ کے کام آیا تو آپ GitHub پر اسے اسپانسر کر سکتے ہیں۔";
-"Sponsor on GitHub" = "GitHub پر اسپانسر کریں";
 "Changed your mind? Undo in the sidebar puts everything back." = "ارادہ بدل گیا؟ سائیڈبار میں واپس کریں سب کچھ پہلے جیسا کر دیتا ہے۔";
 "See What Changed" = "دیکھیں کیا بدلا";
 "Done" = "ہو گیا";
@@ -444,44 +442,27 @@
 "macOS kept some files out of reach. Full Disk Access can let RemoveMacAI move them." = "macOS نے کچھ فائلیں پہنچ سے باہر رکھیں۔ Full Disk Access ملنے پر RemoveMacAI انہیں منتقل کر سکتا ہے۔";
 "Open Full Disk Access Settings" = "Full Disk Access کی سیٹنگز کھولیں";
 
-/* RemoveMacAI Pro and sponsoring */
-"Pro keeps your Mac the way you set it up. After a macOS update it puts back the settings the update reset, and every Sunday it moves files that rebuild themselves to the Trash." = "Pro آپ کے Mac کو ویسا ہی رکھتا ہے جیسا آپ نے اسے سیٹ کیا تھا۔ macOS اپڈیٹ کے بعد یہ وہ سیٹنگز واپس لگا دیتا ہے جو اپڈیٹ نے ری سیٹ کر دی تھیں، اور ہر اتوار ان فائلوں کو Trash میں ڈال دیتا ہے جو خود سے دوبارہ بن جاتی ہیں۔";
-"License" = "لائسنس";
-
-"Activate" = "فعال کریں";
+/* Maintenance */
+"Maintenance" = "دیکھ بھال";
+"Open Maintenance" = "دیکھ بھال کھولیں";
+"Could not save the maintenance settings." = "دیکھ بھال کی ترتیبات محفوظ نہیں ہو سکیں۔";
+"At login, RemoveMacAI can reapply settings an update reset. Profile changes still need your approval." = "لاگ ان پر RemoveMacAI اپ ڈیٹ سے ری سیٹ ہونے والی سیٹنگز واپس کر سکتا ہے۔ پروفائل کی تبدیلیوں کو اب بھی آپ کی منظوری چاہیے۔";
+"The personal knowledge graph is stopped and empty. RemoveMacAI checks it at every login and stops it again if macOS turned it back on." = "ذاتی نالج گراف رکا ہوا اور خالی ہے۔ RemoveMacAI ہر لاگ اِن پر اسے دیکھتا ہے اور اگر macOS نے اسے پھر آن کیا ہو تو دوبارہ روک دیتا ہے۔";
+"The count never leaves your Mac." = "گنتی آپ کے Mac سے باہر نہیں جاتی۔";
 
 "This Mac has %@ of those files right now." = "اس Mac پر ابھی ایسی %@ فائلیں ہیں۔";
 
-"RemoveMacAI asks Polar about the key only when you press Activate." = "RemoveMacAI صرف اس وقت Polar سے کی کے بارے میں پوچھتا ہے جب آپ فعال کریں دباتے ہیں۔";
-"RemoveMacAI Pro isn't on sale yet." = "RemoveMacAI Pro ابھی فروخت کے لیے دستیاب نہیں۔";
-"Keep It That Way" = "ایسا ہی رکھیں";
 "Put settings back after macOS updates" = "macOS اپڈیٹس کے بعد سیٹنگز واپس لگائیں";
 "Clean up every Sunday" = "ہر اتوار صفائی کریں";
 "The clean-up moves Xcode build data and device support, iPhone and iPad updates, and old macOS installers to the Trash. It never asks for your password." = "صفائی Xcode کا بلڈ ڈیٹا اور ڈیوائس سپورٹ، iPhone اور iPad کی اپڈیٹس، اور پرانے macOS انسٹالرز Trash میں ڈالتی ہے۔ یہ کبھی آپ کا پاس ورڈ نہیں مانگتی۔";
-"Deactivate on This Mac" = "اس Mac پر غیر فعال کریں";
-"Polar doesn't know that license key. Check it and try again." = "Polar اس لائسنس کی کو نہیں پہچانتا۔ اسے چیک کر کے دوبارہ کوشش کریں۔";
-"Polar answered with HTTP %lld." = "Polar نے HTTP %lld کے ساتھ جواب دیا۔";
-"Polar's answer couldn't be read." = "Polar کا جواب پڑھا نہیں جا سکا۔";
-"That license key is %@." = "اس لائسنس کی کی حالت %@ ہے۔";
-"Polar didn't accept that license key." = "Polar نے یہ لائسنس کی قبول نہیں کی۔";
 "Could not write %@." = "%@ نہیں لکھا جا سکا۔";
 "The macOS update reset %lld of your settings, and RemoveMacAI put them back." = "macOS اپڈیٹ نے آپ کی %lld سیٹنگز ری سیٹ کر دیں، اور RemoveMacAI نے انہیں واپس لگا دیا۔";
 "Some didn't change. Open RemoveMacAI to see them." = "کچھ نہیں بدلیں۔ انہیں دیکھنے کے لیے RemoveMacAI کھولیں۔";
 "This macOS has Apple Intelligence features the profile doesn't cover yet. Open RemoveMacAI to turn them off." = "اس macOS میں Apple Intelligence کے ایسے فیچرز ہیں جو پروفائل ابھی کور نہیں کرتا۔ انہیں بند کرنے کے لیے RemoveMacAI کھولیں۔";
 "Moved %@ of files that rebuild themselves to the Trash. Empty the Trash to free the space." = "خود سے دوبارہ بننے والی %@ فائلیں Trash میں ڈال دی گئیں۔ جگہ خالی کرنے کے لیے Trash خالی کریں۔";
 "Sponsor RemoveMacAI" = "RemoveMacAI کو اسپانسر کریں";
-"RemoveMacAI Pro" = "RemoveMacAI Pro";
-"Pro puts these settings back after every macOS update and cleans up every Sunday." = "Pro ہر macOS اپڈیٹ کے بعد یہ سیٹنگز واپس لگا دیتا ہے اور ہر اتوار صفائی کرتا ہے۔";
-"See RemoveMacAI Pro" = "RemoveMacAI Pro دیکھیں";
 "The macOS update reset %lld of your settings" = "macOS اپڈیٹ نے آپ کی %lld سیٹنگز ری سیٹ کر دیں";
 "Put Them Back" = "واپس لگائیں";
-"RemoveMacAI can put them back now. Pro puts them back by itself after every macOS update." = "RemoveMacAI انہیں ابھی واپس لگا سکتا ہے۔ Pro ہر macOS اپڈیٹ کے بعد یہ خود کرتا ہے۔";
-"Confirm Your Subscription" = "اپنی سبسکرپشن کی تصدیق کریں";
-"Pro is paused. Monthly keys are confirmed once a month, so RemoveMacAI can tell the subscription is still on." = "Pro رکا ہوا ہے۔ ماہانہ کلیدوں کی تصدیق مہینے میں ایک بار ہوتی ہے تاکہ RemoveMacAI جان سکے کہ سبسکرپشن ابھی جاری ہے۔";
-"Confirm" = "تصدیق کریں";
-"RemoveMacAI asks Polar about the key only when you press Confirm." = "RemoveMacAI کلید کے بارے میں Polar سے صرف تب پوچھتا ہے جب آپ تصدیق کریں دباتے ہیں۔";
-"Confirm again by" = "اس تاریخ تک دوبارہ تصدیق کریں";
-"The subscription for this key has ended, so Pro is off on this Mac." = "اس کلید کی سبسکرپشن ختم ہو گئی ہے، اس لیے اس Mac پر Pro بند ہے۔";
 "Stop the personal knowledge graph" = "ذاتی نالج گراف روکیں";
 "Stops macOS building its database of the people, places and messages in your life, and empties the one it has." = "macOS کو آپ کی زندگی کے لوگوں، جگہوں اور پیغامات کا ڈیٹابیس بنانے سے روکتا ہے اور موجودہ ڈیٹابیس کو خالی کرتا ہے۔";
 "Needs Full Disk Access. Siri and Spotlight may suggest people and places less well. Apps and Siri still keep their own activity logs on your Mac. Undo lets macOS build the database again." = "فل ڈسک ایکسیس درکار ہے۔ Siri اور Spotlight لوگوں اور جگہوں کی تجاویز کم اچھی دے سکتے ہیں۔ ایپس اور Siri پھر بھی آپ کے Mac پر اپنی سرگرمی کے لاگ رکھتے ہیں۔ واپس لینے پر macOS ڈیٹابیس دوبارہ بنا سکتا ہے۔";
@@ -497,7 +478,6 @@
 "Check Every Week" = "ہر ہفتے دیکھیں";
 "No Thanks" = "نہیں، شکریہ";
 
-"The personal knowledge graph is stopped and empty. Pro checks it at every login and stops it again if macOS turned it back on." = "ذاتی نالج گراف رکا ہوا اور خالی ہے۔ Pro ہر لاگ اِن پر اسے دیکھتا ہے اور اگر macOS نے اسے پھر آن کیا ہو تو دوبارہ روک دیتا ہے۔";
 "What macOS has collected about you" = "macOS نے آپ کے بارے میں کیا جمع کیا ہے";
 "messages, calls and other interactions" = "میسجز، کالز اور دوسری بات چیت";
 "facts about people, places and events" = "لوگوں، جگہوں اور واقعات کے بارے میں حقائق";
@@ -507,14 +487,10 @@
 "macOS keeps a database of the people, messages and places in your life, even with Apple Intelligence off. To count what's in it, RemoveMacAI needs Full Disk Access. macOS will warn that the app can read your data. It only reads this one folder and sends nothing." = "Apple Intelligence بند ہونے پر بھی macOS آپ کی زندگی کے لوگوں، میسجز اور جگہوں کا ڈیٹابیس رکھتا ہے۔ اس میں کیا ہے یہ گننے کے لیے RemoveMacAI کو Full Disk Access چاہیے۔ macOS خبردار کرے گا کہ ایپ آپ کا ڈیٹا پڑھ سکتی ہے۔ یہ صرف یہی ایک فولڈر پڑھتی ہے اور کچھ نہیں بھیجتی۔";
 "Check Again" = "دوبارہ دیکھیں";
 "Stop It…" = "اسے روکیں…";
-"Stop It with Pro" = "Pro سے روکیں";
-"Pro stops it and keeps it stopped after every restart." = "Pro اسے روکتا ہے اور ہر ری اسٹارٹ کے بعد رکا رکھتا ہے۔";
-"Pro. Needs Full Disk Access. Siri and Spotlight may suggest people and places less well. Apps and Siri still keep their own activity logs on your Mac. Undo lets macOS build the database again." = "Pro. فل ڈسک ایکسیس درکار ہے۔ Siri اور Spotlight لوگوں اور جگہوں کی تجاویز کم اچھی دے سکتے ہیں۔ ایپس اور Siri پھر بھی آپ کے Mac پر اپنی سرگرمی کے لاگ رکھتے ہیں۔ واپس لینے پر macOS ڈیٹابیس دوبارہ بنا سکتا ہے۔";
 "people" = "لوگ";
 
 "conversations" = "گفتگوئیں";
 "facts" = "حقائق";
-"once" = "ایک بار";
 
 "Personal knowledge graph" = "ذاتی نالج گراف";
 "macOS has logged %@ of your conversations." = "macOS نے آپ کی %@ گفتگوئیں درج کی ہیں۔";
@@ -526,34 +502,12 @@
 "To count it, RemoveMacAI needs Full Disk Access" = "گننے کے لیے RemoveMacAI کو Full Disk Access چاہیے";
 "Open Full Disk Access Settings." = "Full Disk Access کی سیٹنگز کھولیں۔";
 "Turn on RemoveMacAI." = "RemoveMacAI کو آن کریں۔";
-"Free. The count never leaves your Mac." = "مفت۔ گنتی آپ کے Mac سے باہر نہیں جاتی۔";
 
 "Siri and Spotlight will be worse at suggesting people and places. Undo lets macOS start logging again." = "Siri اور Spotlight لوگوں اور جگہوں کی تجاویز کم بہتر دیں گے۔ Undo سے macOS دوبارہ درج کرنے لگے گا۔";
-"Already bought it?" = "پہلے ہی خرید لیا؟";
-"Paste your license key" = "اپنی لائسنس کی پیسٹ کریں";
-"I build RemoveMacAI on my own." = "میں RemoveMacAI اکیلا بناتا ہوں۔";
 
-"Stops the knowledge graph" = "نالج گراف روکتا ہے";
-
-"Fixes what updates reset" = "اپ ڈیٹس کی ری سیٹ کردہ سیٹنگز ٹھیک کرتا ہے";
-
-"Cleans up every Sunday" = "ہر اتوار صفائی";
-
-"Lifetime" = "لائف ٹائم";
-
-"Yearly" = "سالانہ";
-"a year" = "فی سال";
-"Monthly" = "ماہانہ";
-"a month" = "فی ماہ";
-"Every plan covers up to three Macs." = "ہر پلان تین Mac تک کے لیے ہے۔";
-"Buy RemoveMacAI Pro" = "RemoveMacAI Pro خریدیں";
-"Setting up Macs for a team? Pro Team covers 10 Macs for $99 a year." = "کسی ٹیم کے لیے Mac سیٹ کر رہے ہیں؟ Pro Team $99 سالانہ میں 10 Mac کور کرتا ہے۔";
-"The personal knowledge graph is stopped and empty. macOS may turn it back on after a restart, and only Pro stops it again." = "ذاتی نالج گراف رکا ہوا اور خالی ہے۔ ری اسٹارٹ کے بعد macOS اسے دوبارہ آن کر سکتا ہے، اور اسے دوبارہ صرف Pro روکتا ہے۔";
 "If macOS asks, choose Quit & Reopen, then come back here." = "اگر macOS پوچھے تو \"Quit & Reopen\" منتخب کریں، پھر یہاں واپس آئیں۔";
 
-"Stopping the personal knowledge graph is part of Pro, because macOS turns it back on at every restart and Pro puts it back. Get Pro at %@" = "ذاتی نالج گراف کو روکنا Pro کا حصہ ہے، کیونکہ macOS ہر ری اسٹارٹ پر اسے دوبارہ آن کرتا ہے اور Pro اسے پھر روکتا ہے۔ Pro یہاں سے لیں: %@";
 "%lld of %lld features are switched on here, so they stay on with their models. Switch off the ones you don't use." = "یہاں %2$lld میں سے %1$lld فیچرز آن ہیں، اس لیے وہ اپنے ماڈلز کے ساتھ آن رہیں گے۔ جو آپ استعمال نہیں کرتے انہیں بند کریں۔";
-"Confirm Subscription" = "سبسکرپشن کی تصدیق کریں";
 "macOS may call the profile unsigned. That's normal, because RemoveMacAI makes it on your Mac." = "macOS پروفائل کو غیر دستخط شدہ کہہ سکتا ہے۔ یہ معمول کی بات ہے، کیونکہ RemoveMacAI اسے آپ کے Mac پر بناتا ہے۔";
 "If System Settings says the profile couldn't be removed, click Cancel here. Other settings may already have changed. Undo puts them back. You can report this on GitHub with Help › Report a Problem." = "اگر سسٹم سیٹنگز بتائے کہ پروفائل ہٹایا نہیں جا سکا، تو یہاں منسوخ کریں پر کلک کریں۔ دوسری ترتیبات پہلے ہی بدل چکی ہو سکتی ہیں۔ ”واپس کریں“ انہیں بحال کرتا ہے۔ آپ مدد › مسئلہ رپورٹ کریں کے ذریعے GitHub پر اس کی رپورٹ کر سکتے ہیں۔";
 "If System Settings says the profile couldn't be installed, click Cancel here. Other settings may already have changed. Undo puts them back. You can report this on GitHub with Help › Report a Problem." = "اگر سسٹم سیٹنگز بتائے کہ پروفائل انسٹال نہیں ہو سکا، تو یہاں منسوخ کریں پر کلک کریں۔ دوسری ترتیبات پہلے ہی بدل چکی ہو سکتی ہیں۔ ”واپس کریں“ انہیں بحال کرتا ہے۔ آپ مدد › مسئلہ رپورٹ کریں کے ذریعے GitHub پر اس کی رپورٹ کر سکتے ہیں۔";
@@ -562,11 +516,8 @@
 "Could not save the Dock settings." = "Dock کی ترتیبات محفوظ نہیں ہو سکیں۔";
 "Could not restore %@ %@." = "%@ %@ بحال نہیں ہو سکا۔";
 "Could not restore Library visibility." = "لائبریری فولڈر کی نمائش بحال نہیں ہو سکی۔";
-"Could not save Pro settings." = "Pro کی ترتیبات محفوظ نہیں ہو سکیں۔";
 "Install the RemoveMacAI app first, then open it again." = "پہلے RemoveMacAI ایپ انسٹال کریں، پھر اسے دوبارہ کھولیں۔";
 "Move RemoveMacAI to Applications and open it again." = "RemoveMacAI کو ایپلیکیشنز میں منتقل کریں اور دوبارہ کھولیں۔";
-"No Pro key is activated on this Mac." = "اس Mac پر کوئی Pro کلید فعال نہیں ہے۔";
-"This Pro key does not need monthly confirmation." = "اس Pro کلید کو ماہانہ تصدیق کی ضرورت نہیں۔";
 "GitHub is limiting requests right now. Try again in a while." = "GitHub اس وقت درخواستیں محدود کر رہا ہے۔ کچھ دیر بعد دوبارہ کوشش کریں۔";
 "GitHub answered with HTTP %lld." = "GitHub نے HTTP %lld کے ساتھ جواب دیا۔";
 "The latest release is tagged \"%@\", which isn't a version number." = "تازہ ترین ریلیز کا ٹیگ ”%@“ ہے، جو ورژن نمبر نہیں ہے۔";
@@ -600,11 +551,6 @@
 "Choose what to remove" = "منتخب کریں کہ کیا ہٹانا ہے";
 "Moves to Trash" = "ردی کی ٹوکری میں جاتا ہے";
 "Deletes immediately" = "فوراً حذف ہوتا ہے";
-"Keep your Mac the way you set it." = "اپنے Mac کو اپنی سیٹنگز کے مطابق رکھیں۔";
-"Clear its personal records and block new entries. Pro checks again at login if macOS turns it back on." = "ذاتی ریکارڈ مٹاتا اور نئی اندراجات روکتا ہے۔ لاگ ان پر Pro دیکھتا ہے کہ macOS نے اسے دوبارہ چالو تو نہیں کیا۔";
-"At login, Pro reapplies settings an update reset. Profile changes still need your approval." = "لاگ ان پر Pro اپ ڈیٹ سے ری سیٹ ہونے والی سیٹنگز واپس کرتا ہے۔ پروفائل کی تبدیلیوں کو اب بھی آپ کی منظوری چاہیے۔";
-"Turn on the Pro features you want after activation." = "فعال کرنے کے بعد اپنی پسند کی Pro خصوصیات چالو کریں۔";
-"Monthly keys need confirmation each month. Pro pauses when overdue. No automatic online license checks." = "ماہانہ کلیدوں کی ہر ماہ تصدیق ضروری ہے۔ وقت گزرنے پر Pro رک جاتا ہے۔ لائسنس کی خودکار آن لائن جانچ نہیں ہوتی۔";
 
 "More tools, if you want them" = "اگر آپ چاہیں تو مزید ٹولز";
 
@@ -625,8 +571,6 @@
 "%@ of models out of %@ of storage" = "%2$@ اسٹوریج میں سے %1$@ ماڈلز";
 
 "macOS may ask for your password." = "macOS آپ کا پاس ورڈ مانگ سکتا ہے۔";
-
-"Activation checks your key with Polar." = "فعال کرتے وقت Polar سے آپ کی کلید کی تصدیق ہوتی ہے۔";
 
 "Turn off its features and delete its models." = "اس کے فیچرز بند کریں اور ماڈلز حذف کریں۔";
 

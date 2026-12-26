@@ -1,59 +1,33 @@
 import Foundation
 
-/// RemoveMacAI Pro keeps a Mac the way it was set up: after a macOS update it
-/// puts back the settings the update reset, and once a week it moves files
-/// that rebuild themselves to the Trash. A license key from Polar unlocks it.
-/// The key is checked with Polar only when someone enters it, or presses
-/// Confirm once a month for a monthly key, so RemoveMacAI still makes no
-/// network requests on its own.
-enum Pro {
-  /// The Polar organization that sells Pro. Empty until the store is set up,
-  /// and then the app and the command line say Pro isn't on sale yet.
-  static let organizationID = "91229996-8b07-47a8-ba67-cef130e3e649"
-  /// The checkout link, tagged with the place it was opened from.
-  static func buyURL(from source: String) -> URL {
-    URL(string: "https://buy.polar.sh/polar_cl_Z54NOJc9JPvxDO9zsGYEZIzKMtxZ4jj2YU1KO1126Dd?utm_source=\(source)")!
-  }
-  static var forSale: Bool { !organizationID.isEmpty }
-
-  /// Keys from the monthly plan. Polar revokes them when the subscription
-  /// ends, so they ask to be confirmed every month.
-  static let monthlyBenefitID = "da802b97-7e34-4409-bf73-e0c121228707"
-  static let confirmEvery: TimeInterval = 35 * 24 * 60 * 60
-
+/// Keeps a Mac the way it was set up: after a macOS update it puts back the
+/// settings the update reset, at every login it checks that the knowledge
+/// graph is still stopped, and once a week it moves files that rebuild
+/// themselves to the Trash. It makes no network requests.
+enum Maintenance {
   /// Storage items a weekly clean-up may move. All of them rebuild or download
   /// again on their own, and they all go to the Trash.
   static let cleanable = ["derived-data", "device-support", "ios-firmware", "installers"]
 
   struct State: Codable, Equatable {
-    var key: String?
-    var activation: String?
+    /// Put settings back at login after a macOS update.
     var watch = false
     var lastBuild: String?
     var lastFailure: String?
     var weeklyClean: [String] = []
-    /// For a monthly key, when Pro pauses until the key is confirmed again.
-    var confirmBy: Date?
 
     init() {}
 
-    /// Pro works: there's a key, and a monthly one is confirmed.
-    func on(at now: Date = Date()) -> Bool { key != nil && !paused(at: now) }
-    func paused(at now: Date = Date()) -> Bool { key != nil && confirmBy.map { $0 <= now } == true }
-
     init(from decoder: Decoder) throws {
       let c = try decoder.container(keyedBy: CodingKeys.self)
-      key = try c.decodeIfPresent(String.self, forKey: .key)
-      activation = try c.decodeIfPresent(String.self, forKey: .activation)
       watch = try c.decodeIfPresent(Bool.self, forKey: .watch) ?? false
       lastBuild = try c.decodeIfPresent(String.self, forKey: .lastBuild)
       lastFailure = try c.decodeIfPresent(String.self, forKey: .lastFailure)
       weeklyClean = try c.decodeIfPresent([String].self, forKey: .weeklyClean) ?? []
-      confirmBy = try c.decodeIfPresent(Date.self, forKey: .confirmBy)
     }
   }
 
-  static var url: URL { Engine.folder.appendingPathComponent("pro.json") }
+  static var url: URL { Engine.folder.appendingPathComponent("maintenance.json") }
 
   static func load() -> State {
     guard let data = try? Data(contentsOf: url), let state = try? JSONDecoder().decode(State.self, from: data) else { return State() }
@@ -66,134 +40,7 @@ enum Pro {
       try FileManager.default.createDirectory(at: Engine.folder, withIntermediateDirectories: true)
       try JSONEncoder().encode(state).write(to: url, options: .atomic)
       return nil
-    } catch { return String(localized: "Could not save Pro settings.") }
-  }
-
-  static var unlocked: Bool { load().on() }
-
-  // MARK: license
-
-  enum LicenseError: LocalizedError, Equatable {
-    case notForSale, notFound, refused(String), status(Int), network(String), unreadable, ended
-
-    var errorDescription: String? {
-      switch self {
-      case .notForSale: return String(localized: "RemoveMacAI Pro isn't on sale yet.")
-      case .notFound: return String(localized: "Polar doesn't know that license key. Check it and try again.")
-      case .refused(let detail): return detail
-      case .status(let code): return String(localized: "Polar answered with HTTP \(code).")
-      case .network(let detail): return detail
-      case .unreadable: return String(localized: "Polar's answer couldn't be read.")
-      case .ended: return String(localized: "The subscription for this key has ended, so Pro is off on this Mac.")
-      }
-    }
-  }
-
-  /// Activates the key on this Mac and keeps it. Asks Polar, so it runs only
-  /// when someone enters a key.
-  static func activate(_ key: String) -> LicenseError? {
-    let key = key.trimmed
-    guard forSale else { return .notForSale }
-    let body = ["key": key, "organization_id": organizationID, "label": Host.current().localizedName ?? "Mac"]
-    switch post("activate", body).flatMap({ activation(status: $0.0, json: $0.1) }) {
-    case .failure(let error): return error
-    case .success(let (id, monthly)):
-      var state = load()
-      state.key = key
-      state.activation = id
-      state.confirmBy = monthly ? Date().addingTimeInterval(confirmEvery) : nil
-      if let problem = save(state) {
-        _ = post("deactivate", ["key": key, "organization_id": organizationID, "activation_id": id])
-        return .refused(problem)
-      }
-      return nil
-    }
-  }
-
-  /// The activation id from Polar's answer to an activation, and whether the key is a monthly one.
-  static func activation(status: Int, json: [String: Any]) -> Result<(String, Bool), LicenseError> {
-    switch status {
-    case 200:
-      guard let id = json["id"] as? String else { return .failure(.unreadable) }
-      let license = json["license_key"] as? [String: Any]
-      if let s = license?["status"] as? String, s != "granted" {
-        return .failure(.refused(String(localized: "That license key is \(s).")))
-      }
-      return .success((id, license?["benefit_id"] as? String == monthlyBenefitID))
-    case 404: return .failure(.notFound)
-    case 400, 403, 422:
-      return .failure(.refused(json["detail"] as? String ?? String(localized: "Polar didn't accept that license key.")))
-    default: return .failure(.status(status))
-    }
-  }
-
-  /// Asks Polar whether a monthly key's subscription is still on. Runs only
-  /// when someone presses Confirm. Turns Pro off when it has ended.
-  static func confirm() -> LicenseError? {
-    var state = load()
-    guard let key = state.key, state.confirmBy != nil else { return nil }
-    var body = ["key": key, "organization_id": organizationID]
-    body["activation_id"] = state.activation
-    switch post("validate", body).flatMap({ confirmation(status: $0.0, json: $0.1) }) {
-    case .failure(.ended):
-      setWatch(false)
-      setWeeklyClean([])
-      if let problem = save(State()) { return .refused(problem) }
-      return .ended
-    case .failure(let error): return error
-    case .success:
-      state = load()
-      state.confirmBy = Date().addingTimeInterval(confirmEvery)
-      if let problem = save(state) { return .refused(problem) }
-      return nil
-    }
-  }
-
-  static func confirmation(status: Int, json: [String: Any]) -> Result<Void, LicenseError> {
-    switch status {
-    case 200: return json["status"] as? String == "granted" ? .success(()) : .failure(.ended)
-    case 404: return .failure(.ended)
-    default: return .failure(.status(status))
-    }
-  }
-
-  /// Frees this Mac's activation, so the key works on another one, and turns Pro off here.
-  static func deactivate() -> LicenseError? {
-    let state = load()
-    if let key = state.key, let activation = state.activation, forSale {
-      switch post("deactivate", ["key": key, "organization_id": organizationID, "activation_id": activation]) {
-      case .failure(let error): return error
-      case .success(let (status, _)):
-        guard (200..<300).contains(status) || status == 404 else { return .status(status) }
-      }
-    }
-    setWatch(false)
-    setWeeklyClean([])
-    if let problem = save(State()) { return .refused(problem) }
-    return nil
-  }
-
-  static var post: (String, [String: String]) -> Result<(Int, [String: Any]), LicenseError> = request
-
-  static func request(_ path: String, _ body: [String: String]) -> Result<(Int, [String: Any]), LicenseError> {
-    var request = URLRequest(url: URL(string: "https://api.polar.sh/v1/customer-portal/license-keys/\(path)")!, timeoutInterval: 20)
-    request.httpMethod = "POST"
-    request.setValue("application/json", forHTTPHeaderField: "Content-Type")
-    request.httpBody = try? JSONSerialization.data(withJSONObject: body)
-    let done = DispatchSemaphore(value: 0)
-    var result: Result<(Int, [String: Any]), LicenseError> = .failure(.unreadable)
-    URLSession.shared.dataTask(with: request) { data, response, error in
-      defer { done.signal() }
-      if let error {
-        result = .failure(.network(error.localizedDescription))
-        return
-      }
-      let status = (response as? HTTPURLResponse)?.statusCode ?? 0
-      let json = data.flatMap { try? JSONSerialization.jsonObject(with: $0) as? [String: Any] } ?? [:]
-      result = .success((status, json))
-    }.resume()
-    done.wait()
-    return result
+    } catch { return String(localized: "Could not save the maintenance settings.") }
   }
 
   // MARK: background agents
@@ -223,14 +70,24 @@ enum Pro {
     return nil
   }
 
-  /// Points agents whose program is gone, such as after a Homebrew upgrade, at this one.
-  static func repairAgents() {
-    guard getuid() != 0, persistentProblem() == nil else { return }
-    for label in [watchLabel, cleanLabel, Updates.label] {
-      guard let plist = NSDictionary(contentsOfFile: agentPath(label)), let program = plist["ProgramArguments"] as? [String],
-        let old = program.first, !FileManager.default.fileExists(atPath: old)
-      else { continue }
-      _ = install(label, arguments: Array(program.dropFirst()), weekly: plist["RunAtLoad"] == nil)
+  /// Makes the agents match what is turned on: adds a missing one, and
+  /// corrects one whose program is gone, such as after a Homebrew upgrade, or
+  /// whose command is wrong.
+  static func repairAgents(
+    binary: String = binary, installer: Bool = ProcessInfo.processInfo.environment["REMOVEMACAI_UNDO"] != nil
+  ) {
+    guard getuid() != 0, persistentProblem(binary, installer: installer) == nil else { return }
+    let state = load()
+    let watch = state.watch || Engine.loadJournal().entries[KnowledgeGraph.key] != nil
+    let agents = [
+      (label: watchLabel, arguments: ["maintenance", "check"], weekly: false, on: watch),
+      (label: cleanLabel, arguments: ["maintenance", "sweep"], weekly: true, on: !state.weeklyClean.isEmpty),
+      (label: Updates.label, arguments: ["updates"], weekly: true, on: Updates.weekly),
+    ]
+    for agent in agents where agent.on {
+      let program = NSDictionary(contentsOfFile: agentPath(agent.label))?["ProgramArguments"] as? [String] ?? []
+      if let old = program.first, FileManager.default.fileExists(atPath: old), Array(program.dropFirst()) == agent.arguments { continue }
+      _ = install(agent.label, arguments: agent.arguments, weekly: agent.weekly, binary: binary, installer: installer)
     }
   }
 
@@ -278,7 +135,7 @@ enum Pro {
     state.lastFailure = nil
     if let problem = save(state) { return problem }
     if on {
-      if let problem = install(watchLabel, arguments: ["pro", "check"], weekly: false, binary: binary) {
+      if let problem = install(watchLabel, arguments: ["maintenance", "check"], weekly: false, binary: binary) {
         return save(previous) ?? problem
       }
       return nil
@@ -295,7 +152,7 @@ enum Pro {
     state.weeklyClean = ids.filter(cleanable.contains)
     if let problem = save(state) { return problem }
     if !state.weeklyClean.isEmpty {
-      if let problem = install(cleanLabel, arguments: ["pro", "sweep"], weekly: true, binary: binary) {
+      if let problem = install(cleanLabel, arguments: ["maintenance", "sweep"], weekly: true, binary: binary) {
         return save(previous) ?? problem
       }
       return nil
@@ -316,18 +173,21 @@ enum Pro {
     Tweaks.all.filter {
       journaled.contains($0.id) && !$0.inProfile && [TweakState.notApplied, .partial].contains(state($0))
         // Without Full Disk Access its state is unknown, not reset.
-        && !($0.changes == [.knowledgeGraph] && (!unlocked || KnowledgeGraph.access() == .denied))
+        && !($0.changes == [.knowledgeGraph] && KnowledgeGraph.access() == .denied)
     }
   }
 
-  /// Without Pro, the settings a macOS update reset, once per update.
+  /// When nothing puts them back at login, the settings a macOS update reset,
+  /// once per update. The knowledge graph has a login check of its own.
   static func resetByUpdate(state tweakState: (Tweak) -> TweakState) -> [Tweak] {
     var state = load()
-    guard getuid() != 0, !state.on(), state.lastBuild != build else { return [] }
+    guard getuid() != 0, !state.watch, state.lastBuild != build else { return [] }
     let first = state.lastBuild == nil
     state.lastBuild = build
     save(state)
-    return first ? [] : drifted(journaled: Set(Engine.loadJournal().entries.values.map(\.tweak)), state: tweakState)
+    guard !first else { return [] }
+    return drifted(journaled: Set(Engine.loadJournal().entries.values.map(\.tweak)), state: tweakState)
+      .filter { $0.changes != [.knowledgeGraph] }
   }
 
   /// Waits between knowledge graph checks. The self-test makes it instant.
@@ -368,7 +228,6 @@ enum Pro {
   /// says when the profile needs approving again.
   static func check(snapshot: Snapshot = Snapshot(), stateOf: ((Tweak) -> TweakState)? = nil) {
     var state = load()
-    guard state.on() else { return }
     defer { keepKnowledgeGraph() }
     guard state.watch, state.lastBuild != build else { return }
     if state.lastBuild == nil {
@@ -421,7 +280,7 @@ enum Pro {
   /// Runs every Sunday: moves the chosen items to the Trash.
   static func sweep() {
     let state = load()
-    guard state.on(), !state.weeklyClean.isEmpty else { return }
+    guard !state.weeklyClean.isEmpty else { return }
     let items = sweepable(state.weeklyClean)
     guard !items.isEmpty else { return }
     let result = Storage.clean(items)
@@ -443,29 +302,7 @@ enum Pro {
     case nil, "status":
       status()
       return true
-    case "activate":
-      guard args.count == 2 else { Term.fail("give the license key: removemacai pro activate <key>") }
-      if let error = activate(args[1]) { Term.fail(error.localizedDescription) }
-      print(Term.green("✓") + " RemoveMacAI Pro is on for this Mac.")
-      print(Term.dim("Turn on what you want: removemacai pro watch on    removemacai pro clean on"))
-      return true
-    case "confirm":
-      let state = load()
-      guard state.key != nil else { Term.fail(String(localized: "No Pro key is activated on this Mac.")) }
-      guard state.confirmBy != nil else {
-        print(String(localized: "This Pro key does not need monthly confirmation."))
-        return true
-      }
-      if let error = confirm() { Term.fail(error.localizedDescription) }
-      print(Term.green("✓") + " Your subscription is on. RemoveMacAI asks again in a month.")
-      return true
-    case "deactivate":
-      if let error = deactivate() { Term.fail(error.localizedDescription) }
-      print(Term.green("✓") + " RemoveMacAI Pro is off for this Mac, and its key can be used on another one.")
-      return true
     case "watch", "clean":
-      if load().paused() { Term.fail("RemoveMacAI Pro is paused until you confirm your subscription: removemacai pro confirm") }
-      guard unlocked else { Term.fail("that's part of RemoveMacAI Pro. Activate a key first: removemacai pro activate <key>") }
       let on: Bool
       switch args.dropFirst().first {
       case "on": on = true
@@ -489,26 +326,13 @@ enum Pro {
       sweep()
       return true
     default:
-      Term.fail("unknown pro command \"\(args[0])\". Use status, activate, confirm, deactivate, watch or clean")
+      Term.fail("unknown maintenance command \"\(args[0])\". Use status, watch or clean")
     }
   }
 
   static func status() {
     let state = load()
-    guard state.key != nil else {
-      print("RemoveMacAI Pro is off.")
-      print("Pro puts back the settings a macOS update resets, and moves files that rebuild themselves to the Trash every week.")
-      print(forSale ? "Pro is $49 once, $19 a year or $2.99 a month for up to three Macs. Get a key at \(buyURL(from: "cli-status").absoluteString), then run: removemacai pro activate <key>" : "It isn't on sale yet.")
-      return
-    }
-    if state.paused() {
-      print(Term.yellow("RemoveMacAI Pro is paused.") + " Monthly keys are confirmed once a month. Run: removemacai pro confirm")
-      return
-    }
-    print(Term.green("RemoveMacAI Pro is on."))
-    if let date = state.confirmBy {
-      print("  Confirm again by:     " + date.formatted(date: .abbreviated, time: .omitted))
-    }
+    print(Term.bold("Maintenance"))
     print("  After macOS updates:  " + (state.watch ? Term.green("puts settings back") : Term.dim("off")))
     print("  Weekly clean-up:      " + (state.weeklyClean.isEmpty ? Term.dim("off") : Term.green(state.weeklyClean.joined(separator: ", "))))
   }

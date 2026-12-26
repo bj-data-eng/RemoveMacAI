@@ -549,10 +549,6 @@ struct StorageView: View {
         if let message = model.cleanMessage {
           Section {
             Text(message).foregroundStyle(.secondary).textSelection(.enabled)
-            if model.cleanThanks && !model.proState.on() {
-              Link("Sponsor on GitHub", destination: URL(string: "https://github.com/sponsors/omlahore")!)
-          .buttonStyle(RoseLinkStyle())
-            }
             if model.cleanProtected {
               Text("macOS kept some files out of reach. Full Disk Access can let RemoveMacAI move them.")
                 .foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)

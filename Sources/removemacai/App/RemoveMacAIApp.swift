@@ -61,7 +61,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         returnID: AEReturnID(kAutoGenerateReturnID), transactionID: AETransactionID(kAnyTransactionID))
       _ = try? reopen.sendEvent(options: [.noReply], timeout: 1)
     }
-    if !SampleMode.active { Task.detached { Pro.repairAgents() } }
+    if !SampleMode.active { Task.detached { Maintenance.repairAgents() } }
     #if DEBUG
       if let dir = ProcessInfo.processInfo.environment["REMOVEMACAI_SNAPSHOTS"] { Snapshots.run(into: dir) }
     #endif
@@ -116,7 +116,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
   /// never replaces a file there that isn't a link.
   static func installCommandLineTool() {
     guard let binary = Bundle.main.executablePath else { return }
-    if let problem = Pro.persistentProblem(binary) {
+    if let problem = Maintenance.persistentProblem(binary) {
       return message(String(localized: "The removemacai command wasn't installed."), problem)
     }
     let path = CommandLineTool.path

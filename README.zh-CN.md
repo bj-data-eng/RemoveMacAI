@@ -59,11 +59,18 @@ macOS 会按自己的安排删除这些文件，所以“储存空间”可能�
 可以。听写是单独的设置，它的语音模型不会被删除。
 
 **RemoveMacAI 会联网吗？**
-它不收集使用统计。点击“检查更新…”时，它会向 GitHub 查询最新版本号。开启每周检查后，它也会每周向 GitHub 查询版本号。激活 Pro 密钥时，它会把密钥和这台 Mac 的名称发送给 Polar。停用密钥和确认月度密钥也需要联网联系 Polar。Pro 的其他功能可以离线使用。
+它不收集使用统计。点击“检查更新…”时，它会向 GitHub 查询最新版本号。开启每周检查后，它也会每周向 GitHub 查询版本号。
 
-## RemoveMacAI Pro
+## 维护
 
-以上功能全部免费。Pro 会在每次 macOS 更新后自动恢复被重置的设置，并在每个星期日把可以自行重建的文件移到废纸篓。一次性购买 $49，或每年 $19，或每月 $2.99，最多用于三台 Mac。[获取密钥](https://buy.polar.sh/polar_cl_Z54NOJc9JPvxDO9zsGYEZIzKMtxZ4jj2YU1KO1126Dd?utm_source=readme-zh)
+在应用的“维护”页面，可以打开两项自动任务：macOS 更新后登录时恢复被重置的设置，以及每个星期日把可以自行重建的文件移到废纸篓。也可以使用命令行：
+
+```sh
+removemacai maintenance watch on
+removemacai maintenance clean on
+```
+
+个人知识图谱停止后，RemoveMacAI 会在每次登录时检查，并在需要时再次停止它。
 
 ## 系统要求
 

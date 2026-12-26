@@ -170,9 +170,7 @@ struct KnowledgeGraphHero: View {
       Text(headline).font(.system(size: 28, weight: .semibold)).fixedSize(horizontal: false, vertical: true)
         .frame(maxWidth: 570, alignment: .leading)
       if info.stopped {
-        Text(model.proState.on()
-          ? "The personal knowledge graph is stopped and empty. Pro checks it at every login and stops it again if macOS turned it back on."
-          : "The personal knowledge graph is stopped and empty. macOS may turn it back on after a restart, and only Pro stops it again.")
+        Text("The personal knowledge graph is stopped and empty. RemoveMacAI checks it at every login and stops it again if macOS turned it back on.")
           .foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
       } else if model.currentAI?.isEmpty == true && info.status == .counted {
         Text("Apple Intelligence is off, but your Mac still builds its personal knowledge graph.")
@@ -288,9 +286,7 @@ struct KnowledgeGraphView: View {
       Text("Counts only. No names or message text. Nothing sent.").font(.caption).foregroundStyle(.secondary)
     }
     if info.stopped {
-      Text(model.proState.on()
-        ? "The personal knowledge graph is stopped and empty. Pro checks it at every login and stops it again if macOS turned it back on."
-        : "The personal knowledge graph is stopped and empty. macOS may turn it back on after a restart, and only Pro stops it again.")
+      Text("The personal knowledge graph is stopped and empty. RemoveMacAI checks it at every login and stops it again if macOS turned it back on.")
         .foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
     }
     VStack(alignment: .leading, spacing: 8) {
@@ -327,7 +323,7 @@ struct KnowledgeGraphView: View {
       Divider()
       Text("Full Disk Access can allow access to all your files. This count reads only the graph's files. You can revoke access in System Settings.")
         .font(.callout).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
-      Text("Free. The count never leaves your Mac.").font(.caption).foregroundStyle(.secondary)
+      Text("The count never leaves your Mac.").font(.caption).foregroundStyle(.secondary)
     case .missing:
       Text("The knowledge graph files were not found.").foregroundStyle(.secondary)
     case .unsupported:
@@ -349,15 +345,10 @@ struct KnowledgeGraphView: View {
 
 struct GraphAction: View {
   @Environment(AppModel.self) private var model
-  var source = "app-knowledge-graph"
   var body: some View {
-    if model.proState.on(), let tweak = Tweaks.tweak(KnowledgeGraph.key) {
+    if let tweak = Tweaks.tweak(KnowledgeGraph.key) {
       Button("Stop It…") { model.toggle(tweak, true); model.reviewing = true }
         .buttonStyle(PrimaryActionStyle()).controlSize(.large)
-    } else if model.proState.paused() {
-      Button("Confirm Subscription") { model.page = .pro }.buttonStyle(PrimaryActionStyle())
-    } else if Pro.forSale {
-      Link("Stop It with Pro", destination: Pro.buyURL(from: source)).buttonStyle(PrimaryActionStyle()).controlSize(.large)
     }
   }
 }
@@ -368,12 +359,7 @@ struct KnowledgeGraphPrivacyRow: View {
   @State private var info = GraphInfo(status: .loading)
   var body: some View {
     VStack(alignment: .leading, spacing: 12) {
-      if model.proState.on() { TweakRow(tweak: tweak) }
-      else {
-        Text(L(tweak.title)).font(.headline)
-        Text(L(tweak.detail)).font(.callout).foregroundStyle(.secondary)
-        if let caveat = tweak.caveat { Text(L(caveat)).font(.caption).foregroundStyle(.secondary) }
-      }
+      TweakRow(tweak: tweak)
       if info.stopped {
         Text("The knowledge graph is stopped").foregroundStyle(.secondary)
         Button("Undo…") { model.page = .changes }.buttonStyle(RoseLinkStyle())
@@ -384,7 +370,6 @@ struct KnowledgeGraphPrivacyRow: View {
         } else if info.status == .denied {
           Text("To count it, RemoveMacAI needs Full Disk Access").font(.callout).foregroundStyle(.secondary)
         }
-        if !model.proState.on() { GraphAction(source: "app-privacy-knowledge-graph") }
       }
       Button("Inspect…") { model.page = .graph }.buttonStyle(RoseLinkStyle())
     }.padding(.vertical, 8)

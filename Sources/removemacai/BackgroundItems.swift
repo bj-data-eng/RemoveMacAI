@@ -74,7 +74,7 @@ enum BackgroundItems {
     ("/Library/LaunchDaemons", true),
   ]
 
-  /// Every third-party agent and daemon, Apple's own and Pro's left out.
+  /// Every third-party agent and daemon, Apple's own and RemoveMacAI's left out.
   static func scan() -> [BackgroundItem] {
     var items: [BackgroundItem] = []
     for (folder, system) in folders {
@@ -252,7 +252,7 @@ enum BackgroundItems {
   /// launchd can take a moment to unload an item after bootout returns.
   static func stopped(_ item: BackgroundItem, tries: Int = 5) -> Bool {
     for attempt in 0..<tries {
-      if attempt > 0 { Pro.pause(1) }
+      if attempt > 0 { Maintenance.pause(1) }
       if !isLoaded(item) { return true }
     }
     return false

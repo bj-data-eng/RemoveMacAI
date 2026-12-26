@@ -14,7 +14,7 @@ enum Snapshots {
     model.page = .overview
     model.showMoreTools = true
     model.sampleUpdatesAsked = true
-    model.samplePro = Pro.State()
+    model.sampleMaintenance = Maintenance.State()
     model.sampleGraph = .init(status: .counted, scan: graph)
     model.snapshot = Snapshot(profile: .init(on: true, ai: true, features: Set(Catalog.availableFeatures.map(\.id))),
                               disabledServices: [], dockApps: [], knowledgeGraph: .notApplied)
@@ -63,7 +63,6 @@ enum Snapshots {
     model.cleaning = false
     model.cleanMessage = nil
     model.cleanProtected = false
-    model.cleanThanks = false
     model.updateReset = []
   }
 
@@ -89,7 +88,7 @@ enum Snapshots {
       seed(model)
       let pages: [(String, Page)] = [("overview", .overview), ("graph", .graph), ("intelligence", .intelligence)]
         + TweakGroup.allCases.map { ($0.rawValue, .group($0)) }
-        + [("background", .background), ("storage", .storage), ("undo", .changes), ("pro", .pro)]
+        + [("background", .background), ("storage", .storage), ("undo", .changes), ("maintenance", .maintenance)]
       for (name, page) in pages {
         model.page = page
         await save(name, window, dir)
@@ -101,7 +100,6 @@ enum Snapshots {
         let counted = status == .partial || status == .empty || status == .stopped
         model.sampleGraph = .init(status: status, scan: counted ? (status == .partial ? graph : .init()) : nil,
                                   unknown: status == .partial ? ["facts"] : [])
-        if status == .stopped { model.samplePro?.key = "sample" }
         await save("graph-\(status)", window, dir)
       }
       for count in [50, 200_000] {
@@ -159,9 +157,9 @@ enum Snapshots {
         case "none-selected": model.storageChosen = []
         case "permanent": model.storageChosen = ["simulators", "snapshots"]
         case "cleaning": model.cleaning = true
-        case "success": model.cleanMessage = String(localized: "Moved \(UISize.of(19_800_000_000)) to the Trash. Empty the Trash to free the space."); model.cleanThanks = true
+        case "success": model.cleanMessage = String(localized: "Moved \(UISize.of(19_800_000_000)) to the Trash. Empty the Trash to free the space.")
         case "protected": model.cleanMessage = L("1 item macOS protects stayed where it was."); model.cleanProtected = true
-        default: model.cleanMessage = L("Could not save Pro settings.")
+        default: model.cleanMessage = L("Could not save the maintenance settings.")
         }
         await save("storage-\(state)", window, dir)
         await saveScrolled("storage-\(state)", window, dir)
@@ -173,17 +171,13 @@ enum Snapshots {
         model.states[tweak.id] = [TweakState.partial, .managed, .unsupported][index]
       }
       await save("privacy-states", window, dir)
-      for state in ["active", "monthly", "paused"] {
-        seed(model); model.page = .pro
-        var pro = Pro.State(); pro.key = "sample"; pro.watch = true; pro.weeklyClean = Pro.cleanable
-        if state != "active" { pro.confirmBy = Date().addingTimeInterval(state == "paused" ? -86_400 : 86_400 * 10) }
-        model.samplePro = pro
-        await save("pro-\(state)", window, dir)
-      }
+      seed(model); model.page = .maintenance
+      var maintenance = Maintenance.State(); maintenance.watch = true; maintenance.weeklyClean = Maintenance.cleanable
+      model.sampleMaintenance = maintenance
+      await save("maintenance-on", window, dir)
       seed(model)
-      await sheet("pro-unavailable", ProView(forSale: false), model, dir, size: .init(width: 820, height: 700))
-      await sheet("pro-busy", ProView(key: "sample", busy: true), model, dir, size: .init(width: 820, height: 700))
-      await sheet("pro-error", ProView(key: "sample", problem: Pro.LicenseError.notFound.localizedDescription), model, dir, size: .init(width: 820, height: 700))
+      await sheet("maintenance-busy", MaintenanceView(busy: true), model, dir, size: .init(width: 820, height: 700))
+      await sheet("maintenance-error", MaintenanceView(problem: L("Could not save the maintenance settings.")), model, dir, size: .init(width: 820, height: 700))
       model.snapshot.profile = .init(); model.aiOff = false
       for index in 0..<3 {
         model.welcomePage = index

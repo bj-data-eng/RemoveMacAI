@@ -215,7 +215,7 @@
     <a class="brand" href="#"><img src="screens/icon.png" alt="">RemoveMacAI</a>
     <nav>
       <a class="hide-sm" href="#what">What it does</a>
-      <a class="hide-sm" href="#pro">Pro</a>
+      <a class="hide-sm" href="#maintenance">Maintenance</a>
       <a class="hide-sm" href="#install">Install</a>
       <a href="https://github.com/omlahore/RemoveMacAI">GitHub</a>
     </nav>
@@ -251,8 +251,8 @@
 
     <figure class="shot">
       <picture>
-        <source media="(prefers-color-scheme: dark)" srcset="screens/overview-dark.webp">
-        <img src="screens/app-light.webp" alt="The RemoveMacAI app showing how many conversations macOS has logged and which apps they came from" width="2160" height="1520">
+        <source media="(prefers-color-scheme: dark)" srcset="screens/overview-dark.png">
+        <img src="screens/app-light.png" alt="The RemoveMacAI app showing how many conversations macOS has logged and which apps they came from" width="2160" height="1520">
       </picture>
     </figure>
 
@@ -294,7 +294,7 @@
       <h2>All 40 settings</h2>
       <p class="intro">Start from one of the two presets or go through the settings one at a time. Each says what it changes and what you lose, which for most of them is nothing.</p>
       <div class="groups">
-        <div><h3>Privacy</h3><p>Mac Analytics, personalized ads, Improve Siri and Dictation, Improve Search, Spotlight internet results, Look Up and Safari suggestions, Game Center. Viewing the personal knowledge graph count is free. Stopping the graph needs Pro.</p></div>
+        <div><h3>Privacy</h3><p>Mac Analytics, personalized ads, Improve Siri and Dictation, Improve Search, Spotlight internet results, Look Up and Safari suggestions, Game Center. The personal knowledge graph: see what it holds, or stop it.</p></div>
         <div><h3>Annoyances</h3><p>Clicking the wallpaper hiding every window, desktop widgets, the media keys, iPhone Mirroring.</p></div>
         <div><h3>Apple apps</h3><p>The Music app without the Apple Music store, Books without the Book Store, and the Apple apps you never open out of the Dock.</p></div>
         <div><h3>Finder</h3><p>Show file extensions, hidden files and the path bar, keep folders on top, stop .DS_Store files on network drives and empty the Trash after 30 days.</p></div>
@@ -310,8 +310,8 @@
           <p>Each row says what the setting changes and warns you when something stops working, like games that need Game Center. Settings with a lock go into one configuration profile, and macOS asks you to approve it.</p>
         </div>
         <picture>
-          <source media="(prefers-color-scheme: dark)" srcset="screens/privacy-dark.webp">
-          <img src="screens/settings-light.webp" alt="Privacy settings in RemoveMacAI" width="2160" height="1520" loading="lazy">
+          <source media="(prefers-color-scheme: dark)" srcset="screens/privacy-dark.png">
+          <img src="screens/settings-light.png" alt="Privacy settings in RemoveMacAI" width="2160" height="1520" loading="lazy">
         </picture>
       </div>
 
@@ -321,31 +321,28 @@
           <p>The review sheet lists every change and the exact command behind it. Undo restores the value each setting had before, and removing the profile undoes everything it locked.</p>
         </div>
         <picture>
-          <source media="(prefers-color-scheme: dark)" srcset="screens/review-dark.webp">
-          <img src="screens/changes-light.webp" alt="The review sheet listing changes before they are applied" width="1452" height="1172" loading="lazy">
+          <source media="(prefers-color-scheme: dark)" srcset="screens/review-dark.png">
+          <img src="screens/changes-light.png" alt="The review sheet listing changes before they are applied" width="1452" height="1172" loading="lazy">
         </picture>
       </div>
     </section>
 
-    <section id="pro">
-      <h2>RemoveMacAI Pro</h2>
-      <p class="intro">Apple Intelligence controls, other settings and manual storage cleanup stay free. Viewing the knowledge graph count is free too. Stopping the graph and scheduled tasks need Pro. Pro costs $49 once, $19 a year or $2.99 a month. Teams can cover up to ten Macs for $99 a year.</p>
+    <section id="maintenance">
+      <h2>Maintenance</h2>
+      <p class="intro">macOS can undo some of your choices. RemoveMacAI can correct that from the background.</p>
       <div class="limits">
         <div class="limit">
           <h3>Settings come back after updates</h3>
-          <p>A macOS update can switch Apple Intelligence features back on. Pro puts back the settings the update reset, and tells you when the profile needs approving again.</p>
+          <p>A macOS update can reset some settings. At the next login, RemoveMacAI restores them and tells you when the profile needs approving again.</p>
         </div>
         <div class="limit">
           <h3>A clean-up every Sunday</h3>
-          <p>Pro moves Xcode build data, device support files, iPhone and iPad updates and old macOS installers to the Trash. It only touches files you own, so it never asks for your password.</p>
+          <p>RemoveMacAI moves Xcode build data, device support files, iPhone and iPad updates and old macOS installers to the Trash. It only touches files you own, so it never asks for your password.</p>
         </div>
         <div class="limit">
-          <h3>One key, three Macs</h3>
-          <p>Activation sends the key and this Mac's name to Polar. Confirming a monthly key and deactivating a key also need the internet. Pro's other features work offline. A key covers three Macs. The team key covers ten.</p>
+          <h3>The knowledge graph stays stopped</h3>
+          <p>A restart can turn parts of the graph back on. RemoveMacAI checks a stopped graph at every login and stops it again.</p>
         </div>
-      </div>
-      <div class="ctas">
-        <a class="button" href="https://buy.polar.sh/polar_cl_Z54NOJc9JPvxDO9zsGYEZIzKMtxZ4jj2YU1KO1126Dd?utm_source=site">Get RemoveMacAI Pro, $49 once</a>
       </div>
     </section>
 
@@ -362,7 +359,7 @@
         </div>
         <div class="limit">
           <h3>No analytics</h3>
-          <p>RemoveMacAI has no analytics. It asks GitHub for the latest version number when you check for updates or the optional weekly check runs. It contacts Polar to activate, confirm or deactivate a Pro key. Activation sends the key and this Mac's name. The source is on GitHub, and every release is built from its tag with a provenance attestation.</p>
+          <p>RemoveMacAI has no analytics. It asks GitHub for the latest version number when you check for updates or the optional weekly check runs. The source is on GitHub, and every release is built from its tag with a provenance attestation.</p>
         </div>
       </div>
     </section>

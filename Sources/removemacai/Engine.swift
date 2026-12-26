@@ -346,11 +346,6 @@ enum Engine {
           if !recorded && libraryHidden() == before { journal.entries[key] = nil }
         }
       case .knowledgeGraph:
-        // macOS turns it back on at every restart, so only Pro, which puts it back at login, offers it.
-        guard Pro.unlocked else {
-          problems.append(String(localized: "Stopping the personal knowledge graph is part of Pro, because macOS turns it back on at every restart and Pro puts it back. Get Pro at \(Pro.buyURL(from: "cli-knowledge-graph").absoluteString)"))
-          continue
-        }
         guard KnowledgeGraph.access() != .denied else {
           problems.append(KnowledgeGraph.needsAccess)
           continue
@@ -365,8 +360,9 @@ enum Engine {
           guard save(journal) else { return problems + [saveProblem] }
           continue
         }
-        if getuid() != 0 && !FileManager.default.fileExists(atPath: Pro.agentPath(Pro.watchLabel)) {
-          if let failure = Pro.install(Pro.watchLabel, arguments: ["pro", "check"], weekly: false) { problems.append(failure) }
+        // macOS turns it back on at every restart, so the login check stops it again.
+        if getuid() != 0 && !FileManager.default.fileExists(atPath: Maintenance.agentPath(Maintenance.watchLabel)) {
+          if let failure = Maintenance.install(Maintenance.watchLabel, arguments: ["maintenance", "check"], weekly: false) { problems.append(failure) }
         }
       }
       if problems.contains(saveProblem) { return problems }
