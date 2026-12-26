@@ -5,12 +5,12 @@ import UAF
 /// `removemacai selftest`. Touches nothing on the system.
 func selfTest() -> Bool {
   let isolated = FileManager.default.temporaryDirectory.appendingPathComponent("removemacai-selftest-\(UUID().uuidString)")
-  let original = (Engine.folder, Pro.agentsFolder, Shell.restart)
+  let original = (Engine.folder, Maintenance.agentsFolder, Shell.restart)
   Engine.folder = isolated
-  Pro.agentsFolder = isolated.appendingPathComponent("agents").path
+  Maintenance.agentsFolder = isolated.appendingPathComponent("agents").path
   Shell.restart = { _ in }
   defer {
-    (Engine.folder, Pro.agentsFolder, Shell.restart) = original
+    (Engine.folder, Maintenance.agentsFolder, Shell.restart) = original
     Engine.journalBlocked = nil
     try? FileManager.default.removeItem(at: isolated)
   }
@@ -53,8 +53,6 @@ func selfTest() -> Bool {
     "finished sheets allow dismissal and Quit, including partial failure")
   check(RunState.working("sample").blocksDismissal && RunState.approveProfile(remove: false).blocksDismissal,
     "running and approval sheets retain dismissal protection")
-  check(ProLayout.sideBySide(836) && ProLayout.sideBySide(596) && !ProLayout.sideBySide(500),
-    "Pro keeps prices beside benefits at default and 840-point windows, stacks only when narrow")
   let onlySnapshots = [StorageItem(id: "sample", title: "sample", detail: "sample", kind: .snapshots, count: 2)]
   check(StorageSelection.summary(onlySnapshots) == String(localized: "\(2) snapshots"),
     "snapshot-only selection reports the count rather than zero bytes")
@@ -100,6 +98,9 @@ func selfTest() -> Bool {
   check(unknownAction.status == 1
     && unknownActionOutput.trimmingCharacters(in: .whitespacesAndNewlines) == "error: unknown action \"of\", use off or on",
     "background fails on an unknown action instead of listing items")
+  let maintenanceSwitch = Shell.run(executable, ["maintenance", "watch", "maybe"])
+  check(maintenanceSwitch.status == 1 && maintenanceSwitch.output.contains("use watch on or watch off"),
+    "maintenance is open to everyone and asks for on or off")
 
   check(Set(Catalog.setsToRemove(keeping: [])) == Set(Catalog.availableModelSets.map(\.name)),
     "off removes every model set this macOS has")
@@ -641,12 +642,12 @@ func selfTest() -> Bool {
 
   do {
     let real = (Engine.folder, Engine.writePref, Engine.writeDock, Engine.dockTiles, Engine.setLibraryHidden,
-      Engine.launchctl, BackgroundItems.admin, BackgroundItems.items, Pro.agentsFolder, Pro.post, Pro.notify, Pro.restore)
+      Engine.launchctl, BackgroundItems.admin, BackgroundItems.items, Maintenance.agentsFolder, Maintenance.notify, Maintenance.restore)
     Engine.folder = scratch
-    Pro.agentsFolder = scratch.appendingPathComponent("agents").path
+    Maintenance.agentsFolder = scratch.appendingPathComponent("agents").path
     defer {
       (Engine.folder, Engine.writePref, Engine.writeDock, Engine.dockTiles, Engine.setLibraryHidden,
-        Engine.launchctl, BackgroundItems.admin, BackgroundItems.items, Pro.agentsFolder, Pro.post, Pro.notify, Pro.restore) = real
+        Engine.launchctl, BackgroundItems.admin, BackgroundItems.items, Maintenance.agentsFolder, Maintenance.notify, Maintenance.restore) = real
       Engine.journalBlocked = nil
       try? FileManager.default.removeItem(at: scratch)
     }
@@ -784,94 +785,92 @@ func selfTest() -> Bool {
     journal = Engine.Journal()
     journal.entries[local.changes[0].key] = .init(tweak: local.id, date: Date(), previous: .pref(nil))
     Engine.save(journal)
-    var state = Pro.State()
-    state.key = "test"
-    state.activation = "test-activation"
+    var state = Maintenance.State()
     state.watch = true
     state.lastBuild = "older"
-    Pro.save(state)
+    Maintenance.save(state)
     var notices = 0
     var restores = 0
-    Pro.notify = { _ in notices += 1 }
-    Pro.restore = { _ in restores += 1; return ["test failure"] }
+    Maintenance.notify = { _ in notices += 1 }
+    Maintenance.restore = { _ in restores += 1; return ["test failure"] }
     var snapshot = Snapshot()
     snapshot.profile = Profile.Installed()
-    Pro.check(snapshot: snapshot, stateOf: { _ in .notApplied })
-    Pro.check(snapshot: snapshot, stateOf: { _ in .notApplied })
-    check(restores == 2 && notices == 1 && Pro.load().lastBuild == "older",
+    Maintenance.check(snapshot: snapshot, stateOf: { _ in .notApplied })
+    Maintenance.check(snapshot: snapshot, stateOf: { _ in .notApplied })
+    check(restores == 2 && notices == 1 && Maintenance.load().lastBuild == "older",
       "failed update repairs retry next login without repeating the same notification")
-    Pro.restore = { _ in restores += 1; return [] }
-    Pro.check(snapshot: snapshot, stateOf: { _ in .notApplied })
-    Pro.check(snapshot: snapshot, stateOf: { _ in .notApplied })
-    check(restores == 3 && Pro.load().lastBuild == Pro.build && Pro.load().lastFailure == nil,
+    Maintenance.restore = { _ in restores += 1; return [] }
+    Maintenance.check(snapshot: snapshot, stateOf: { _ in .notApplied })
+    Maintenance.check(snapshot: snapshot, stateOf: { _ in .notApplied })
+    check(restores == 3 && Maintenance.load().lastBuild == Maintenance.build && Maintenance.load().lastFailure == nil,
       "only a successful update repair marks the build handled")
     Engine.save(Engine.Journal())
-    for status in [429, 500, 403, 200, 204, 404] {
-      Pro.save(state)
-      Pro.post = { _, _ in .success((status, [:])) }
-      let error = Pro.deactivate()
-      let accepted = (200..<300).contains(status) || status == 404
-      check(accepted ? error == nil && Pro.load().key == nil : error == .status(status) && Pro.load().key == state.key,
-        "deactivation preserves the key unless Polar accepts it: \(status)")
-    }
-    if getuid() != 0 {
-      var monthly = Pro.State()
-      monthly.key = "test"
-      monthly.activation = "test-activation"
-      monthly.confirmBy = Date(timeIntervalSince1970: 1)
-      Pro.save(monthly)
-      try? FileManager.default.setAttributes([.posixPermissions: 0o555], ofItemAtPath: scratch.path)
-      Pro.post = { _, _ in .success((200, ["status": "granted"])) }
-      check(Pro.confirm() != nil && Pro.load() == monthly,
-        "a failed confirmation save reports failure and preserves the saved credentials")
-      var released = false
-      Pro.post = { action, body in
-        if action == "deactivate" { released = body["activation_id"] == "new-activation" }
-        return .success((200, ["id": "new-activation"]))
-      }
-      check(Pro.activate("new-key") != nil && released && Pro.load() == monthly,
-        "a failed activation save releases the new Polar activation and preserves the existing key")
-      try? FileManager.default.setAttributes([.posixPermissions: 0o755], ofItemAtPath: scratch.path)
-    }
     let translocated = "/private/var/folders/test/AppTranslocation/id/d/RemoveMacAI.app/Contents/MacOS/RemoveMacAI"
     let temporary = "/private/tmp/installer/removemacai"
     for (path, installer) in [(translocated, false), (temporary, true), ("/repo/.build/release/removemacai", false)] {
-      let before = Pro.load()
-      check(Pro.install(Pro.watchLabel, arguments: ["pro", "check"], weekly: false, binary: path, installer: installer) != nil
-        && !FileManager.default.fileExists(atPath: Pro.agentPath(Pro.watchLabel)) && Pro.load() == before,
+      let before = Maintenance.load()
+      check(Maintenance.install(Maintenance.watchLabel, arguments: ["maintenance", "check"], weekly: false, binary: path, installer: installer) != nil
+        && !FileManager.default.fileExists(atPath: Maintenance.agentPath(Maintenance.watchLabel)) && Maintenance.load() == before,
         "temporary executables cannot install agents or save enabled state: \(path)")
     }
     check(!CommandLineTool.link(to: translocated, prompt: "test").ok,
       "a translocated executable cannot install the command line link")
-    check(Pro.persistentProblem("/Applications/RemoveMacAI.app/Contents/MacOS/RemoveMacAI", installer: false) == nil
-      && Pro.persistentProblem(Pro.stable("/opt/homebrew/Cellar/removemacai/1.4.1/bin/removemacai"), installer: false) == nil,
+    check(Maintenance.persistentProblem("/Applications/RemoveMacAI.app/Contents/MacOS/RemoveMacAI", installer: false) == nil
+      && Maintenance.persistentProblem(Maintenance.stable("/opt/homebrew/Cellar/removemacai/1.4.1/bin/removemacai"), installer: false) == nil,
       "installed apps and stable Homebrew executables can host agents")
     Engine.launchctl = { _ in .init(status: 1, output: "bootstrap failed") }
-    Pro.save(Pro.State())
+    Maintenance.save(Maintenance.State())
     let installedBinary = scratch.appendingPathComponent("installed/removemacai").path
-    check(Pro.setWatch(true, binary: installedBinary) != nil && !Pro.load().watch
-      && !FileManager.default.fileExists(atPath: Pro.agentPath(Pro.watchLabel)),
+    check(Maintenance.setWatch(true, binary: installedBinary) != nil && !Maintenance.load().watch
+      && !FileManager.default.fileExists(atPath: Maintenance.agentPath(Maintenance.watchLabel)),
       "failed watch installation restores disabled settings and removes the new agent")
-    check(Pro.setWeeklyClean(Pro.cleanable, binary: installedBinary) != nil && Pro.load().weeklyClean.isEmpty
-      && !FileManager.default.fileExists(atPath: Pro.agentPath(Pro.cleanLabel)),
+    check(Maintenance.setWeeklyClean(Maintenance.cleanable, binary: installedBinary) != nil && Maintenance.load().weeklyClean.isEmpty
+      && !FileManager.default.fileExists(atPath: Maintenance.agentPath(Maintenance.cleanLabel)),
       "failed weekly installation restores disabled settings and removes the new agent")
     let oldAgent = Data("old agent".utf8)
-    try? oldAgent.write(to: URL(fileURLWithPath: Pro.agentPath(Pro.watchLabel)))
-    check(Pro.install(Pro.watchLabel, arguments: ["pro", "check"], weekly: false, binary: installedBinary, installer: false) != nil
-      && (try? Data(contentsOf: URL(fileURLWithPath: Pro.agentPath(Pro.watchLabel)))) == oldAgent,
+    try? oldAgent.write(to: URL(fileURLWithPath: Maintenance.agentPath(Maintenance.watchLabel)))
+    check(Maintenance.install(Maintenance.watchLabel, arguments: ["maintenance", "check"], weekly: false, binary: installedBinary, installer: false) != nil
+      && (try? Data(contentsOf: URL(fileURLWithPath: Maintenance.agentPath(Maintenance.watchLabel)))) == oldAgent,
       "failed agent replacement preserves its previous file")
-    let pause = Pro.pause
+    if getuid() != 0 {
+      Engine.launchctl = { _ in .init(status: 0, output: "") }
+      let watchPath = Maintenance.agentPath(Maintenance.watchLabel), cleanPath = Maintenance.agentPath(Maintenance.cleanLabel)
+      let program = { (path: String) in NSDictionary(contentsOfFile: path)?["ProgramArguments"] as? [String] }
+      let host = "/bin/sh"
+      try? FileManager.default.removeItem(atPath: watchPath)
+      Maintenance.save(Maintenance.State())
+      Engine.save(Engine.Journal())
+      Maintenance.repairAgents(binary: host, installer: false)
+      check(program(watchPath) == nil && program(cleanPath) == nil, "opening the app adds no background task while all of them are off")
+      var stopped = Engine.Journal()
+      stopped.entries[KnowledgeGraph.key] = .init(tweak: KnowledgeGraph.key, date: Date(), previous: .service(disabled: false))
+      Engine.save(stopped)
+      Maintenance.repairAgents(binary: host, installer: false)
+      check(program(watchPath) == [host, "maintenance", "check"], "opening the app adds the login check a stopped knowledge graph lacks")
+      (Maintenance.agent(label: Maintenance.watchLabel, arguments: [host, "outdated"], weekly: false) as NSDictionary).write(toFile: watchPath, atomically: true)
+      Maintenance.repairAgents(binary: host, installer: false)
+      check(program(watchPath) == [host, "maintenance", "check"], "opening the app corrects a login check that runs the wrong command")
+      Engine.save(Engine.Journal())
+      var weekly = Maintenance.State()
+      weekly.weeklyClean = Maintenance.cleanable
+      Maintenance.save(weekly)
+      Maintenance.repairAgents(binary: host, installer: false)
+      check(program(cleanPath) == [host, "maintenance", "sweep"], "opening the app adds a weekly clean-up that is on but missing")
+      try? FileManager.default.removeItem(atPath: watchPath)
+      try? FileManager.default.removeItem(atPath: cleanPath)
+    }
+    let pause = Maintenance.pause
     var waits = 0
     var lockNotices: [String] = []
-    Pro.pause = { _ in waits += 1 }
-    Pro.notify = { lockNotices.append($0) }
+    Maintenance.pause = { _ in waits += 1 }
+    Maintenance.notify = { lockNotices.append($0) }
     Engine.folder = scratch.appendingPathComponent("blocked")
     try? Data("not a folder".utf8).write(to: Engine.folder)
-    Pro.keepKnowledgeGraph(tries: 2)
+    Maintenance.keepKnowledgeGraph(tries: 2)
     check(waits == 0 && lockNotices == [Engine.saveProblem],
       "a login-check lock failure reports the history problem without waiting or claiming the graph is on")
     Engine.folder = scratch
-    Pro.pause = pause
+    Maintenance.pause = pause
   }
 
   // Partly applied tweaks are the person's own settings until they ask.
@@ -905,52 +904,21 @@ func selfTest() -> Bool {
     model.toggle(partialTweak, false)
     check(model.pendingTweaks.map(\.tweak.id) == [partialTweak.id] && model.pendingTweaks.first?.apply == false,
       "switching a partly applied tweak on and off undoes it")
+    let graph = Tweaks.tweak(KnowledgeGraph.key)!
+    model.states = Dictionary(uniqueKeysWithValues: Tweaks.all.map { ($0.id, TweakState.notApplied) })
+    model.wanted = []
+    model.touched = []
+    model.toggle(graph, true)
+    check(model.pendingTweaks.map(\.tweak.id) == [graph.id] && model.pendingTweaks.first?.apply == true,
+      "anyone can choose to stop the knowledge graph")
   }
 
-  func activated(_ status: Int, _ json: [String: Any]) -> String {
-    switch Pro.activation(status: status, json: json) {
-    case .success(let (id, monthly)): return id + (monthly ? " monthly" : "")
-    case .failure(let error): return "\(error)"
-    }
-  }
-  check(activated(200, ["id": "act", "license_key": ["status": "granted"]]) == "act"
-    && activated(404, [:]) == "\(Pro.LicenseError.notFound)"
-    && activated(403, ["detail": "limit reached"]) == "\(Pro.LicenseError.refused("limit reached"))",
-    "a Polar activation gives its id, and a missing or refused key says why")
-  check(activated(200, ["id": "act", "license_key": ["status": "granted", "benefit_id": Pro.monthlyBenefitID]]) == "act monthly"
-    && activated(200, ["id": "act", "license_key": ["status": "granted", "benefit_id": "other"]]) == "act",
-    "a monthly key is told apart from yearly and lifetime keys")
-  var monthly = Pro.State()
-  monthly.key = "k"
-  monthly.confirmBy = Date(timeIntervalSince1970: 1000)
-  var lifetime = Pro.State()
-  lifetime.key = "k"
-  check(monthly.on(at: Date(timeIntervalSince1970: 999)) && !monthly.on(at: Date(timeIntervalSince1970: 1000))
-    && monthly.paused(at: Date(timeIntervalSince1970: 1000)) && lifetime.on() && !lifetime.paused() && !Pro.State().on(),
-    "a monthly key pauses Pro after its confirm date, and other keys never pause")
-  if case .success = Pro.confirmation(status: 200, json: ["status": "granted"]),
-     case .failure(.ended) = Pro.confirmation(status: 200, json: ["status": "revoked"]),
-     case .failure(.ended) = Pro.confirmation(status: 404, json: [:]) {
-    check(true, "confirming a monthly key keeps Pro on, and an ended subscription turns it off")
-  } else {
-    check(false, "confirming a monthly key keeps Pro on, and an ended subscription turns it off")
-  }
-  if case .failure(.refused) = Pro.activation(status: 200, json: ["id": "act", "license_key": ["status": "revoked"]]) {
-    check(true, "a revoked license key doesn't unlock Pro")
-  } else {
-    check(false, "a revoked license key doesn't unlock Pro")
-  }
-  check(Pro.forSale || Pro.activate("anything") == .notForSale, "a key isn't sent anywhere while Pro isn't on sale")
   if let local = Tweaks.all.first(where: { !$0.inProfile && $0.changes != [.knowledgeGraph] }), let profiled = Tweaks.all.first(where: { $0.inProfile }) {
     let journaled: Set<String> = [local.id, profiled.id]
-    check(Pro.drifted(journaled: journaled, state: { _ in .notApplied }).map(\.id) == [local.id]
-      && Pro.drifted(journaled: journaled, state: { _ in .applied }).isEmpty
-      && Pro.drifted(journaled: [], state: { _ in .notApplied }).isEmpty,
+    check(Maintenance.drifted(journaled: journaled, state: { _ in .notApplied }).map(\.id) == [local.id]
+      && Maintenance.drifted(journaled: journaled, state: { _ in .applied }).isEmpty
+      && Maintenance.drifted(journaled: [], state: { _ in .notApplied }).isEmpty,
       "after an update only per-user settings RemoveMacAI changed are put back")
-  }
-  if let graph = Tweaks.tweak(KnowledgeGraph.key), !Pro.unlocked {
-    check(Pro.drifted(journaled: [graph.id], state: { _ in .notApplied }).isEmpty,
-      "without Pro the knowledge graph isn't offered back after an update")
   }
   if getuid() != 0, let local = Tweaks.all.first(where: { !$0.inProfile && $0.changes != [.knowledgeGraph] }) {
     let realFolder = Engine.folder
@@ -961,44 +929,46 @@ func selfTest() -> Bool {
     }
     var journal = Engine.Journal()
     journal.entries["k"] = .init(tweak: local.id, date: Date(), previous: .pref(nil))
+    journal.entries[KnowledgeGraph.key] = .init(tweak: KnowledgeGraph.key, date: Date(), previous: .service(disabled: false))
     Engine.save(journal)
-    let firstLook = Pro.resetByUpdate(state: { _ in .notApplied })
-    let sameBuild = Pro.resetByUpdate(state: { _ in .notApplied })
-    var state = Pro.load()
+    let firstLook = Maintenance.resetByUpdate(state: { _ in .notApplied })
+    let sameBuild = Maintenance.resetByUpdate(state: { _ in .notApplied })
+    var state = Maintenance.load()
     state.lastBuild = "older"
-    Pro.save(state)
-    let updated = Pro.resetByUpdate(state: { _ in .notApplied }).map(\.id)
+    Maintenance.save(state)
+    let updated = Maintenance.resetByUpdate(state: { _ in .notApplied }).map(\.id)
     state.lastBuild = "older"
-    state.key = "k"
-    Pro.save(state)
-    check(firstLook.isEmpty && sameBuild.isEmpty && updated == [local.id] && Pro.resetByUpdate(state: { _ in .notApplied }).isEmpty,
-      "without Pro, settings a macOS update reset are pointed out once per update")
+    state.watch = true
+    Maintenance.save(state)
+    check(firstLook.isEmpty && sameBuild.isEmpty && updated == [local.id] && Maintenance.resetByUpdate(state: { _ in .notApplied }).isEmpty,
+      "settings a macOS update reset are pointed out once per update, unless the login check puts them back")
   }
-  let loginAgent = Pro.agent(label: Pro.watchLabel, arguments: ["x"], weekly: false)
-  let weeklyAgent = Pro.agent(label: Pro.cleanLabel, arguments: ["x"], weekly: true)
+  let loginAgent = Maintenance.agent(label: Maintenance.watchLabel, arguments: ["x"], weekly: false)
+  let weeklyAgent = Maintenance.agent(label: Maintenance.cleanLabel, arguments: ["x"], weekly: true)
   check(loginAgent["RunAtLoad"] as? Bool == true && loginAgent["StartCalendarInterval"] == nil
     && weeklyAgent["RunAtLoad"] == nil && weeklyAgent["StartCalendarInterval"] != nil,
     "the update watch runs at login and the clean-up once a week")
-  check(Pro.stable("/opt/homebrew/Cellar/removemacai/1.3.5/bin/removemacai") == "/opt/homebrew/opt/removemacai/bin/removemacai"
-    && Pro.stable("/Applications/RemoveMacAI.app/Contents/MacOS/RemoveMacAI") == "/Applications/RemoveMacAI.app/Contents/MacOS/RemoveMacAI",
+  check(Maintenance.stable("/opt/homebrew/Cellar/removemacai/1.3.5/bin/removemacai") == "/opt/homebrew/opt/removemacai/bin/removemacai"
+    && Maintenance.stable("/Applications/RemoveMacAI.app/Contents/MacOS/RemoveMacAI") == "/Applications/RemoveMacAI.app/Contents/MacOS/RemoveMacAI",
     "background agents survive a Homebrew upgrade")
-  let oldState = try? JSONDecoder().decode(Pro.State.self, from: Data(#"{"key":"k"}"#.utf8))
-  check(oldState?.key == "k" && oldState?.watch == false && oldState?.weeklyClean == [],
-    "a Pro state file missing newer fields still reads")
+  let oldState = try? JSONDecoder().decode(Maintenance.State.self, from: Data(#"{"lastBuild":"b"}"#.utf8))
+  check(oldState?.lastBuild == "b" && oldState?.watch == false && oldState?.weeklyClean == [],
+    "a maintenance state file missing newer fields still reads")
   var rootOwned = StorageItem(id: "test", title: "test", detail: "")
   rootOwned.paths = ["/usr"]
-  check(Pro.ownPaths(rootOwned).paths.isEmpty, "the weekly clean-up skips files another user owns, so it never asks for a password")
+  check(Maintenance.ownPaths(rootOwned).paths.isEmpty, "the weekly clean-up skips files another user owns, so it never asks for a password")
 
   do {
-    let real = (KnowledgeGraph.folder, KnowledgeGraph.entities, KnowledgeGraph.stopServices, KnowledgeGraph.startService, Engine.folder, Pro.pause)
+    let real = (KnowledgeGraph.folder, KnowledgeGraph.entities, KnowledgeGraph.stopServices, KnowledgeGraph.startService, Engine.folder, Maintenance.pause, Engine.launchctl)
     let root = FileManager.default.temporaryDirectory.appendingPathComponent("removemacai-selftest-\(UUID().uuidString)").path
     defer {
       try? FileManager.default.removeItem(atPath: root)
-      (KnowledgeGraph.folder, KnowledgeGraph.entities, KnowledgeGraph.stopServices, KnowledgeGraph.startService, Engine.folder, Pro.pause) = real
+      (KnowledgeGraph.folder, KnowledgeGraph.entities, KnowledgeGraph.stopServices, KnowledgeGraph.startService, Engine.folder, Maintenance.pause, Engine.launchctl) = real
     }
     Engine.folder = URL(fileURLWithPath: root + "/journal")
     (KnowledgeGraph.folder, KnowledgeGraph.entities) = (root, root + "/entities.sqlite3")
     (KnowledgeGraph.stopServices, KnowledgeGraph.startService) = ({}, {})
+    Engine.launchctl = { _ in .init(status: 0, output: "") }
     check(KnowledgeGraph.state(journaled: false) == .notApplied, "a Mac without a knowledge graph shows the switch as off")
     check(GraphInfo.read(journaled: false).status == .missing, "a missing graph is not shown as empty")
     try? FileManager.default.createDirectory(atPath: root + "/Artifacts/siri", withIntermediateDirectories: true)
@@ -1071,7 +1041,13 @@ func selfTest() -> Bool {
       check(try KnowledgeGraph.access() == .ok && KnowledgeGraph.access() == .ok && (try views.int("SELECT count(*) FROM viewState")) == 3,
         "checking access twice keeps working without closing the database")
       let before = KnowledgeGraph.state(journaled: false)
-      let problems = KnowledgeGraph.apply()
+      var applied = Engine.Journal()
+      let problems = Engine.apply(Tweaks.tweak(KnowledgeGraph.key)!, journal: &applied)
+      let refusal = Maintenance.persistentProblem()
+      check(problems == (refusal.map { [$0] } ?? []) || getuid() == 0,
+        "stopping the knowledge graph also adds its login check, or says why it can't")
+      check(applied.entries[KnowledgeGraph.key] != nil && Engine.loadJournal().entries[KnowledgeGraph.key] != nil,
+        "stopping the knowledge graph is recorded so it can be undone")
       let after = KnowledgeGraph.state(journaled: true)
       check(GraphInfo.read(journaled: true).status == .stopped, "only a verified empty and protected graph is shown as stopped")
       // What macOS does on its own: re-enable a view, and write to the graph.
@@ -1079,7 +1055,7 @@ func selfTest() -> Bool {
       try graph.run("INSERT INTO entity VALUES ('person'); INSERT INTO phase_status VALUES ('done')")
       try keyvalue.run("INSERT INTO keyvalue VALUES ('VisionSignalsEntityToVision','face')")
       let states = try views.strings("SELECT enabledStatus FROM viewState ORDER BY viewOrderedId")
-      check(try before == .notApplied && problems.isEmpty && after == .applied && states == ["1", "0", "0"]
+      check(try before == .notApplied && after == .applied && states == ["1", "0", "0"]
         && (try graph.int("SELECT count(*) FROM entity")) == 0 && (try graph.int("SELECT count(*) FROM phase_status")) == 1
         && (try siri.int("SELECT count(*) FROM interactions")) == 0 && (try siri.int("SELECT count(*) FROM found WHERE found MATCH 'message'")) == 0
         && (try people.int("SELECT count(*) FROM Person")) == 0
@@ -1090,16 +1066,16 @@ func selfTest() -> Bool {
       try people.run("DROP TRIGGER Person_ad; DELETE FROM Person")
       check(KnowledgeGraph.state(journaled: true) == .applied, "the knowledge graph switch shows as on once they are gone")
       var resets = 0
-      Pro.pause = { _ in
+      Maintenance.pause = { _ in
         resets += 1
         if resets == 1 { try? views.run("DROP TRIGGER removemacai_views_insert; DROP TRIGGER removemacai_views_update; UPDATE viewState SET enabledStatus = 0") }
       }
       var journal = Engine.Journal()
       journal.entries[KnowledgeGraph.key] = .init(tweak: KnowledgeGraph.key, date: Date(), previous: .service(disabled: false))
       Engine.save(journal)
-      Pro.keepKnowledgeGraph(tries: 3)
-      Pro.pause = { Thread.sleep(forTimeInterval: $0) }
-      check(resets == 2 && KnowledgeGraph.state(journaled: true) == .applied,
+      Maintenance.check()
+      Maintenance.pause = { Thread.sleep(forTimeInterval: $0) }
+      check(!Maintenance.load().watch && resets == 5 && KnowledgeGraph.state(journaled: true) == .applied,
         "the knowledge graph switch is put back when macOS turns it on again after login")
       try graph.run("DROP TRIGGER removemacai_entity")
       check(KnowledgeGraph.state(journaled: true) == .applied, "an empty table macOS recreated without its guard still counts as stopped")
@@ -1115,13 +1091,13 @@ func selfTest() -> Bool {
       var pauses = 0
       var appliedAfterUndo = false
       KnowledgeGraph.stopServices = { if undone { appliedAfterUndo = true } }
-      Pro.pause = { _ in
+      Maintenance.pause = { _ in
         pauses += 1
         var plan = Plan()
         plan.revert = [Tweaks.tweak(KnowledgeGraph.key)!]
         undone = Engine.runLocal(plan).isEmpty
       }
-      Pro.keepKnowledgeGraph(tries: 3)
+      Maintenance.keepKnowledgeGraph(tries: 3)
       check(undone && pauses == 1 && !appliedAfterUndo && Engine.loadJournal().entries[KnowledgeGraph.key] == nil,
         "the login checker rereads the journal after waiting and never reapplies an undone graph switch")
       check(started && !FileManager.default.fileExists(atPath: root + "/graph.db")

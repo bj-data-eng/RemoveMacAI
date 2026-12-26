@@ -49,11 +49,11 @@ enum Updates {
   // MARK: weekly check
 
   static let label = "io.github.omlahore.removemacai.updates"
-  static var weekly: Bool { FileManager.default.fileExists(atPath: Pro.agentPath(label)) }
+  static var weekly: Bool { FileManager.default.fileExists(atPath: Maintenance.agentPath(label)) }
 
   static func setWeekly(_ on: Bool) -> String? {
-    let problem = on ? Pro.install(label, arguments: ["updates"], weekly: true) : nil
-    if !on || problem != nil { Pro.remove(label) }
+    let problem = on ? Maintenance.install(label, arguments: ["updates"], weekly: true) : nil
+    if !on || problem != nil { Maintenance.remove(label) }
     return problem
   }
 
@@ -66,7 +66,7 @@ enum Updates {
         UserDefaults.standard.string(forKey: key) != release.version
       else { return }
       UserDefaults.standard.set(release.version, forKey: key)
-      Pro.notify(String(localized: "RemoveMacAI \(release.version) is available. Open the app and choose Check for Updates."))
+      Maintenance.notify(String(localized: "RemoveMacAI \(release.version) is available. Open the app and choose Check for Updates."))
     }
     done.wait()
   }

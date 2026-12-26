@@ -32,13 +32,11 @@ let usage = """
     removemacai revert          undo everything RemoveMacAI changed
     removemacai app             open the RemoveMacAI app
 
-  Pro
-    removemacai pro [status]              whether Pro is on, and what it does
-    removemacai pro activate <key>        unlock Pro on this Mac (asks Polar once)
-    removemacai pro watch on|off          put settings back after macOS updates
-    removemacai pro clean on [<names>]|off
+  Maintenance
+    removemacai maintenance [status]      what runs by itself
+    removemacai maintenance watch on|off  put settings back after macOS updates
+    removemacai maintenance clean on [<names>]|off
                                           move files that rebuild themselves to the Trash every Sunday
-    removemacai pro deactivate            turn Pro off here, so the key works on another Mac
 
   """
 
@@ -62,7 +60,7 @@ func unknownOption(in args: [String]) -> String? {
 }
 let knownCommands = [
   "status", "off", "on", "revert", "features", "tweaks", "apply", "undo",
-  "background", "clean", "export", "pro", "selftest", "app", "help", "version",
+  "background", "clean", "export", "maintenance", "selftest", "app", "help", "version",
 ]
 func commandDistance(_ a: String, _ b: String) -> Int {
   let a = Array(a), b = Array(b)
@@ -184,9 +182,9 @@ case "export":
 case "updates":
   Updates.weeklyCheck()
 
-case "pro":
+case "maintenance":
   args.removeFirst()
-  exit(Pro.command(args) ? 0 : 1)
+  exit(Maintenance.command(args) ? 0 : 1)
 case "selftest":
   exit(selfTest() ? 0 : 1)
 case "--version", "-v", "version":

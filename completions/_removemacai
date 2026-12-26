@@ -33,6 +33,7 @@ _removemacai() {
     'undo:undo tweaks'
     "background:other apps' background items"
     'clean:show space to get back, move some to the Trash'
+    'maintenance:what RemoveMacAI does by itself'
     'export:write the profile for an MDM'
     'revert:undo everything RemoveMacAI changed'
     'app:open the RemoveMacAI app'
@@ -56,6 +57,11 @@ _removemacai() {
     clean)
       _arguments $dry $yes \
         '*:item:(aerials installers ios-firmware derived-data device-support simulators caches snapshots)' ;;
+    maintenance)
+      if (( CURRENT == 2 )); then _values action status watch clean
+      elif (( CURRENT == 3 )); then _values state on off
+      elif [[ $words[2] == clean ]]; then _values item installers ios-firmware derived-data device-support
+      fi ;;
     export)
       _arguments $preset $keep '--no-ai[leave Apple Intelligence out]' \
         '1:file:_files -g "*.mobileconfig"' '*:tweak:_removemacai_profile_tweaks' ;;

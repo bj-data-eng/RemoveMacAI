@@ -18,7 +18,7 @@ _removemacai() {
   local cur=${COMP_WORDS[COMP_CWORD]} prev=${COMP_WORDS[COMP_CWORD-1]}
   COMPREPLY=()
   if [ "$COMP_CWORD" -eq 1 ]; then
-    COMPREPLY=($(compgen -W "status off on features tweaks apply undo background clean export revert app" -- "$cur"))
+    COMPREPLY=($(compgen -W "status off on features tweaks apply undo background clean maintenance export revert app" -- "$cur"))
     return
   fi
   case $prev in
@@ -43,6 +43,12 @@ _removemacai() {
     clean)
       options="--dry-run --yes"
       names="aerials installers ios-firmware derived-data device-support simulators caches snapshots" ;;
+    maintenance)
+      case $COMP_CWORD in
+        2) names="status watch clean" ;;
+        3) names="on off" ;;
+        *) [ "${COMP_WORDS[2]}" = clean ] && names="installers ios-firmware derived-data device-support" ;;
+      esac ;;
     export)
       options="--preset --keep --no-ai" names=$(_removemacai_profile_tweaks)
       if [[ $cur != -* ]]; then

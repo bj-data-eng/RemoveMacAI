@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/screens/overview-dark.webp">
-    <img src="docs/screens/app-light.webp" alt="The RemoveMacAI app" width="840">
+    <source media="(prefers-color-scheme: dark)" srcset="docs/screens/overview-dark.png">
+    <img src="docs/screens/app-light.png" alt="The RemoveMacAI app" width="840">
   </picture>
 </p>
 
@@ -29,22 +29,22 @@ Built on [pared](https://github.com/4evy/pared) by 4evy, who did the hard work f
 
 RemoveMacAI is free, and I make it on my own. If it helped you, you can [sponsor it on GitHub](https://github.com/sponsors/omlahore).
 
-## RemoveMacAI Pro
+## Maintenance
 
-Everything above stays free. Pro is for keeping a Mac the way you set it up:
+macOS can undo some of your choices. An update can reset a setting, and a restart can turn the personal knowledge graph on again. RemoveMacAI can correct both from the background:
 
-- After a macOS update, it puts back the settings the update reset, and tells you when the profile needs approving again because the update added Apple Intelligence features.
-- Every Sunday, it moves files that rebuild themselves to the Trash: Xcode build data and device support, iPhone and iPad updates, and old macOS installers. It only touches files you own, so it never asks for your password, and nothing is deleted until you empty the Trash.
+- **Settings:** at the first login after a macOS update, RemoveMacAI restores the settings that the update reset. It tells you when the profile needs your approval again.
+- **Weekly clean-up:** every Sunday, RemoveMacAI moves files that rebuild themselves to the Trash. These files are Xcode build data and device support, iPhone and iPad updates, and old macOS installers. The clean-up uses files that you own, so it needs no password. Empty the Trash to free the space.
+- **Knowledge graph:** while the graph is stopped, RemoveMacAI checks it at each login and stops it again if necessary.
 
-Pro is $49 once, $19 a year or $2.99 a month for up to three Macs, or $99 a year for a team of up to ten Macs, and you can [get a key here](https://buy.polar.sh/polar_cl_Z54NOJc9JPvxDO9zsGYEZIzKMtxZ4jj2YU1KO1126Dd?utm_source=readme). Activate it on the RemoveMacAI Pro page in the app, or with the command line:
+The first two are off until you turn them on. Use the Maintenance page in the app, or the command line:
 
+```sh
+removemacai maintenance watch on
+removemacai maintenance clean on
 ```
-removemacai pro activate <key>
-removemacai pro watch on
-removemacai pro clean on
-```
 
-Activating a key sends the key and this Mac's name to Polar. A monthly key asks you to press Confirm once a month, which checks it again online. `removemacai pro deactivate` also needs the internet to free the activation for another Mac. Pro's other features work offline.
+`removemacai maintenance` shows which of the two are on. These tasks run on your Mac and make no network requests. They need an installed copy, such as the app in Applications or the Homebrew package.
 
 ## Install
 
@@ -78,8 +78,8 @@ The app and the command line are the same program and share the same undo histor
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/screens/privacy-dark.webp">
-    <img src="docs/screens/settings-light.webp" alt="Privacy settings in RemoveMacAI" width="840">
+    <source media="(prefers-color-scheme: dark)" srcset="docs/screens/privacy-dark.png">
+    <img src="docs/screens/settings-light.png" alt="Privacy settings in RemoveMacAI" width="840">
   </picture>
 </p>
 
@@ -88,7 +88,7 @@ The app opens on Apple Intelligence alone. **Show More Tools** in the sidebar br
 | Section | What you can turn off or change |
 |---|---|
 | Apple Intelligence | Siri, Writing Tools, Genmoji, Image Playground, ChatGPT, summaries in Mail, Messages, Safari, Notes and notifications, inline predictions, Spatial Photos, Photos Clean Up, Xcode predictive completion. The models are deleted and blocked from downloading again. Keep any feature you use. |
-| Privacy | Mac Analytics, personalized ads, Improve Siri and Dictation, Improve Search, Spotlight internet results, Look Up suggestions, Safari search suggestions, Game Center. Viewing the personal knowledge graph count is free. Stopping the graph needs Pro. |
+| Privacy | Mac Analytics, personalized ads, Improve Siri and Dictation, Improve Search, Spotlight internet results, Look Up suggestions, Safari search suggestions, Game Center. The personal knowledge graph: see what it holds, or stop it. |
 | Annoyances | Clicking the wallpaper hiding every window, desktop widgets, the media keys, all Music launches (including AirPods; opt-in), iPhone Mirroring |
 | Apple apps | Apple Music in the Music app, the Book Store, unused Apple apps in the Dock |
 | Finder | File extensions, hidden files, the path and status bars, folders first, searching the current folder, the extension warning, `.DS_Store` files on network drives, emptying the Trash after 30 days, saving to your Mac instead of iCloud, the Library folder |
@@ -101,8 +101,8 @@ Two presets get you started. **Recommended** turns Apple Intelligence, analytics
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/screens/review-dark.webp">
-    <img src="docs/screens/changes-light.webp" alt="Reviewing changes before they are applied" width="600">
+    <source media="(prefers-color-scheme: dark)" srcset="docs/screens/review-dark.png">
+    <img src="docs/screens/changes-light.png" alt="Reviewing changes before they are applied" width="600">
   </picture>
 </p>
 
@@ -120,6 +120,7 @@ Two presets get you started. **Recommended** turns Apple Intelligence, analytics
 | `removemacai undo <tweaks>` | Undo tweaks by name |
 | `removemacai background` | List other apps' background items; `off` or `on` with their labels |
 | `removemacai clean` | Show the space you can get back; name items to move them to the Trash |
+| `removemacai maintenance` | Show the tasks that run by themselves; `watch` or `clean` with `on` or `off` changes them |
 | `removemacai export <file>` | Write the configuration profile for an MDM |
 | `removemacai export <file> --for iphone\|ipad` | Write an iPhone or iPad profile |
 | `removemacai revert` | Undo everything RemoveMacAI changed |
@@ -167,7 +168,7 @@ An unsupervised phone only honors the Siri and ChatGPT switches.
 - **Models** are removed through Apple's asset service, and the profile points their downloads at a folder that doesn't exist on Apple's own download server, so macOS can't fetch them again.
 - **Storage** cleanup moves files to the Trash, so they aren't gone until you empty it. Unavailable simulators and Time Machine local snapshots are deleted right away by `simctl` and `tmutil`.
 
-System Integrity Protection stays on, and nothing under `/System` is modified. RemoveMacAI has no analytics. It asks GitHub for the latest version number when you choose Check for Updates… or when the optional weekly check runs. It contacts Polar to activate or deactivate a Pro key and to confirm a monthly key. Activation sends the key and this Mac's name to Polar.
+System Integrity Protection stays on, and nothing under `/System` is modified. RemoveMacAI has no analytics. It asks GitHub for the latest version number when you choose Check for Updates… or when the optional weekly check runs.
 
 ## What it doesn't do
 
@@ -183,7 +184,7 @@ Yes. Dictation is a separate setting, and its speech models are not removed.
 Open a photo in Photos, choose **Edit**, then **Tools > Clean Up**. Photos Clean Up is not a separate switch in System Settings.
 
 **Do macOS updates undo the changes?**
-The profile persists across updates. If an update resets one of the other settings, RemoveMacAI shows it as not applied and you can apply it again.
+The profile persists across updates. If an update resets one of the other settings, RemoveMacAI shows it as not applied and you can apply it again. [Maintenance](#maintenance) can do that for you.
 
 **A macOS update stops partway through its download.**
 A profile made by RemoveMacAI 1.3.3 or earlier can cause this: macOS keeps retrying the Apple Intelligence models it blocks for about 2 hours with the Mac awake, then installs the update ([#109](https://github.com/omlahore/RemoveMacAI/issues/109)). To avoid the wait, get the latest version, run `removemacai off` and approve the new profile at least 3 hours before you update macOS. If you keep some features on, add the same `--keep` as before. A download that already started keeps retrying the old address until it times out, even after a restart.

@@ -7,7 +7,7 @@ enum CommandLineTool {
 
   /// Links path to the binary after one password prompt.
   static func link(to binary: String, prompt: String) -> Shell.Result {
-    if let problem = Pro.persistentProblem(binary) { return .init(status: 1, output: problem) }
+    if let problem = Maintenance.persistentProblem(binary) { return .init(status: 1, output: problem) }
     return Shell.admin(commands(linking: binary, at: path), prompt: prompt)
   }
 

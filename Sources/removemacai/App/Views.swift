@@ -27,12 +27,10 @@ struct ContentView: View {
     .alert("The macOS update reset \(model.updateReset.count) of your settings",
            isPresented: Binding(get: { !model.updateReset.isEmpty }, set: { if !$0 { model.updateReset = [] } })) {
       Button("Put Them Back") { model.putBackUpdateReset() }
-      if Pro.forSale {
-        Button("See RemoveMacAI Pro") { model.page = .pro }
-      }
+      Button("Open Maintenance") { model.page = .maintenance }
       Button("Not Now", role: .cancel) {}
     } message: {
-      Text("At login, Pro reapplies settings an update reset. Profile changes still need your approval.")
+      Text("At login, RemoveMacAI can reapply settings an update reset. Profile changes still need your approval.")
     }
     .sheet(isPresented: $model.showingWelcome) { WelcomeSheet() }
     .sheet(isPresented: $model.reviewing) { ReviewSheet() }
@@ -54,7 +52,7 @@ struct DetailView: View {
     case .background: BackgroundView()
     case .storage: StorageView()
     case .changes: ChangesView()
-    case .pro: ProView()
+    case .maintenance: MaintenanceView()
     }
   }
 }
@@ -99,12 +97,12 @@ struct Sidebar: View {
           Label(model.showMoreTools ? "Hide More Tools" : "Show More Tools", systemImage: "square.grid.2x2")
             .frame(maxWidth: .infinity, alignment: .leading)
         }
-        Button { model.page = .pro } label: {
-          Label("RemoveMacAI Pro", systemImage: Page.pro.symbol)
+        Button { model.page = .maintenance } label: {
+          Label("Maintenance", systemImage: Page.maintenance.symbol)
             .frame(maxWidth: .infinity, alignment: .leading)
         }
         .padding(.vertical, 6)
-        .background(model.page == .pro ? Color.secondary.opacity(0.2) : .clear, in: RoundedRectangle(cornerRadius: 6))
+        .background(model.page == .maintenance ? Color.secondary.opacity(0.2) : .clear, in: RoundedRectangle(cornerRadius: 6))
         Button { model.openWelcome() } label: {
           Label("How RemoveMacAI Works", systemImage: "questionmark.circle")
             .frame(maxWidth: .infinity, alignment: .leading)
@@ -508,27 +506,6 @@ struct FinishedView: View {
       }
       if problems.contains(where: { $0.hasSuffix(KnowledgeGraph.needsAccess) }) {
         Button("Open Full Disk Access Settings") { Commands.openFullDiskAccessSettings() }
-      }
-      if problems.isEmpty && Pro.forSale && !model.proState.on() {
-        VStack(spacing: 6) {
-          Text("At login, Pro reapplies settings an update reset. Profile changes still need your approval.")
-            .multilineTextAlignment(.center).frame(maxWidth: 420)
-            .fixedSize(horizontal: false, vertical: true)
-          Button("See RemoveMacAI Pro") {
-            model.dismissRun()
-            model.page = .pro
-          }
-          .buttonStyle(RoseLinkStyle())
-        }
-      }
-      if problems.isEmpty && !model.proState.on() {
-        VStack(spacing: 6) {
-          Text("I make RemoveMacAI by myself in my spare time. If it was useful to you, you can sponsor it on GitHub.")
-            .multilineTextAlignment(.center).foregroundStyle(.secondary).frame(maxWidth: 420)
-            .fixedSize(horizontal: false, vertical: true)
-          Link("Sponsor on GitHub", destination: URL(string: "https://github.com/sponsors/omlahore")!)
-          .buttonStyle(RoseLinkStyle())
-        }
       }
       VStack(spacing: 2) {
         Toggle("Check for updates every week", isOn: Bindable(model).weeklyUpdates)

@@ -22,7 +22,7 @@ function __removemacai_using
     contains -- "$words[2]" $argv
 end
 
-set -l commands status off on features tweaks apply undo background clean export revert app
+set -l commands status off on features tweaks apply undo background clean maintenance export revert app
 set -l top "not __fish_seen_subcommand_from $commands"
 
 complete -c removemacai -f
@@ -35,6 +35,7 @@ complete -c removemacai -n $top -a apply -d 'Apply tweaks'
 complete -c removemacai -n $top -a undo -d 'Undo tweaks'
 complete -c removemacai -n $top -a background -d "Other apps' background items"
 complete -c removemacai -n $top -a clean -d 'Show space to get back, move some to the Trash'
+complete -c removemacai -n $top -a maintenance -d 'What RemoveMacAI does by itself'
 complete -c removemacai -n $top -a export -d 'Write the profile for an MDM'
 complete -c removemacai -n $top -a revert -d 'Undo everything RemoveMacAI changed'
 complete -c removemacai -n $top -a app -d 'Open the RemoveMacAI app'
@@ -54,3 +55,7 @@ complete -c removemacai -n '__removemacai_using export' -F
 complete -c removemacai -n '__removemacai_using clean' \
     -a 'aerials installers ios-firmware derived-data device-support simulators caches snapshots'
 complete -c removemacai -n '__removemacai_using background; and test (count (commandline -opc)) -eq 2' -a 'off on'
+complete -c removemacai -n '__removemacai_using maintenance; and test (count (commandline -opc)) -eq 2' -a 'status watch clean'
+complete -c removemacai -n '__removemacai_using maintenance; and test (count (commandline -opc)) -eq 3' -a 'on off'
+complete -c removemacai -n '__removemacai_using maintenance; and test (count (commandline -opc)) -gt 3' \
+    -a 'installers ios-firmware derived-data device-support'
