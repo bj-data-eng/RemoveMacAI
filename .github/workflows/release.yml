@@ -1,5 +1,5 @@
 # Started by hand: Actions > Release > Run workflow, on main. It releases the
-# version in Sources/removemacai/Commands.swift.
+# version in Sources/entgeist/Commands.swift.
 name: Release
 
 on:
@@ -50,7 +50,7 @@ jobs:
       - name: Build the app
         run: tools/build-app.sh
       - name: Self-test
-        run: .build/RemoveMacAI.app/Contents/MacOS/RemoveMacAI selftest
+        run: .build/entgeist.app/Contents/MacOS/entgeist selftest
       - name: Test the installer
         run: python3 -B tools/test-install.py
       - name: Package
@@ -59,8 +59,8 @@ jobs:
         uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
         with:
           subject-path: |
-            dist/removemacai-darwin-arm64.tar.gz
-            dist/RemoveMacAI.zip
+            dist/entgeist-darwin-arm64.tar.gz
+            dist/entgeist.zip
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: release

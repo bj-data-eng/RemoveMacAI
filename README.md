@@ -1,52 +1,40 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/screens/overview-dark.png">
-    <img src="docs/screens/app-light.png" alt="The RemoveMacAI app" width="840">
+    <img src="docs/screens/app-light.png" alt="The entgeist app" width="840">
   </picture>
 </p>
 
-<p align="center">
-  <a href="https://trendshift.io/repositories/275773?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-275773" target="_blank" rel="noopener noreferrer"><img src="https://raw.githubusercontent.com/omlahore/omlahore/main/profile/trendshift-daily.svg" alt="omlahore%2FRemoveMacAI | Trendshift" width="250" height="55"/></a> <a href="https://trendshift.io/repositories/275773?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-275773" target="_blank" rel="noopener noreferrer"><img src="https://raw.githubusercontent.com/omlahore/omlahore/main/profile/trendshift-weekly.svg" alt="omlahore%2FRemoveMacAI | Trendshift" width="250" height="55"/></a>
-</p>
+# entgeist
 
-# RemoveMacAI
+A Mac app and command that turn off Apple Intelligence and delete its models. The name is German: *ent-* removes, and *Geist* is the ghost in the machine.
 
-This is a modified copy of [RemoveMacAI by Om Lahore](https://github.com/omlahore/RemoveMacAI). Every feature works without a license key. The two projects release separately.
+entgeist is based on [RemoveMacAI](https://github.com/omlahore/RemoveMacAI) by Om Lahore, which builds on [pared](https://github.com/4evy/pared) by 4evy. It is a separate project. Om Lahore and 4evy have no part in it and give no support for it. entgeist has no license keys and nothing to buy.
 
 English | [简体中文](README.zh-CN.md)
 
-Turn off Apple Intelligence and delete its models. The app starts with just that. If you want to debloat further, it can also stop the analytics and ads, quiet the pop-ups, switch off other apps' background updaters and get disk space back. You see every change before it happens. Settings can be restored. Storage cleanup deletes snapshots and unavailable simulators right away.
+The app starts with Apple Intelligence alone. More tools stop analytics and ads, quiet pop-ups, switch off the background updaters of other apps, and get disk space back. You see every change before it happens, and settings can be restored. Storage cleanup deletes snapshots and unavailable simulators right away.
 
 <p align="center">
-  <a href="https://github.com/bj-data-eng/RemoveMacAI/releases/latest/download/RemoveMacAI.zip"><img src="docs/download.svg" alt="Download for Mac" width="236" height="56"></a>
+  <a href="https://github.com/bj-data-eng/entgeist/releases/latest/download/entgeist.zip"><img src="docs/download.svg" alt="Download for Mac" width="236" height="56"></a>
 </p>
-
-<p align="center">
-  <a href="https://omlahore.github.io/RemoveMacAI/">omlahore.github.io/RemoveMacAI</a>
-</p>
-
-Built on [pared](https://github.com/4evy/pared) by 4evy, who did the hard work first: mapping Apple's asset service, the model sets and the settings keys the Apple Intelligence part relies on.
-
-[The Verge](https://www.theverge.com/ai-artificial-intelligence/1004672/mac-delete-apple-intelligence-ai-tool), [Ars Technica](https://arstechnica.com/apple/2026/10/command-line-tool-quickly-removes-apple-intelligence-from-macos-27/), [The Register](https://www.theregister.com/ai-and-ml/2026/10/05/get-rid-of-apples-ai-bloatware-and-reclaim-12-gb-of-storage-with-this-open-source-tool/5301213), [MacRumors](https://www.macrumors.com/2026/10/05/apple-intelligence-removal-tool-frees-mac-storage/), [AppleInsider](https://appleinsider.com/articles/26/10/05/dumb-down-your-mac-save-12gb-by-removing-apple-intelligence) and [Help Net Security](https://www.helpnetsecurity.com/2026/10/05/removemacai-turn-off-apple-intelligence/) have written about RemoveMacAI, and [Daring Fireball](https://daringfireball.net/linked/2026/10/06/cli-tool-removes-apple-intelligence-from-macos-27) linked to it.
-
-RemoveMacAI is free, and I make it on my own. If it helped you, you can [sponsor it on GitHub](https://github.com/sponsors/omlahore).
 
 ## Maintenance
 
-macOS can undo some of your choices. An update can reset a setting, and a restart can turn the personal knowledge graph on again. RemoveMacAI can correct both from the background:
+macOS can undo some of your choices. An update can reset a setting, and a restart can turn the personal knowledge graph on again. entgeist can correct both from the background:
 
-- **Settings:** at the first login after a macOS update, RemoveMacAI restores the settings that the update reset. It tells you when the profile needs your approval again.
-- **Weekly clean-up:** every Sunday, RemoveMacAI moves files that rebuild themselves to the Trash. These files are Xcode build data and device support, iPhone and iPad updates, and old macOS installers. The clean-up uses files that you own, so it needs no password. Empty the Trash to free the space.
-- **Knowledge graph:** while the graph is stopped, RemoveMacAI checks it at each login and stops it again if necessary.
+- **Settings:** at the first login after a macOS update, entgeist restores the settings that the update reset. It tells you when the profile needs your approval again.
+- **Weekly clean-up:** every Sunday, entgeist moves files that rebuild themselves to the Trash. These files are Xcode build data and device support, iPhone and iPad updates, and old macOS installers. The clean-up uses files that you own, so it needs no password. Empty the Trash to free the space.
+- **Knowledge graph:** while the graph is stopped, entgeist checks it at each login and stops it again if necessary.
 
 The first two are off until you turn them on. Use the Maintenance page in the app, or the command line:
 
 ```sh
-removemacai maintenance watch on
-removemacai maintenance clean on
+entgeist maintenance watch on
+entgeist maintenance clean on
 ```
 
-`removemacai maintenance` shows which of the two are on. These tasks run on your Mac and make no network requests. They need an installed copy, such as the app in Applications.
+`entgeist maintenance` shows which of the two are on. These tasks run on your Mac and make no network requests. They need an installed copy, such as the app in Applications.
 
 ## Install
 
@@ -55,31 +43,31 @@ removemacai maintenance clean on
 Open Terminal (Applications > Utilities), paste this line and press Return:
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/bj-data-eng/RemoveMacAI/main/install.sh | bash -s app
+curl -fsSL https://raw.githubusercontent.com/bj-data-eng/entgeist/main/install.sh | bash -s app
 ```
 
-It downloads the latest release, checks its SHA-256 checksum and code signature, puts RemoveMacAI in Applications and opens it. Set `REMOVEMACAI_DEST` to install in another folder. Set `REMOVEMACAI_URL` to use another release folder, including a `file://` URL.
+It downloads the latest release, checks its SHA-256 checksum and code signature, puts entgeist in Applications and opens it. Set `ENTGEIST_DEST` to install in another folder. Set `ENTGEIST_URL` to use another release folder, including a `file://` URL.
 
-To download it yourself instead, get `RemoveMacAI.zip` from the [latest release](https://github.com/bj-data-eng/RemoveMacAI/releases/latest), unzip it and drag RemoveMacAI to Applications. Releases have an ad hoc signature and no Apple notarization, so macOS blocks a copy that a browser downloaded. To open it, go to System Settings > Privacy & Security and click Open Anyway.
+To download it yourself instead, get `entgeist.zip` from the [latest release](https://github.com/bj-data-eng/entgeist/releases/latest), unzip it and drag entgeist to Applications. Releases have an ad hoc signature and no Apple notarization, so macOS blocks a copy that a browser downloaded. To open it, go to System Settings > Privacy & Security and click Open Anyway.
 
 After an update, macOS can ask for Full Disk Access again, because each release has a new signature.
 
 ### The command line
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/bj-data-eng/RemoveMacAI/main/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/bj-data-eng/entgeist/main/install.sh | bash
 ```
 
 This runs the command-line version from a temporary folder and installs nothing.
 
-The app and the command line are the same program and share the same undo history. Choose RemoveMacAI > Install Command Line Tool… in the app to get the `removemacai` command.
+The app and the command line are the same program and share the same undo history. Choose entgeist > Install Command Line Tool… in the app to get the `entgeist` command.
 
 ## What it does
 
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/screens/privacy-dark.png">
-    <img src="docs/screens/settings-light.png" alt="Privacy settings in RemoveMacAI" width="840">
+    <img src="docs/screens/settings-light.png" alt="Privacy settings in entgeist" width="840">
   </picture>
 </p>
 
@@ -110,53 +98,45 @@ Two presets get you started. **Recommended** turns Apple Intelligence, analytics
 
 | Command | Description |
 |---|---|
-| `removemacai` | Show the state of Apple Intelligence, then turn it off |
-| `removemacai status` | Show each Apple Intelligence feature and the size of its models |
-| `removemacai off --keep <features>` | Turn Apple Intelligence off but leave the listed features on |
-| `removemacai on` | Turn Apple Intelligence back on and keep the other changes |
-| `removemacai tweaks` | List every tweak and whether it is applied (`--json` for scripts) |
-| `removemacai apply <tweaks>` | Apply tweaks by name |
-| `removemacai apply --preset recommended` | Apply a preset, Apple Intelligence off included |
-| `removemacai undo <tweaks>` | Undo tweaks by name |
-| `removemacai background` | List other apps' background items; `off` or `on` with their labels |
-| `removemacai clean` | Show the space you can get back; name items to move them to the Trash |
-| `removemacai maintenance` | Show the tasks that run by themselves; `watch` or `clean` with `on` or `off` changes them |
-| `removemacai export <file>` | Write the configuration profile for an MDM |
-| `removemacai export <file> --for iphone\|ipad` | Write an iPhone or iPad profile |
-| `removemacai revert` | Undo everything RemoveMacAI changed |
-| `removemacai app` | Open the app |
+| `entgeist` | Show the state of Apple Intelligence, then turn it off |
+| `entgeist status` | Show each Apple Intelligence feature and the size of its models |
+| `entgeist off --keep <features>` | Turn Apple Intelligence off but leave the listed features on |
+| `entgeist on` | Turn Apple Intelligence back on and keep the other changes |
+| `entgeist tweaks` | List every tweak and whether it is applied (`--json` for scripts) |
+| `entgeist apply <tweaks>` | Apply tweaks by name |
+| `entgeist apply --preset recommended` | Apply a preset, Apple Intelligence off included |
+| `entgeist undo <tweaks>` | Undo tweaks by name |
+| `entgeist background` | List other apps' background items; `off` or `on` with their labels |
+| `entgeist clean` | Show the space you can get back; name items to move them to the Trash |
+| `entgeist maintenance` | Show the tasks that run by themselves; `watch` or `clean` with `on` or `off` changes them |
+| `entgeist export <file>` | Write the configuration profile for an MDM |
+| `entgeist export <file> --for iphone\|ipad` | Write an iPhone or iPad profile |
+| `entgeist revert` | Undo everything entgeist changed |
+| `entgeist app` | Open the app |
 
 `apply`, `undo`, `background` and `clean` show the change first and ask. `--dry-run` shows it and stops, and `--yes` skips the question.
 
 Tab completion for zsh, bash and fish is in [completions](completions). Each script says where it goes.
 
-<p align="center">
-  <img src="docs/terminal.gif" alt="RemoveMacAI turning off Apple Intelligence in Terminal" width="840">
-</p>
-
-<p align="center"><a href="docs/demo.mp4">Demo video</a></p>
-
 ## For Mac admins
 
-`removemacai export` writes the same configuration profile the app installs, so you can deploy it with Jamf, Kandji, Intune or any other MDM:
+`entgeist export` writes the same configuration profile the app installs, so you can deploy it with Jamf, Kandji, Intune or any other MDM:
 
 ```sh
-removemacai export RemoveMacAI.mobileconfig --preset recommended
-removemacai export AI-off.mobileconfig --keep writing-tools
-removemacai export Privacy.mobileconfig --no-ai analytics personalized-ads spotlight-web
+entgeist export entgeist.mobileconfig --preset recommended
+entgeist export AI-off.mobileconfig --keep writing-tools
+entgeist export Privacy.mobileconfig --no-ai analytics personalized-ads spotlight-web
 ```
 
-It holds the Apple Intelligence restrictions, the download block for removed models and the locked tweaks. Per-user tweaks such as Finder and Dock settings aren't in the profile; `removemacai apply` sets those on each Mac. `removemacai tweaks --json` reports the state of every tweak for compliance scripts.
-
-If you'd rather have someone else check, the [monthly check](https://omlahore.github.io/RemoveMacAI/teams.html) covers up to 25 Macs for $99 a month. You get a report of the Macs whose settings changed and how to fix each one.
+It holds the Apple Intelligence restrictions, the download block for removed models and the locked tweaks. Per-user tweaks such as Finder and Dock settings aren't in the profile; `entgeist apply` sets those on each Mac. `entgeist tweaks --json` reports the state of every tweak for compliance scripts.
 
 ## iPhone and iPad
 
 `export --for iphone` or `export --for ipad` writes a profile for that device:
 
 ```sh
-removemacai export Phone.mobileconfig --for iphone
-removemacai export Pad.mobileconfig --for ipad
+entgeist export Phone.mobileconfig --for iphone
+entgeist export Pad.mobileconfig --for ipad
 ```
 
 An unsupervised phone only honors the Siri and ChatGPT switches.
@@ -164,16 +144,16 @@ An unsupervised phone only honors the Siri and ChatGPT switches.
 ## How it works
 
 - **Locked settings** (Apple Intelligence and the tweaks marked with a lock) go in one configuration profile that you approve in System Settings, because macOS requires that. Removing the profile undoes all of them.
-- **Other settings** are written the way `defaults write` writes them. RemoveMacAI first records each setting's previous value in `~/Library/Application Support/RemoveMacAI/journal.json`, and undo puts back exactly that value.
+- **Other settings** are written the way `defaults write` writes them. entgeist first records each setting's previous value in `~/Library/Application Support/entgeist/journal.json`, and undo puts back exactly that value.
 - **Models** are removed through Apple's asset service, and the profile points their downloads at a folder that doesn't exist on Apple's own download server, so macOS can't fetch them again.
 - **Storage** cleanup moves files to the Trash, so they aren't gone until you empty it. Unavailable simulators and Time Machine local snapshots are deleted right away by `simctl` and `tmutil`.
 
-System Integrity Protection stays on, and nothing under `/System` is modified. RemoveMacAI has no analytics. It asks GitHub for the latest version number when you choose Check for Updates… or when the optional weekly check runs.
+System Integrity Protection stays on, and nothing under `/System` is modified. entgeist has no analytics. It asks GitHub for the latest version number when you choose Check for Updates… or when the optional weekly check runs.
 
 ## What it doesn't do
 
-- **Delete Apple's built-in apps.** They live on the sealed system volume. Removing them needs System Integrity Protection off, and a failed attempt can leave the Mac unable to start. RemoveMacAI quiets them instead and removes the optional apps that Apple lets you delete.
-- **Mass-disable Apple's background services.** With System Integrity Protection on, macOS refuses to unload most of them, and many start again whenever an app asks for them. RemoveMacAI switches off the one that unloads cleanly (the media keys) and other apps' background items.
+- **Delete Apple's built-in apps.** They live on the sealed system volume. Removing them needs System Integrity Protection off, and a failed attempt can leave the Mac unable to start. entgeist quiets them instead and removes the optional apps that Apple lets you delete.
+- **Mass-disable Apple's background services.** With System Integrity Protection on, macOS refuses to unload most of them, and many start again whenever an app asks for them. entgeist switches off the one that unloads cleanly (the media keys) and other apps' background items.
 
 ## FAQ
 
@@ -184,16 +164,13 @@ Yes. Dictation is a separate setting, and its speech models are not removed.
 Open a photo in Photos, choose **Edit**, then **Tools > Clean Up**. Photos Clean Up is not a separate switch in System Settings.
 
 **Do macOS updates undo the changes?**
-The profile persists across updates. If an update resets one of the other settings, RemoveMacAI shows it as not applied and you can apply it again. [Maintenance](#maintenance) can do that for you.
-
-**A macOS update stops partway through its download.**
-A profile made by RemoveMacAI 1.3.3 or earlier can cause this: macOS keeps retrying the Apple Intelligence models it blocks for about 2 hours with the Mac awake, then installs the update ([#109](https://github.com/omlahore/RemoveMacAI/issues/109)). To avoid the wait, get the latest version, run `removemacai off` and approve the new profile at least 3 hours before you update macOS. If you keep some features on, add the same `--keep` as before. A download that already started keeps retrying the old address until it times out, even after a restart.
+The profile persists across updates. If an update resets one of the other settings, entgeist shows it as not applied and you can apply it again. [Maintenance](#maintenance) can do that for you.
 
 **Storage settings still lists Apple Intelligence after the models were deleted.**
 Apple's asset service releases the models right away, but macOS deletes the files on its own schedule. Until then, System Settings > General > Storage keeps counting them under Apple Intelligence.
 
 **Spotlight lost its new look, clipboard history or conversions.**
-Reports so far point at two settings. In macOS 27 the Spotlight window runs as a process named Siri, so turning Siri off can change it: run `removemacai off --keep siri` and restart to check. Keeping Siri also keeps the foundation models, about 13 GB. If only web results and conversions are missing, try `removemacai undo spotlight-web`, which Recommended includes.
+Reports so far point at two settings. In macOS 27 the Spotlight window runs as a process named Siri, so turning Siri off can change it: run `entgeist off --keep siri` and restart to check. Keeping Siri also keeps the foundation models, about 13 GB. If only web results and conversions are missing, try `entgeist undo spotlight-web`, which Recommended includes.
 
 **Why is a process named Siri still running?**
 In macOS 27 the Spotlight window runs as a process named Siri. Some system services also stay loaded; they are protected by System Integrity Protection.
@@ -203,48 +180,16 @@ The features listed above, apps that use Apple's on-device models (the Foundatio
 
 ## Requirements
 
-macOS 15.1 or later on Apple silicon.
-
-| macOS | Status |
-|---|---|
-| 27 | Supported, tested on 27.0. On 27.0.1, use 0.2.3 or later. |
-| 26 | Runs since 1.1.0. Most of the testing has been on 27. |
-| 15.1 and later (Sequoia) | Supported since 1.2.0. Spatial Photos isn't on 15, so it's left out there. |
-| 15.0 and earlier | Not supported, Apple Intelligence starts in 15.1 |
+macOS 15.1 or later on Apple silicon. Development and tests use macOS 27. Spatial Photos is not on macOS 15, so entgeist leaves it out there.
 
 ## Uninstall
 
-Run `removemacai revert` or click Undo Everything in the app, then delete the app.
+Run `entgeist revert` or click Undo Everything in the app, then delete the app.
 
-## Acknowledgements
+## Change from RemoveMacAI
 
-The Apple Intelligence part of RemoveMacAI is built on [pared](https://github.com/4evy/pared), a complete working tool by 4evy that first mapped the asset service, the model sets and several of the settings keys. Its license is in [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
-
-## Contributors
-
-Thanks to everyone who has sent fixes, features, bug reports and testing.
-
-<a href="https://github.com/omlahore/RemoveMacAI/graphs/contributors">
-  <img src="https://contrib.rocks/image?repo=omlahore/RemoveMacAI" alt="Contributors" />
-</a>
-
-Made with [contrib.rocks](https://contrib.rocks).
-
-## Star history
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/omlahore/RemoveMacAI/stars/stars-dark.svg" />
-  <img alt="RemoveMacAI GitHub stars over time" src="https://raw.githubusercontent.com/omlahore/RemoveMacAI/stars/stars-light.svg" />
-</picture>
-
-## Support
-
-If RemoveMacAI is useful to you, you can [sponsor it on GitHub](https://github.com/sponsors/omlahore). If your company uses it, the company tier puts your logo here.
-
-## Author
-
-I'm [Om Lahore](https://omlahore.github.io) and I'm available for work, both full-time roles and freelance projects like macOS apps, Claude Code setup for teams, and AWS and CI/CD. You can reach me at omlahorey@gmail.com or on [LinkedIn](https://linkedin.com/in/om-lahorey).
+entgeist has its own profile, settings and undo history, so it cannot undo what RemoveMacAI changed. Undo those changes with RemoveMacAI first. While the RemoveMacAI profile is installed, entgeist shows its settings as managed.
 
 ## License
 
-[MIT](LICENSE)
+[MIT](LICENSE). The copyright notice of RemoveMacAI is in `LICENSE`, and the notice of pared is in [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).

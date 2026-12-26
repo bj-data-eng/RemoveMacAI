@@ -8,7 +8,7 @@ static NSString *const kFramework =
     @"/System/Library/PrivateFrameworks/UnifiedAssetFramework.framework/UnifiedAssetFramework";
 static NSString *const kService = @"com.apple.siri.uaf.subscription.service";
 // From macOS 27.3 only Apple-signed clients may use kService. siriknowledged's
-// service takes the same operations and passes them on to it (#123).
+// service takes the same operations and passes them on to it.
 static NSString *const kUserService = @"com.apple.siri.uaf.service";
 
 @interface NSObject (UAFPrivate)
@@ -24,7 +24,7 @@ static NSString *const kUserService = @"com.apple.siri.uaf.service";
 @end
 
 static NSError *UAFError(NSString *message) {
-  return [NSError errorWithDomain:@"removemacai"
+  return [NSError errorWithDomain:@"entgeist"
                              code:1
                          userInfo:@{NSLocalizedDescriptionKey : message}];
 }
