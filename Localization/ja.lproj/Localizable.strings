@@ -241,7 +241,7 @@
 "Dock and Windows" = "Dockとウインドウ";
 "Typing" = "入力";
 "Stop your Mac sending analytics, searches and recordings to Apple." = "MacがAppleに分析データ、検索語、録音を送るのを止めます。";
-"Turn off the pop-ups, widgets and surprises nobody asked for." = "誰も頼んでいないポップアップ、ウィジェット、お節介をオフにします。";
+"Turn off the pop-ups, widgets and surprises you didn't ask for." = "誰も頼んでいないポップアップ、ウィジェット、お節介をオフにします。";
 "Quiet the Apple apps you don't use. macOS won't let anyone delete them." = "使っていないAppleアプリを静かにします。macOSは誰にもその削除を許しません。";
 "Show what Finder hides and stop the clutter it leaves behind." = "Finderが隠しているものを表示し、残される不要なファイルをなくします。";
 "A faster Dock without the extra icons and animations." = "余計なアイコンやアニメーションがない、速いDockにします。";

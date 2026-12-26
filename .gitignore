@@ -3,3 +3,4 @@
 *.mobileconfig
 dist/
 .DS_Store
+tmp/

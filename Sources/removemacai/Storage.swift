@@ -205,7 +205,7 @@ enum Storage {
   /// own tools. Things only an administrator can move share one prompt.
   struct CleanResult {
     var problems: [String] = []
-    /// Items macOS protects, which nobody can move without turning protections off.
+    /// Items macOS protects, which stay in place while its protections are on.
     var protected = 0
     var protectedBytes: Int64 = 0
     var movedBytes: Int64 = 0

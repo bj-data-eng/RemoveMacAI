@@ -243,7 +243,7 @@
 "Dock and Windows" = "Dock и окна";
 "Typing" = "Ввод текста";
 "Stop your Mac sending analytics, searches and recordings to Apple." = "Запретите Mac отправлять в Apple аналитику, поисковые запросы и записи.";
-"Turn off the pop-ups, widgets and surprises nobody asked for." = "Отключите всплывающие окна, виджеты и сюрпризы, о которых никто не просил.";
+"Turn off the pop-ups, widgets and surprises you didn't ask for." = "Отключите всплывающие окна, виджеты и сюрпризы, о которых никто не просил.";
 "Quiet the Apple apps you don't use. macOS won't let anyone delete them." = "Утихомирьте программы Apple, которыми не пользуетесь. Удалить их macOS не позволяет никому.";
 "Show what Finder hides and stop the clutter it leaves behind." = "Покажите то, что скрывает Finder, и избавьтесь от мусора, который он оставляет.";
 "A faster Dock without the extra icons and animations." = "Более быстрый Dock без лишних значков и анимаций.";
