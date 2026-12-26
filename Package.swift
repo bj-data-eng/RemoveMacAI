@@ -2,11 +2,11 @@
 import PackageDescription
 
 let package = Package(
-  name: "RemoveMacAI",
+  name: "entgeist",
   platforms: [.macOS("15.1")],
-  products: [.executable(name: "removemacai", targets: ["removemacai"])],
+  products: [.executable(name: "entgeist", targets: ["entgeist"])],
   targets: [
     .target(name: "UAF", cSettings: [.unsafeFlags(["-fobjc-arc"])]),
-    .executableTarget(name: "removemacai", dependencies: ["UAF"]),
+    .executableTarget(name: "entgeist", dependencies: ["UAF"]),
   ]
 )

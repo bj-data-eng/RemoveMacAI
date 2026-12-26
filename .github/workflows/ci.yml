@@ -20,7 +20,7 @@ jobs:
       - name: Build without warnings
         run: swift build -c release --arch arm64 -Xswiftc -warnings-as-errors
       - name: Self-test
-        run: "$(swift build -c release --arch arm64 --show-bin-path)/removemacai selftest"
+        run: "$(swift build -c release --arch arm64 --show-bin-path)/entgeist selftest"
       - name: App bundle
         run: tools/build-app.sh
       - name: Installer and release tests

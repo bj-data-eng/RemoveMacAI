@@ -16,12 +16,12 @@ import tempfile
 import unittest
 
 TOOL = Path(__file__).resolve().with_name("release.py")
-ARCHIVES = ["removemacai-darwin-arm64.tar.gz", "RemoveMacAI.zip"]
+ARCHIVES = ["entgeist-darwin-arm64.tar.gz", "entgeist.zip"]
 GH = '''#!/usr/bin/env python3
 import json, os, pathlib, shutil, sys
 store = pathlib.Path(os.environ["GH_STORE"])
 _, group, action, tag, *rest = sys.argv
-assert group == "release" and rest[rest.index("--repo") + 1] == "bj-data-eng/RemoveMacAI", sys.argv
+assert group == "release" and rest[rest.index("--repo") + 1] == "bj-data-eng/entgeist", sys.argv
 release = store / tag
 state = release / "state.json"
 if action == "create":
@@ -69,9 +69,9 @@ class ReleaseTests(unittest.TestCase):
             self.env[f"GIT_{role}_NAME"], self.env[f"GIT_{role}_EMAIL"] = "Test", "test@example.com"
         subprocess.run(["git", "init", "-q", "--bare", "-b", "main", str(self.area / "origin.git")], check=True, env=self.env)
         (self.work / "tools").mkdir(parents=True)
-        (self.work / "Sources/removemacai").mkdir(parents=True)
+        (self.work / "Sources/entgeist").mkdir(parents=True)
         shutil.copy(TOOL, self.work / "tools/release.py")
-        (self.work / "CHANGELOG.md").write_text("# Changelog\n\n## 2.0.0\n\n- New.\n\n## 1.0.0\n\n- Old.\n")
+        (self.work / "CHANGELOG.md").write_text("# Changelog\n\n## 2.0.1\n\n- Newer.\n\n## 2.0.0\n\n- New.\n\n## 1.0.0\n\n- Old.\n")
         self.git("init", "-q", "-b", "main")
         self.git("remote", "add", "origin", str(self.area / "origin.git"))
         self.set_version("2.0.0")
@@ -83,7 +83,7 @@ class ReleaseTests(unittest.TestCase):
         return subprocess.run(["git", *arguments], cwd=self.work, env=self.env, check=True, capture_output=True, text=True).stdout.strip()
 
     def set_version(self, version):
-        (self.work / "Sources/removemacai/Commands.swift").write_text(f'import Foundation\n\nlet version = "{version}"\n')
+        (self.work / "Sources/entgeist/Commands.swift").write_text(f'import Foundation\n\nlet version = "{version}"\n')
         self.git("add", "-A")
         self.git("commit", "-qm", f"Set {version}")
         self.git("push", "-q", "origin", "main")
@@ -147,6 +147,10 @@ class ReleaseTests(unittest.TestCase):
     def test_a_version_that_is_not_three_numbers_is_refused(self):
         self.set_version("2.0")
         self.refused(self.release("preflight"), "must set one version")
+
+    def test_a_version_without_release_notes_is_refused(self):
+        self.set_version("3.0.0")
+        self.refused(self.release("preflight"), 'no notes under "## 3.0.0"')
 
     def test_packages_of_another_version_are_refused(self):
         self.refused(self.publish("1.9.0"), "main sets 2.0.0")

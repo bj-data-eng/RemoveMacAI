@@ -1,5 +1,7 @@
 # Third-party notices
 
+entgeist is a modified copy of [RemoveMacAI](https://github.com/omlahore/RemoveMacAI) by Om Lahore, distributed under the MIT License. The copyright notice and the license text of RemoveMacAI are in [LICENSE](LICENSE).
+
 RemoveMacAI builds on [pared](https://github.com/4evy/pared) by 4evy. pared mapped the Unified Asset Framework reset operation, the model asset sets and several of the settings keys for macOS 27, and it ships a complete working tool for the same job. RemoveMacAI's asset-service interface (`Sources/UAF`), its model catalog and its download block follow that work. pared is distributed under the MIT License:
 
 ```
