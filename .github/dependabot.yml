@@ -4,3 +4,7 @@ updates:
     directory: /
     schedule:
       interval: monthly
+    # Makes the title a valid merge subject: ci(deps): bump ...
+    commit-message:
+      prefix: ci
+      include: scope

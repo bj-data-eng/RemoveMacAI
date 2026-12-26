@@ -31,7 +31,7 @@ enum TweakGroup: String, CaseIterable, Identifiable {
   var summary: String {
     switch self {
     case .privacy: return "Stop your Mac sending analytics, searches and recordings to Apple."
-    case .annoyances: return "Turn off the pop-ups, widgets and surprises nobody asked for."
+    case .annoyances: return "Turn off the pop-ups, widgets and surprises you didn't ask for."
     case .apps: return "Quiet the Apple apps you don't use. macOS won't let anyone delete them."
     case .finder: return "Show what Finder hides and stop the clutter it leaves behind."
     case .windows: return "A faster Dock without the extra icons and animations."

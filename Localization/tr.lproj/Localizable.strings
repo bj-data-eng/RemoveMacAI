@@ -243,7 +243,7 @@
 "Dock and Windows" = "Dock ve Pencereler";
 "Typing" = "Yazma";
 "Stop your Mac sending analytics, searches and recordings to Apple." = "Mac'inizin Apple'a analiz verileri, aramalar ve ses kayıtları göndermesini durdurun.";
-"Turn off the pop-ups, widgets and surprises nobody asked for." = "Kimsenin istemediği açılır pencereleri, widget'ları ve sürprizleri kapatın.";
+"Turn off the pop-ups, widgets and surprises you didn't ask for." = "Kimsenin istemediği açılır pencereleri, widget'ları ve sürprizleri kapatın.";
 "Quiet the Apple apps you don't use. macOS won't let anyone delete them." = "Kullanmadığınız Apple uygulamalarını susturun. macOS kimsenin onları silmesine izin vermez.";
 "Show what Finder hides and stop the clutter it leaves behind." = "Finder'ın gizlediklerini gösterin ve arkasında bıraktığı dağınıklığı durdurun.";
 "A faster Dock without the extra icons and animations." = "Fazladan simgeler ve animasyonlar olmadan daha hızlı bir Dock.";
