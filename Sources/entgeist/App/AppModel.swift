@@ -278,6 +278,29 @@ final class AppModel {
 
   func isOn(_ tweak: Tweak) -> Bool { wanted.contains(tweak.id) }
 
+  /// Where the tweak's switch stands. Another profile decides for a managed one.
+  func switchIsOn(_ tweak: Tweak) -> Bool {
+    let inEffect = state(tweak) == .managed ? tweak.changes.allSatisfy(snapshot.applied) : isOn(tweak)
+    return inEffect != (tweak.feature != nil)
+  }
+
+  /// Where a feature's switch stands: kept or not while Apple Intelligence is
+  /// off, and otherwise what macOS reports. What only the entgeist profile
+  /// holds off comes back on without it.
+  func featureSwitchIsOn(_ id: String) -> Bool {
+    if aiOff { return aiKept.contains(id) }
+    if let kept = currentAI, !kept.contains(id) { return true }
+    return featureStates[id] != .off && featureStates[id] != .lockedOff
+  }
+
+  /// Undoes whatever part of the tweak is in effect.
+  func putBack(_ tweak: Tweak) {
+    wanted.remove(tweak.id)
+    touched.insert(tweak.id)
+  }
+
+  func setSwitch(_ tweak: Tweak, _ on: Bool) { toggle(tweak, on != (tweak.feature != nil)) }
+
   func toggle(_ tweak: Tweak, _ on: Bool) {
     guard wanted.contains(tweak.id) != on else { return }
     touched.insert(tweak.id)
@@ -328,11 +351,8 @@ final class AppModel {
 
   func pending(in group: TweakGroup) -> Int { pendingTweaks.filter { $0.tweak.group == group }.count }
 
-  /// Switches on in a group, out of the ones that can change, for the sidebar.
-  func switchedOn(in group: TweakGroup) -> (on: Int, total: Int) {
-    let tweaks = Tweaks.all.filter { $0.group == group && state($0) != .unsupported && state($0) != .managed }
-    return (tweaks.filter { wanted.contains($0.id) }.count, tweaks.count)
-  }
+  /// Tweaks in effect on this Mac in a group, for the sidebar.
+  func changedCount(in group: TweakGroup) -> Int { Tweaks.all.filter { $0.group == group && state($0) == .applied }.count }
 
   func checkUpdateReset() {
     guard !SampleMode.active else { return }

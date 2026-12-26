@@ -150,7 +150,7 @@ struct WelcomeSheet: View {
     switch option {
     case .appleIntelligence: return String(localized: "Turn off its features and delete its models.")
     case .recommended: return L(Preset.recommended.summary)
-    case .own: return L("Each switch selects the action beside it. Review changes before applying them.")
+    case .own: return L("A switch is on while the feature is on. Review changes before applying them.")
     }
   }
 

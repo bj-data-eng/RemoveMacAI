@@ -12,7 +12,6 @@
 "Turn Off" = "Выключить";
 "Customize" = "Настроить";
 "Clean Up" = "Очистка";
-"%lld of %lld" = "%1$lld из %2$lld";
 "1 change ready" = "Готово 1 изменение";
 "Nothing has changed yet. You'll see the full list first." = "Пока ничего не изменено. Сначала вы увидите полный список.";
 "Discard" = "Отменить выбор";
@@ -66,7 +65,6 @@
 
 "Choose What to Turn Off" = "Выбрать, что выключить";
 "You'll see every change first." = "Сначала вы увидите каждое изменение.";
-"Turn off Apple Intelligence" = "Выключить Apple Intelligence";
 "Switches off the features below, deletes their models and stops macOS downloading them again. Turn it back on any time and macOS re-downloads what it needs." = "Выключает перечисленные ниже функции, удаляет их модели и не даёт macOS загрузить их снова. Включите в любой момент, и macOS заново загрузит всё необходимое.";
 "Keep anything you use" = "Оставьте то, чем пользуетесь";
 "Switch on to keep" = "Включите, чтобы оставить";
@@ -80,9 +78,6 @@
 "Managed by another profile on this Mac." = "Управляется другим профилем на этом Mac.";
 "Needs macOS %lld.%lld or newer." = "Требуется macOS %1$lld.%2$lld или новее.";
 "Partly applied. It stays as it is unless you switch it." = "Применено частично. Останется как есть, пока вы не переключите.";
-"Select All" = "Выбрать все";
-"Select Recommended" = "Выбрать рекомендуемые";
-"Deselect All" = "Снять выбор со всех";
 "Select" = "Выбрать";
 "No background items from other apps." = "Нет фоновых объектов других приложений.";
 "All users" = "Все пользователи";
@@ -278,7 +273,7 @@
 "Hides widgets on the desktop, including in Stage Manager." = "Скрывает виджеты на рабочем столе, в том числе в Stage Manager.";
 "Turn off the play, pause and skip keys" = "Выключить клавиши воспроизведения, паузы и перемотки";
 "Turns off the service behind the media keys, so the play key can't open Music." = "Выключает службу медиаклавиш, чтобы клавиша воспроизведения не открывала Музыку.";
-"The keys stop working in every app, including VLC and Spotify. To keep them and only stop Music opening, use Stop Music from opening instead." = "Клавиши перестанут работать во всех программах, включая VLC и Spotify. Чтобы оставить их и только запретить открытие Музыки, используйте вместо этого «Запретить открытие Музыки».";
+"The keys stop working in every app, including VLC and Spotify. To keep the keys, stop only the Music app from opening instead." = "Клавиши перестанут работать во всех программах, включая VLC и Spotify. Чтобы оставить клавиши, запретите только открытие программы «Музыка».";
 "Stop Music from opening, even by hand" = "Запретить открытие Музыки, даже вручную";
 "Disables Music's application launch entry, so an AirPod press no longer opens it. No background helper or configuration profile is installed." = "Отключает запись запуска программы «Музыка», чтобы нажатие на AirPods больше её не открывало. Фоновый помощник и профиль конфигурации не устанавливаются.";
 "Music won't open at all, not even when you click it, until you undo this. Reapply after a macOS update replaces Music's files." = "Музыка не откроется совсем, даже по щелчку, пока вы не отмените это. Примените заново после того, как обновление macOS заменит файлы Музыки.";
@@ -542,7 +537,6 @@
 "Open Storage" = "Открыть хранилище";
 "Turn It Off…" = "Выключить…";
 "AI models removed. Downloads blocked." = "Модели ИИ удалены. Загрузки заблокированы.";
-"Each switch selects the action beside it. Review changes before applying them." = "Каждый переключатель выбирает действие рядом с ним. Проверьте изменения перед применением.";
 "Choose what to remove" = "Выберите, что удалить";
 "Moves to Trash" = "Перемещается в Корзину";
 "Deletes immediately" = "Удаляется сразу";
@@ -572,3 +566,40 @@
 "Undo restores settings" = "Отмена восстанавливает настройки";
 
 "The code is public on GitHub." = "Код открыт на GitHub.";
+
+/* Switches: named after the feature, on while the feature is on */
+"Mac Analytics" = "Аналитика Mac";
+"Personalized ads" = "Персонализированная реклама";
+"Improve Siri and Dictation" = "«Улучшение Siri и Диктовки»";
+"Improve Search" = "«Улучшение Поиска»";
+"Spotlight internet results" = "Интернет-результаты Spotlight";
+"Look Up suggestions" = "Предложения «Найти»";
+"Safari search suggestions" = "Поисковые подсказки Safari";
+"Game Center" = "Game Center";
+"Click the wallpaper to show the desktop" = "Показ рабочего стола по нажатию на обои";
+"Desktop widgets" = "Виджеты на рабочем столе";
+"Play, pause and skip keys" = "Клавиши воспроизведения, паузы и перемотки";
+"Music app can open" = "Программу «Музыка» можно открыть";
+"iPhone Mirroring" = "«Повтор экрана iPhone»";
+"Apple Music in the Music app" = "Apple Music в программе «Музыка»";
+"Book Store" = "Магазин книг";
+"Unused Apple apps in the Dock" = "Неиспользуемые программы Apple в Dock";
+"Extension change warning" = "Предупреждение о смене расширения";
+".DS_Store files on network drives" = "Файлы .DS_Store на сетевых дисках";
+"Recent apps in the Dock" = "Недавние программы в Dock";
+"Dock auto-hide delay" = "Задержка автоскрытия Dock";
+"Bouncing Dock icons" = "Подпрыгивание значков в Dock";
+"Window opening animations" = "Анимация открытия окон";
+"Gaps between tiled windows" = "Промежутки между окнами в мозаике";
+"Shadows in window screenshots" = "Тени на снимках окон";
+"Autocorrect" = "Автокоррекция";
+"Smart quotes and dashes" = "Смарт-кавычки и тире";
+"Period on double space" = "Точка по двойному пробелу";
+"Automatic capitals" = "Автоматические заглавные";
+"When off: %@" = "Если выключено: %@";
+"Choose Every Change" = "Выбрать все изменения";
+"Choose Recommended Changes" = "Выбрать рекомендуемые изменения";
+"Put Everything Back" = "Вернуть всё как было";
+"A switch is on while the feature is on. Review changes before applying them." = "Переключатель включён, пока включена функция. Проверьте изменения перед применением.";
+"%lld changed" = "Изменено: %lld";
+"%lld of %lld" = "%1$lld из %2$lld";
