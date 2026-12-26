@@ -285,10 +285,18 @@ final class AppModel {
   }
 
   /// Where a feature's switch stands: kept or not while Apple Intelligence is
-  /// off, and otherwise what macOS reports.
+  /// off, and otherwise what macOS reports. What only the entgeist profile
+  /// holds off comes back on without it.
   func featureSwitchIsOn(_ id: String) -> Bool {
     if aiOff { return aiKept.contains(id) }
+    if let kept = currentAI, !kept.contains(id) { return true }
     return featureStates[id] != .off && featureStates[id] != .lockedOff
+  }
+
+  /// Undoes whatever part of the tweak is in effect.
+  func putBack(_ tweak: Tweak) {
+    wanted.remove(tweak.id)
+    touched.insert(tweak.id)
   }
 
   func setSwitch(_ tweak: Tweak, _ on: Bool) { toggle(tweak, on != (tweak.feature != nil)) }
