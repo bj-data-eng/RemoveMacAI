@@ -3,8 +3,8 @@ import Foundation
 /// The newest release on GitHub. Only asked when someone chooses Check for
 /// Updates, or turned on the weekly check.
 enum Updates {
-  static let latestURL = URL(string: "https://api.github.com/repos/omlahore/RemoveMacAI/releases/latest")!
-  static let releasesPage = URL(string: "https://github.com/omlahore/RemoveMacAI/releases/latest")!
+  static let latestURL = URL(string: "https://api.github.com/repos/bj-data-eng/RemoveMacAI/releases/latest")!
+  static let releasesPage = URL(string: "https://github.com/bj-data-eng/RemoveMacAI/releases/latest")!
 
   struct Release {
     let version: String

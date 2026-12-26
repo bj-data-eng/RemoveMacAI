@@ -11,12 +11,14 @@
 
 # RemoveMacAI
 
+This is a modified copy of [RemoveMacAI by Om Lahore](https://github.com/omlahore/RemoveMacAI). Every feature works without a license key. The two projects release separately.
+
 English | [简体中文](README.zh-CN.md)
 
 Turn off Apple Intelligence and delete its models. The app starts with just that. If you want to debloat further, it can also stop the analytics and ads, quiet the pop-ups, switch off other apps' background updaters and get disk space back. You see every change before it happens. Settings can be restored. Storage cleanup deletes snapshots and unavailable simulators right away.
 
 <p align="center">
-  <a href="https://github.com/omlahore/RemoveMacAI/releases/latest/download/RemoveMacAI.zip"><img src="docs/download.svg" alt="Download for Mac" width="236" height="56"></a>
+  <a href="https://github.com/bj-data-eng/RemoveMacAI/releases/latest/download/RemoveMacAI.zip"><img src="docs/download.svg" alt="Download for Mac" width="236" height="56"></a>
 </p>
 
 <p align="center">
@@ -44,7 +46,7 @@ removemacai maintenance watch on
 removemacai maintenance clean on
 ```
 
-`removemacai maintenance` shows which of the two are on. These tasks run on your Mac and make no network requests. They need an installed copy, such as the app in Applications or the Homebrew package.
+`removemacai maintenance` shows which of the two are on. These tasks run on your Mac and make no network requests. They need an installed copy, such as the app in Applications.
 
 ## Install
 
@@ -53,26 +55,24 @@ removemacai maintenance clean on
 Open Terminal (Applications > Utilities), paste this line and press Return:
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/omlahore/RemoveMacAI/main/install.sh | bash -s app
+curl -fsSL https://raw.githubusercontent.com/bj-data-eng/RemoveMacAI/main/install.sh | bash -s app
 ```
 
 It downloads the latest release, checks its SHA-256 checksum and code signature, puts RemoveMacAI in Applications and opens it. Set `REMOVEMACAI_DEST` to install in another folder. Set `REMOVEMACAI_URL` to use another release folder, including a `file://` URL.
 
-To download it yourself instead, get `RemoveMacAI.zip` from the [latest release](https://github.com/omlahore/RemoveMacAI/releases/latest), unzip it and drag RemoveMacAI to Applications. Apple has notarized the app, so macOS opens it after you click Open once.
+To download it yourself instead, get `RemoveMacAI.zip` from the [latest release](https://github.com/bj-data-eng/RemoveMacAI/releases/latest), unzip it and drag RemoveMacAI to Applications. Releases have an ad hoc signature and no Apple notarization, so macOS blocks a copy that a browser downloaded. To open it, go to System Settings > Privacy & Security and click Open Anyway.
+
+After an update, macOS can ask for Full Disk Access again, because each release has a new signature.
 
 ### The command line
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/omlahore/RemoveMacAI/main/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/bj-data-eng/RemoveMacAI/main/install.sh | bash
 ```
 
-This runs the command-line version from a temporary folder and installs nothing. With Homebrew:
+This runs the command-line version from a temporary folder and installs nothing.
 
-```sh
-brew install omlahore/tap/removemacai
-```
-
-The app and the command line are the same program and share the same undo history. If you installed the app from the zip, choose RemoveMacAI > Install Command Line Tool… to get the `removemacai` command too.
+The app and the command line are the same program and share the same undo history. Choose RemoveMacAI > Install Command Line Tool… in the app to get the `removemacai` command.
 
 ## What it does
 
@@ -214,7 +214,7 @@ macOS 15.1 or later on Apple silicon.
 
 ## Uninstall
 
-Run `removemacai revert` or click Undo Everything in the app, then delete the app or run `brew uninstall removemacai`.
+Run `removemacai revert` or click Undo Everything in the app, then delete the app.
 
 ## Acknowledgements
 
