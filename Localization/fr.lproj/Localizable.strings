@@ -2,11 +2,11 @@
    tools/check-localization.py fr lists any that are missing. Plurals are in Localizable.stringsdict. */
 
 "entgeist" = "entgeist";
-"About entgeist" = "À propos de entgeist";
+"About entgeist" = "À propos d’entgeist";
 "Check for Updates…" = "Rechercher des mises à jour…";
 "Install Command Line Tool…" = "Installer l'outil de ligne de commande…";
 "Reload" = "Recharger";
-"How entgeist Works" = "Fonctionnement de entgeist";
+"How entgeist Works" = "Fonctionnement d’entgeist";
 "entgeist on GitHub" = "entgeist sur GitHub";
 "Report a Problem" = "Signaler un problème";
 "Turn Off" = "Désactiver";
@@ -109,16 +109,16 @@
 "Not installed." = "Non installé.";
 "Other changes" = "Autres modifications";
 "None." = "Aucune.";
-"Puts every setting back as it was before entgeist changed it, and removes the profile." = "Remet chaque réglage comme il était avant que entgeist le modifie, et retire le profil.";
+"Puts every setting back as it was before entgeist changed it, and removes the profile." = "Remet chaque réglage comme il était avant qu’entgeist le modifie, et retire le profil.";
 "Undo Everything…" = "Tout annuler…";
 "Undo" = "Annuler";
-"Undo everything entgeist changed?" = "Annuler tout ce que entgeist a modifié ?";
+"Undo everything entgeist changed?" = "Annuler tout ce qu’entgeist a modifié ?";
 "Undo Everything" = "Tout annuler";
 "macOS asks you to remove the profile in System Settings. Deleted models download again when a feature needs them, and files in the Trash stay there." = "macOS vous demande de retirer le profil dans Réglages Système. Les modèles supprimés se téléchargent de nouveau lorsqu'une fonction en a besoin, et les fichiers de la corbeille y restent.";
 "About %@" = "À propos de « %@ »";
 "Safe by design" = "Sûr par conception";
 "Read the code on GitHub" = "Lire le code sur GitHub";
-"How entgeist works" = "Fonctionnement de entgeist";
+"How entgeist works" = "Fonctionnement d’entgeist";
 "System Settings" = "Réglages Système";
 
 "General › Device Management" = "Général › Gestion des appareils";
@@ -358,7 +358,7 @@
 "Deleted right away, not moved to the Trash." = "Supprimés tout de suite, pas placés dans la corbeille.";
 "App caches" = "Caches d'apps";
 "Files apps keep to load faster. Apps rebuild them, so the first launch afterwards can be slower." = "Fichiers que les apps gardent pour se charger plus vite. Les apps les reconstruisent, donc le premier lancement ensuite peut être plus lent.";
-"Quit your apps first. The macOS caches entgeist knows about are left alone." = "Quittez d'abord vos apps. Les caches macOS que entgeist connaît sont laissés tranquilles.";
+"Quit your apps first. The macOS caches entgeist knows about are left alone." = "Quittez d'abord vos apps. Les caches macOS qu’entgeist connaît sont laissés tranquilles.";
 "One of Apple's optional apps. It reinstalls free from the App Store." = "L'une des apps facultatives d'Apple. Elle se réinstalle gratuitement depuis l'App Store.";
 "Time Machine local snapshots" = "Instantanés locaux Time Machine";
 "Hourly copies Time Machine keeps on this disk between backups. macOS counts them as System Data." = "Copies horaires que Time Machine garde sur ce disque entre les sauvegardes. macOS les compte comme Données système.";
@@ -469,7 +469,7 @@
 "It asks GitHub for the latest version number and sends nothing about your Mac." = "L'app demande à GitHub le dernier numéro de version et n'envoie rien sur votre Mac.";
 "entgeist %@ is available. Open the app and choose Check for Updates." = "entgeist %@ est disponible. Ouvrez l'app et choisissez Rechercher les mises à jour.";
 "Hear about new versions?" = "Être informé des nouvelles versions ?";
-"macOS updates switch things back on, and new versions of entgeist keep up with them. Once a week the app can ask GitHub for the latest version number. It sends nothing about your Mac." = "Les mises à jour de macOS réactivent des choses, et les nouvelles versions de entgeist suivent le rythme. Une fois par semaine, l'app peut demander à GitHub le numéro de la dernière version. Elle n'envoie rien sur votre Mac.";
+"macOS updates switch things back on, and new versions of entgeist keep up with them. Once a week the app can ask GitHub for the latest version number. It sends nothing about your Mac." = "Les mises à jour de macOS réactivent des choses, et les nouvelles versions d’entgeist suivent le rythme. Une fois par semaine, l'app peut demander à GitHub le numéro de la dernière version. Elle n'envoie rien sur votre Mac.";
 "Check Every Week" = "Vérifier chaque semaine";
 "No Thanks" = "Non merci";
 

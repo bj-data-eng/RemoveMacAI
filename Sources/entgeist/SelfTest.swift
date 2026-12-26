@@ -428,7 +428,7 @@ func selfTest() -> Bool {
   let toolFolder = FileManager.default.temporaryDirectory.appendingPathComponent("entgeist-cli-\(UUID().uuidString)")
   defer { try? FileManager.default.removeItem(at: toolFolder) }
   let toolLink = toolFolder.appendingPathComponent("bin/entgeist").path
-  let binary = "/Applications/Remove Mac AI's.app/Contents/MacOS/entgeist"
+  let binary = "/Applications/Ent geist's.app/Contents/MacOS/entgeist"
   let linked = Shell.run("/bin/sh", ["-c", Shell.adminScript(CommandLineTool.commands(linking: binary, at: toolLink))])
   let relinked = Shell.run("/bin/sh", ["-c", Shell.adminScript(CommandLineTool.commands(linking: binary, at: toolLink))])
   check(linked.ok && relinked.ok && (try? FileManager.default.destinationOfSymbolicLink(atPath: toolLink)) == binary,
