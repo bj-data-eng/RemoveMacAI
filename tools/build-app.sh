@@ -1,20 +1,20 @@
 #!/bin/bash
-# Builds RemoveMacAI.app from the same binary as the command-line tool.
+# Builds entgeist.app from the same binary as the command-line tool.
 #
-#   tools/build-app.sh            -> .build/RemoveMacAI.app
+#   tools/build-app.sh            -> .build/entgeist.app
 #
 # Opened from Finder the binary shows the app; with arguments it is the CLI.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
 swift build -c release --arch arm64
-bin="$(swift build -c release --arch arm64 --show-bin-path)/removemacai"
+bin="$(swift build -c release --arch arm64 --show-bin-path)/entgeist"
 version="$("$bin" --version)"
 
-app=".build/RemoveMacAI.app"
+app=".build/entgeist.app"
 rm -rf "$app" .build/AppIcon.iconset
 mkdir -p "$app/Contents/MacOS" "$app/Contents/Resources"
-cp "$bin" "$app/Contents/MacOS/RemoveMacAI"
+cp "$bin" "$app/Contents/MacOS/entgeist"
 cp LICENSE THIRD-PARTY-NOTICES.md "$app/Contents/Resources/"
 
 # Translations: Localization/<language>.lproj. English is the source language, so
@@ -37,12 +37,12 @@ cat > "$app/Contents/Info.plist" <<PLIST
 <dict>
   <key>CFBundleDevelopmentRegion</key><string>en</string>
   <key>CFBundleLocalizations</key><array>$languages</array>
-  <key>CFBundleExecutable</key><string>RemoveMacAI</string>
+  <key>CFBundleExecutable</key><string>entgeist</string>
   <key>CFBundleIconFile</key><string>AppIcon</string>
-  <key>CFBundleIdentifier</key><string>io.github.omlahore.removemacai.app</string>
+  <key>CFBundleIdentifier</key><string>io.github.bj-data-eng.entgeist.app</string>
   <key>CFBundleInfoDictionaryVersion</key><string>6.0</string>
-  <key>CFBundleName</key><string>RemoveMacAI</string>
-  <key>CFBundleDisplayName</key><string>RemoveMacAI</string>
+  <key>CFBundleName</key><string>entgeist</string>
+  <key>CFBundleDisplayName</key><string>entgeist</string>
   <key>CFBundlePackageType</key><string>APPL</string>
   <key>CFBundleShortVersionString</key><string>$version</string>
   <key>CFBundleVersion</key><string>$version</string>

@@ -1,13 +1,13 @@
-/* German translation of RemoveMacAI. The keys are the English strings in the code;
+/* German translation of entgeist. The keys are the English strings in the code;
    tools/check-localization.py de lists any that are missing. Plurals are in Localizable.stringsdict. */
 
-"RemoveMacAI" = "RemoveMacAI";
-"About RemoveMacAI" = "Über RemoveMacAI";
+"entgeist" = "entgeist";
+"About entgeist" = "Über entgeist";
 "Check for Updates…" = "Nach Updates suchen…";
 "Install Command Line Tool…" = "Befehlszeilenwerkzeug installieren…";
 "Reload" = "Neu laden";
-"How RemoveMacAI Works" = "So funktioniert RemoveMacAI";
-"RemoveMacAI on GitHub" = "RemoveMacAI auf GitHub";
+"How entgeist Works" = "So funktioniert entgeist";
+"entgeist on GitHub" = "entgeist auf GitHub";
 "Report a Problem" = "Problem melden";
 "Turn Off" = "Ausschalten";
 "Customize" = "Anpassen";
@@ -34,12 +34,12 @@
 "Cancel" = "Abbrechen";
 "Apply Change" = "Änderung anwenden";
 "Apply %lld Changes" = "%lld Änderungen anwenden";
-"Kept in place by the RemoveMacAI profile" = "Vom RemoveMacAI-Profil festgehalten";
+"Kept in place by the entgeist profile" = "Vom entgeist-Profil festgehalten";
 "This takes a few seconds." = "Das dauert ein paar Sekunden.";
 "Remove the profile in System Settings" = "Profil in den Systemeinstellungen entfernen";
 "One last step in System Settings" = "Ein letzter Schritt in den Systemeinstellungen";
-"macOS needs you to remove the RemoveMacAI profile yourself. System Settings is open." = "macOS verlangt, dass du das RemoveMacAI-Profil selbst entfernst. Die Systemeinstellungen sind geöffnet.";
-"macOS needs you to install the RemoveMacAI profile yourself. System Settings is open." = "macOS verlangt, dass du das RemoveMacAI-Profil selbst installierst. Die Systemeinstellungen sind geöffnet.";
+"macOS needs you to remove the entgeist profile yourself. System Settings is open." = "macOS verlangt, dass du das entgeist-Profil selbst entfernst. Die Systemeinstellungen sind geöffnet.";
+"macOS needs you to install the entgeist profile yourself. System Settings is open." = "macOS verlangt, dass du das entgeist-Profil selbst installierst. Die Systemeinstellungen sind geöffnet.";
 "Waiting for you to remove it…" = "Warten, bis du es entfernst…";
 "Waiting for you to install it…" = "Warten, bis du es installierst…";
 "What's in this profile?" = "Was steht in diesem Profil?";
@@ -50,8 +50,6 @@
 "All done" = "Alles erledigt";
 "Finished, with a few problems" = "Fertig, mit ein paar Problemen";
 "Deleted %@ of Apple Intelligence models. macOS clears the files on its own schedule, so Storage settings may show the old size for a while." = "%@ an Apple-Intelligence-Modellen gelöscht. macOS entfernt die Dateien nach eigenem Zeitplan, deshalb kann der Speicher in den Einstellungen die alte Größe noch eine Weile anzeigen.";
-"I make RemoveMacAI by myself in my spare time. If it was useful to you, you can sponsor it on GitHub." = "Ich entwickle RemoveMacAI allein in meiner Freizeit. Wenn es dir genützt hat, kannst du es auf GitHub unterstützen.";
-"Sponsor on GitHub" = "Auf GitHub unterstützen";
 "Changed your mind? Undo in the sidebar puts everything back." = "Anders überlegt? „Widerrufen“ in der Seitenleiste stellt alles wieder her.";
 "See What Changed" = "Änderungen ansehen";
 "Done" = "Fertig";
@@ -106,39 +104,38 @@
 "Move to Trash" = "In den Papierkorb legen";
 "Remove" = "Entfernen";
 "Profile" = "Profil";
-"RemoveMacAI profile" = "RemoveMacAI-Profil";
+"entgeist profile" = "entgeist-Profil";
 "Apple Intelligence off" = "Apple Intelligence aus";
 "Not installed." = "Nicht installiert.";
 "Other changes" = "Andere Änderungen";
 "None." = "Keine.";
-"Puts every setting back as it was before RemoveMacAI changed it, and removes the profile." = "Setzt jede Einstellung so zurück, wie sie war, bevor RemoveMacAI sie geändert hat, und entfernt das Profil.";
+"Puts every setting back as it was before entgeist changed it, and removes the profile." = "Setzt jede Einstellung so zurück, wie sie war, bevor entgeist sie geändert hat, und entfernt das Profil.";
 "Undo Everything…" = "Alles widerrufen…";
 "Undo" = "Widerrufen";
-"Undo everything RemoveMacAI changed?" = "Alles widerrufen, was RemoveMacAI geändert hat?";
+"Undo everything entgeist changed?" = "Alles widerrufen, was entgeist geändert hat?";
 "Undo Everything" = "Alles widerrufen";
 "macOS asks you to remove the profile in System Settings. Deleted models download again when a feature needs them, and files in the Trash stay there." = "macOS bittet dich, das Profil in den Systemeinstellungen zu entfernen. Gelöschte Modelle werden erneut geladen, wenn eine Funktion sie braucht, und Dateien im Papierkorb bleiben dort.";
 "About %@" = "Über „%@“";
 "Safe by design" = "Sicher von Grund auf";
 "Read the code on GitHub" = "Den Code auf GitHub lesen";
-"How RemoveMacAI works" = "So funktioniert RemoveMacAI";
+"How entgeist works" = "So funktioniert entgeist";
 "System Settings" = "Systemeinstellungen";
 
 "General › Device Management" = "Allgemein › Geräteverwaltung";
 
 "Select, then click −" = "Auswählen, dann auf − klicken";
 "Double-click to review" = "Zum Prüfen doppelklicken";
-"Remove “RemoveMacAI”?" = "„RemoveMacAI“ entfernen?";
-"“RemoveMacAI” wants to install" = "„RemoveMacAI“ möchte installieren";
+"Remove “entgeist”?" = "„entgeist“ entfernen?";
+"“entgeist” wants to install" = "„entgeist“ möchte installieren";
 
-"System Settings, General, Device Management. Select the RemoveMacAI profile and click the minus button to remove it." = "Systemeinstellungen, Allgemein, Geräteverwaltung. Wähle das RemoveMacAI-Profil aus und klicke auf die Minus-Taste, um es zu entfernen.";
-"System Settings, General, Device Management. Double-click the RemoveMacAI profile under Downloaded, then click Install." = "Systemeinstellungen, Allgemein, Geräteverwaltung. Doppelklicke unter „Geladen“ auf das RemoveMacAI-Profil und klicke dann auf „Installieren“.";
+"System Settings, General, Device Management. Select the entgeist profile and click the minus button to remove it." = "Systemeinstellungen, Allgemein, Geräteverwaltung. Wähle das entgeist-Profil aus und klicke auf die Minus-Taste, um es zu entfernen.";
+"System Settings, General, Device Management. Double-click the entgeist profile under Downloaded, then click Install." = "Systemeinstellungen, Allgemein, Geräteverwaltung. Doppelklicke unter „Geladen“ auf das entgeist-Profil und klicke dann auf „Installieren“.";
 
 "How it works" = "So funktioniert es";
 "Three steps, and you can stop at any of them." = "Drei Schritte, und du kannst bei jedem aufhören.";
 "Why does macOS ask for a profile?" = "Warum verlangt macOS ein Profil?";
 "macOS only lets these settings stay locked through a configuration profile, the same thing schools and companies use to manage their Macs. You can read what's in it before you install it." = "macOS lässt zu, dass diese Einstellungen nur über ein Konfigurationsprofil gesperrt bleiben, dasselbe Mittel, mit dem Schulen und Firmen ihre Macs verwalten. Du kannst lesen, was darin steht, bevor du es installierst.";
-"Remove it any time in System Settings › General › Device Management, or with Undo in RemoveMacAI." = "Du kannst es jederzeit unter Systemeinstellungen › Allgemein › Geräteverwaltung entfernen, oder mit „Widerrufen“ in RemoveMacAI.";
-"Watch the demo" = "Die Demo ansehen";
+"Remove it any time in System Settings › General › Device Management, or with Undo in entgeist." = "Du kannst es jederzeit unter Systemeinstellungen › Allgemein › Geräteverwaltung entfernen, oder mit „Widerrufen“ in entgeist.";
 "Where do you want to start?" = "Wo möchtest du anfangen?";
 "You can change any of this later. Nothing changes until you review it." = "Das kannst du später ändern. Es ändert sich nichts, bis du es prüfst.";
 "Most people" = "Die meisten";
@@ -156,19 +153,19 @@
 "Undo any time" = "Jederzeit widerrufbar";
 "Asks for your password once" = "Fragt einmal nach deinem Passwort";
 "Your settings change. This takes a few seconds." = "Deine Einstellungen ändern sich. Das dauert ein paar Sekunden.";
-"System Settings opens so you can remove the RemoveMacAI profile. We show you where." = "Die Systemeinstellungen öffnen sich, damit du das RemoveMacAI-Profil entfernst. Wir zeigen dir, wo.";
+"System Settings opens so you can remove the entgeist profile. We show you where." = "Die Systemeinstellungen öffnen sich, damit du das entgeist-Profil entfernst. Wir zeigen dir, wo.";
 "Settings that don't need the profile change right away." = "Einstellungen, die das Profil nicht brauchen, ändern sich sofort.";
-"System Settings opens and you install the RemoveMacAI profile. We show you where." = "Die Systemeinstellungen öffnen sich und du installierst das RemoveMacAI-Profil. Wir zeigen dir, wo.";
+"System Settings opens and you install the entgeist profile. We show you where." = "Die Systemeinstellungen öffnen sich und du installierst das entgeist-Profil. Wir zeigen dir, wo.";
 "The models are deleted and you get a summary." = "Die Modelle werden gelöscht und du bekommst eine Zusammenfassung.";
 "Changing settings" = "Einstellungen werden geändert";
 "Deleting Apple Intelligence models" = "Apple-Intelligence-Modelle werden gelöscht";
 "Undoing changes" = "Änderungen werden widerrufen";
-"Select RemoveMacAI" = "RemoveMacAI auswählen";
+"Select entgeist" = "entgeist auswählen";
 "It's under General › Device Management." = "Es liegt unter Allgemein › Geräteverwaltung.";
 "Click the minus button, then Remove" = "Auf die Minus-Taste klicken, dann auf „Entfernen“";
 "Enter your password if macOS asks." = "Gib dein Passwort ein, wenn macOS danach fragt.";
 "Settings that don't need the profile are done" = "Einstellungen, die das Profil nicht brauchen, sind erledigt";
-"Double-click RemoveMacAI under Downloaded" = "Unter „Geladen“ auf RemoveMacAI doppelklicken";
+"Double-click entgeist under Downloaded" = "Unter „Geladen“ auf entgeist doppelklicken";
 "It's in General › Device Management." = "Es liegt in Allgemein › Geräteverwaltung.";
 "Click Install, then enter your password" = "Auf „Installieren“ klicken und das Passwort eingeben";
 "Settings changed" = "Geänderte Einstellungen";
@@ -189,18 +186,18 @@
 "1 feature is kept on. Everything else is off and its models are gone." = "1 Funktion bleibt eingeschaltet. Alles andere ist aus und die Modelle sind weg.";
 "Its models are gone and macOS won't download them again." = "Die Modelle sind weg und macOS lädt sie nicht erneut.";
 "Its models take %@ on this Mac, whether you use them or not." = "Die Modelle belegen %@ auf diesem Mac, ob du sie nutzt oder nicht.";
-"Its features are on. RemoveMacAI can turn off the ones you don't use." = "Die Funktionen sind an. RemoveMacAI kann die ausschalten, die du nicht nutzt.";
+"Its features are on. entgeist can turn off the ones you don't use." = "Die Funktionen sind an. entgeist kann die ausschalten, die du nicht nutzt.";
 "macOS asks you to install a configuration profile for this, and Undo puts everything back. This part builds on pared by 4evy, which first mapped Apple's asset service and model sets." = "Dafür bittet macOS dich, ein Konfigurationsprofil zu installieren, und „Widerrufen“ stellt alles wieder her. Dieser Teil baut auf pared von 4evy auf, das Apples Asset-Dienst und die Modellsätze zuerst kartiert hat.";
 "A kept feature keeps the models it needs, so less space comes back." = "Eine behaltene Funktion behält die Modelle, die sie braucht, deshalb kommt weniger Speicher zurück.";
 "macOS deletes the files on its own schedule, so Storage settings can count them for a while after removal." = "macOS löscht die Dateien nach eigenem Zeitplan, deshalb kann der Speicher in den Einstellungen sie nach dem Entfernen noch eine Weile mitzählen.";
-"Settings with a lock are kept in place by the RemoveMacAI profile, which you install in System Settings." = "Einstellungen mit einem Schloss hält das RemoveMacAI-Profil fest, das du in den Systemeinstellungen installierst.";
-"Items marked All users ask for your password. Apple's own background services are protected by System Integrity Protection, so RemoveMacAI leaves them alone." = "Objekte mit der Markierung „Alle Benutzer“ fragen nach deinem Passwort. Apples eigene Hintergrunddienste schützt der Systemintegritätsschutz, deshalb lässt RemoveMacAI sie in Ruhe.";
+"Settings with a lock are kept in place by the entgeist profile, which you install in System Settings." = "Einstellungen mit einem Schloss hält das entgeist-Profil fest, das du in den Systemeinstellungen installierst.";
+"Items marked All users ask for your password. Apple's own background services are protected by System Integrity Protection, so entgeist leaves them alone." = "Objekte mit der Markierung „Alle Benutzer“ fragen nach deinem Passwort. Apples eigene Hintergrunddienste schützt der Systemintegritätsschutz, deshalb lässt entgeist sie in Ruhe.";
 "Configuration profile" = "Konfigurationsprofil";
-"macOS only lets these settings stay locked through a configuration profile, the same thing schools and companies use to manage Macs. RemoveMacAI shows you what's in it, and you install it yourself in System Settings. Remove it there any time, or with Undo." = "macOS lässt zu, dass diese Einstellungen nur über ein Konfigurationsprofil gesperrt bleiben, dasselbe Mittel, mit dem Schulen und Firmen Macs verwalten. RemoveMacAI zeigt dir, was darin steht, und du installierst es selbst in den Systemeinstellungen. Dort kannst du es jederzeit entfernen, oder mit „Widerrufen“.";
+"macOS only lets these settings stay locked through a configuration profile, the same thing schools and companies use to manage Macs. entgeist shows you what's in it, and you install it yourself in System Settings. Remove it there any time, or with Undo." = "macOS lässt zu, dass diese Einstellungen nur über ein Konfigurationsprofil gesperrt bleiben, dasselbe Mittel, mit dem Schulen und Firmen Macs verwalten. entgeist zeigt dir, was darin steht, und du installierst es selbst in den Systemeinstellungen. Dort kannst du es jederzeit entfernen, oder mit „Widerrufen“.";
 "Apple Intelligence models" = "Apple-Intelligence-Modelle";
 "The files Apple Intelligence runs on, downloaded by macOS whether you use the features or not. Deleting them frees the space. If you turn a feature back on, macOS downloads what it needs again." = "Die Dateien, mit denen Apple Intelligence arbeitet. macOS lädt sie, ob du die Funktionen nutzt oder nicht. Sie zu löschen gibt den Speicher frei. Schaltest du eine Funktion wieder ein, lädt macOS, was sie braucht.";
 "Kept off by the profile" = "Vom Profil ausgeschaltet gehalten";
-"This setting is held off by the RemoveMacAI profile, so a macOS update or a stray click can't turn it back on. Undo removes the profile and gives you the switch back." = "Das RemoveMacAI-Profil hält diese Einstellung ausgeschaltet, deshalb können ein macOS-Update oder ein versehentlicher Klick sie nicht wieder einschalten. „Widerrufen“ entfernt das Profil und gibt dir den Schalter zurück.";
+"This setting is held off by the entgeist profile, so a macOS update or a stray click can't turn it back on. Undo removes the profile and gives you the switch back." = "Das entgeist-Profil hält diese Einstellung ausgeschaltet, deshalb können ein macOS-Update oder ein versehentlicher Klick sie nicht wieder einschalten. „Widerrufen“ entfernt das Profil und gibt dir den Schalter zurück.";
 "Siri and Siri AI" = "Siri und Siri-KI";
 "ChatGPT and other AI extensions" = "ChatGPT und andere KI-Erweiterungen";
 "Writing Tools" = "Schreibwerkzeuge";
@@ -245,7 +242,7 @@
 "Dock and Windows" = "Dock und Fenster";
 "Typing" = "Texteingabe";
 "Stop your Mac sending analytics, searches and recordings to Apple." = "Hindere deinen Mac daran, Analysen, Suchen und Aufnahmen an Apple zu senden.";
-"Turn off the pop-ups, widgets and surprises nobody asked for." = "Schalte Hinweise, Widgets und Überraschungen aus, um die niemand gebeten hat.";
+"Turn off the pop-ups, widgets and surprises you didn't ask for." = "Schalte Hinweise, Widgets und Überraschungen aus, um die niemand gebeten hat.";
 "Quiet the Apple apps you don't use. macOS won't let anyone delete them." = "Beruhige die Apple-Apps, die du nicht nutzt. macOS lässt sie niemanden löschen.";
 "Show what Finder hides and stop the clutter it leaves behind." = "Zeige, was der Finder verbirgt, und stoppe den Krimskrams, den er hinterlässt.";
 "A faster Dock without the extra icons and animations." = "Ein schnelleres Dock ohne die zusätzlichen Symbole und Animationen.";
@@ -361,7 +358,7 @@
 "Deleted right away, not moved to the Trash." = "Sofort gelöscht, nicht in den Papierkorb gelegt.";
 "App caches" = "App-Caches";
 "Files apps keep to load faster. Apps rebuild them, so the first launch afterwards can be slower." = "Dateien, die Apps behalten, um schneller zu laden. Apps erzeugen sie neu, deshalb kann der erste Start danach langsamer sein.";
-"Quit your apps first. The macOS caches RemoveMacAI knows about are left alone." = "Beende zuerst deine Apps. Die macOS-Caches, die RemoveMacAI kennt, bleiben unberührt.";
+"Quit your apps first. The macOS caches entgeist knows about are left alone." = "Beende zuerst deine Apps. Die macOS-Caches, die entgeist kennt, bleiben unberührt.";
 "One of Apple's optional apps. It reinstalls free from the App Store." = "Eine der optionalen Apps von Apple. Sie lässt sich kostenlos erneut aus dem App Store installieren.";
 "Time Machine local snapshots" = "Lokale Time-Machine-Schnappschüsse";
 "Hourly copies Time Machine keeps on this disk between backups. macOS counts them as System Data." = "Stündliche Kopien, die Time Machine zwischen Sicherungen auf diesem Volume behält. macOS zählt sie als Systemdaten.";
@@ -396,7 +393,7 @@
 "macOS asks you to install a profile in System Settings. Only you can make that click." = "macOS bittet dich, ein Profil in den Systemeinstellungen zu installieren. Diesen Klick kannst nur du machen.";
 "Changes macOS settings and can restore them.\n\nThe Apple Intelligence part builds on pared by 4evy, which first mapped Apple's asset service and model sets." = "Ändert macOS-Einstellungen und kann sie wiederherstellen.\n\nDer Teil zu Apple Intelligence baut auf pared von 4evy auf, das Apples Asset-Dienst und die Modellsätze zuerst kartiert hat.";
 "Could not write the profile: %@" = "Das Profil konnte nicht geschrieben werden: %@";
-"The profile is still installed. Remove RemoveMacAI in System Settings > General > Device Management." = "Das Profil ist noch installiert. Entferne RemoveMacAI unter Systemeinstellungen > Allgemein > Geräteverwaltung.";
+"The profile is still installed. Remove entgeist in System Settings > General > Device Management." = "Das Profil ist noch installiert. Entferne entgeist unter Systemeinstellungen > Allgemein > Geräteverwaltung.";
 "The profile wasn't approved, so the locked settings and Apple Intelligence didn't change." = "Das Profil wurde nicht bestätigt, deshalb haben sich die gesperrten Einstellungen und Apple Intelligence nicht geändert.";
 "Apple's asset service didn't answer, so the models stay for now." = "Apples Asset-Dienst hat nicht geantwortet, deshalb bleiben die Modelle vorerst.";
 "%@ stayed: %@" = "%1$@ geblieben: %2$@";
@@ -405,116 +402,90 @@
 "Moved %@ to the Trash. Empty the Trash to free the space." = "%@ in den Papierkorb gelegt. Leere den Papierkorb, um den Speicher freizugeben.";
 "Deleted %@." = "%@ gelöscht.";
 "1 item macOS protects stayed where it was." = "1 Objekt, das macOS schützt, ist an seinem Platz geblieben.";
-"RemoveMacAI needs your password to change background items for all users." = "RemoveMacAI braucht dein Passwort, um Hintergrundobjekte für alle Benutzer zu ändern.";
-"RemoveMacAI needs your password to move items only an administrator can change." = "RemoveMacAI braucht dein Passwort, um Objekte zu verschieben, die nur ein Administrator ändern kann.";
+"entgeist needs your password to change background items for all users." = "entgeist braucht dein Passwort, um Hintergrundobjekte für alle Benutzer zu ändern.";
+"entgeist needs your password to move items only an administrator can change." = "entgeist braucht dein Passwort, um Objekte zu verschieben, die nur ein Administrator ändern kann.";
 "Turn off everything except 1 kept feature" = "Alles ausschalten bis auf 1 behaltene Funktion";
 "What it runs is gone, so it's left over from a deleted app." = "Was es startet, ist weg, deshalb ist es ein Überrest einer gelöschten App.";
 "Move this leftover background item to the Trash?" = "Dieses übrig gebliebene Hintergrundobjekt in den Papierkorb legen?";
 "%@ runs something that is no longer on this Mac. It goes to the Trash, so you can drag it back to restore it. Items marked All users ask for your password." = "%@ startet etwas, das es auf diesem Mac nicht mehr gibt. Es kommt in den Papierkorb, damit du es zurückziehen und wiederherstellen kannst. Objekte mit der Markierung „Alle Benutzer“ fragen nach deinem Passwort.";
-"RemoveMacAI needs your password to move background items only an administrator can change." = "RemoveMacAI braucht dein Passwort, um Hintergrundobjekte zu verschieben, die nur ein Administrator ändern kann.";
-"RemoveMacAI %@ is available." = "RemoveMacAI %@ ist verfügbar.";
+"entgeist needs your password to move background items only an administrator can change." = "entgeist braucht dein Passwort, um Hintergrundobjekte zu verschieben, die nur ein Administrator ändern kann.";
+"entgeist %@ is available." = "entgeist %@ ist verfügbar.";
 "You have %@. Download the new version from GitHub and replace this app with it." = "Du hast %@. Lade die neue Version von GitHub und ersetze diese App damit.";
 "Download" = "Laden";
 "Not Now" = "Nicht jetzt";
-"RemoveMacAI is up to date." = "RemoveMacAI ist auf dem neuesten Stand.";
+"entgeist is up to date." = "entgeist ist auf dem neuesten Stand.";
 "You have %@, the latest version." = "Du hast %@, die neueste Version.";
-"RemoveMacAI couldn't check for updates." = "RemoveMacAI konnte nicht nach Updates suchen.";
+"entgeist couldn't check for updates." = "entgeist konnte nicht nach Updates suchen.";
 
-"The removemacai command is already installed." = "Der Befehl removemacai ist bereits installiert.";
-"Open Terminal and run removemacai status." = "Öffne das Terminal und führe removemacai status aus.";
+"The entgeist command is already installed." = "Der Befehl entgeist ist bereits installiert.";
+"Open Terminal and run entgeist status." = "Öffne das Terminal und führe entgeist status aus.";
 "Something else is already at %@." = "Unter %@ liegt bereits etwas anderes.";
-"RemoveMacAI left it as it is. Remove it first, then try again." = "RemoveMacAI hat es so gelassen. Entferne es zuerst und versuche es dann erneut.";
-"Install the removemacai command?" = "Den Befehl removemacai installieren?";
-"This links %@ to this app, so you can run removemacai in Terminal. If you move or delete the app, the command stops working. macOS asks for your password." = "Damit wird %@ mit dieser App verknüpft, sodass du removemacai im Terminal ausführen kannst. Wenn du die App verschiebst oder löschst, funktioniert der Befehl nicht mehr. macOS fragt nach deinem Passwort.";
+"entgeist left it as it is. Remove it first, then try again." = "entgeist hat es so gelassen. Entferne es zuerst und versuche es dann erneut.";
+"Install the entgeist command?" = "Den Befehl entgeist installieren?";
+"This links %@ to this app, so you can run entgeist in Terminal. If you move or delete the app, the command stops working. macOS asks for your password." = "Damit wird %@ mit dieser App verknüpft, sodass du entgeist im Terminal ausführen kannst. Wenn du die App verschiebst oder löschst, funktioniert der Befehl nicht mehr. macOS fragt nach deinem Passwort.";
 "Install" = "Installieren";
-"RemoveMacAI needs your password to install the removemacai command." = "RemoveMacAI braucht dein Passwort, um den Befehl removemacai zu installieren.";
-"The removemacai command is installed." = "Der Befehl removemacai ist installiert.";
-"Open a new Terminal window and run removemacai status." = "Öffne ein neues Terminalfenster und führe removemacai status aus.";
-"The removemacai command wasn't installed." = "Der Befehl removemacai wurde nicht installiert.";
+"entgeist needs your password to install the entgeist command." = "entgeist braucht dein Passwort, um den Befehl entgeist zu installieren.";
+"The entgeist command is installed." = "Der Befehl entgeist ist installiert.";
+"Open a new Terminal window and run entgeist status." = "Öffne ein neues Terminalfenster und führe entgeist status aus.";
+"The entgeist command wasn't installed." = "Der Befehl entgeist wurde nicht installiert.";
 
 "Show More Tools" = "Weitere Werkzeuge einblenden";
 "Hide More Tools" = "Weitere Werkzeuge ausblenden";
-"Install the new profile before you update macOS" = "Installiere das neue Profil, bevor du macOS aktualisierst";
-"The profile on this Mac is from an older version of RemoveMacAI. With it, a macOS update can look stuck for about 2 hours. Install the new one at least 3 hours before you update." = "Das Profil auf diesem Mac stammt aus einer älteren Version von RemoveMacAI. Damit kann ein macOS-Update etwa 2 Stunden lang festzuhängen scheinen. Installiere das neue mindestens 3 Stunden vor dem Update.";
-"Install the New Profile…" = "Neues Profil installieren …";
-"Read more on GitHub" = "Mehr dazu auf GitHub";
 
 "Just Apple Intelligence" = "Nur Apple Intelligence";
 "Turn off its features and delete its models. Nothing else on your Mac changes." = "Schaltet die Funktionen aus und löscht die Modelle. Sonst ändert sich nichts auf deinem Mac.";
-"macOS kept some files out of reach. Full Disk Access can let RemoveMacAI move them." = "macOS hat einige Dateien gesperrt. Mit Festplattenvollzugriff kann RemoveMacAI sie bewegen.";
+"macOS kept some files out of reach. Full Disk Access can let entgeist move them." = "macOS hat einige Dateien gesperrt. Mit Festplattenvollzugriff kann entgeist sie bewegen.";
 "Open Full Disk Access Settings" = "Einstellungen für Festplattenvollzugriff öffnen";
 
-/* RemoveMacAI Pro and sponsoring */
-"Pro keeps your Mac the way you set it up. After a macOS update it puts back the settings the update reset, and every Sunday it moves files that rebuild themselves to the Trash." = "Pro hält deinen Mac so, wie du ihn eingerichtet hast. Nach einem macOS-Update stellt es die Einstellungen wieder her, die das Update zurückgesetzt hat, und jeden Sonntag legt es Dateien, die sich selbst neu aufbauen, in den Papierkorb.";
-"License" = "Lizenz";
-
-"Activate" = "Aktivieren";
+/* Maintenance */
+"Based on RemoveMacAI by Om Lahore." = "Basiert auf RemoveMacAI von Om Lahore.";
+"Maintenance" = "Wartung";
+"Open Maintenance" = "Wartung öffnen";
+"Could not save the maintenance settings." = "Die Wartungseinstellungen konnten nicht gespeichert werden.";
+"At login, entgeist can reapply settings an update reset. Profile changes still need your approval." = "Bei der Anmeldung kann entgeist Einstellungen wiederherstellen, die ein Update zurückgesetzt hat. Profiländerungen brauchen weiter deine Zustimmung.";
+"The personal knowledge graph is stopped and empty. entgeist checks it at every login and stops it again if macOS turned it back on." = "Der persönliche Wissensgraph ist gestoppt und leer. entgeist prüft ihn bei jeder Anmeldung und stoppt ihn erneut, falls macOS ihn wieder eingeschaltet hat.";
+"The count never leaves your Mac." = "Die Zählung verlässt deinen Mac nie.";
 
 "This Mac has %@ of those files right now." = "Auf diesem Mac liegen gerade %@ solcher Dateien.";
 
-"RemoveMacAI asks Polar about the key only when you press Activate." = "RemoveMacAI fragt Polar nur dann nach dem Schlüssel, wenn du auf „Aktivieren“ klickst.";
-"RemoveMacAI Pro isn't on sale yet." = "RemoveMacAI Pro ist noch nicht erhältlich.";
-"Keep It That Way" = "So soll es bleiben";
 "Put settings back after macOS updates" = "Einstellungen nach macOS-Updates wiederherstellen";
 "Clean up every Sunday" = "Jeden Sonntag aufräumen";
 "The clean-up moves Xcode build data and device support, iPhone and iPad updates, and old macOS installers to the Trash. It never asks for your password." = "Das Aufräumen legt Xcode-Build-Daten und Gerätesupport, iPhone- und iPad-Updates sowie alte macOS-Installer in den Papierkorb. Es fragt nie nach deinem Passwort.";
-"Deactivate on This Mac" = "Auf diesem Mac deaktivieren";
-"Polar doesn't know that license key. Check it and try again." = "Polar kennt diesen Lizenzschlüssel nicht. Prüfe ihn und versuche es erneut.";
-"Polar answered with HTTP %lld." = "Polar hat mit HTTP %lld geantwortet.";
-"Polar's answer couldn't be read." = "Die Antwort von Polar konnte nicht gelesen werden.";
-"That license key is %@." = "Dieser Lizenzschlüssel ist %@.";
-"Polar didn't accept that license key." = "Polar hat diesen Lizenzschlüssel nicht akzeptiert.";
 "Could not write %@." = "%@ konnte nicht geschrieben werden.";
-"The macOS update reset %lld of your settings, and RemoveMacAI put them back." = "Das macOS-Update hat %lld deiner Einstellungen zurückgesetzt, und RemoveMacAI hat sie wiederhergestellt.";
-"Some didn't change. Open RemoveMacAI to see them." = "Einige haben sich nicht geändert. Öffne RemoveMacAI, um sie zu sehen.";
-"This macOS has Apple Intelligence features the profile doesn't cover yet. Open RemoveMacAI to turn them off." = "Dieses macOS hat Apple Intelligence-Funktionen, die das Profil noch nicht abdeckt. Öffne RemoveMacAI, um sie auszuschalten.";
+"The macOS update reset %lld of your settings, and entgeist put them back." = "Das macOS-Update hat %lld deiner Einstellungen zurückgesetzt, und entgeist hat sie wiederhergestellt.";
+"Some didn't change. Open entgeist to see them." = "Einige haben sich nicht geändert. Öffne entgeist, um sie zu sehen.";
+"This macOS has Apple Intelligence features the profile doesn't cover yet. Open entgeist to turn them off." = "Dieses macOS hat Apple Intelligence-Funktionen, die das Profil noch nicht abdeckt. Öffne entgeist, um sie auszuschalten.";
 "Moved %@ of files that rebuild themselves to the Trash. Empty the Trash to free the space." = "%@ an Dateien, die sich selbst neu aufbauen, in den Papierkorb gelegt. Leere den Papierkorb, um den Platz freizugeben.";
-"Sponsor RemoveMacAI" = "RemoveMacAI unterstützen";
-"RemoveMacAI Pro" = "RemoveMacAI Pro";
-"Pro puts these settings back after every macOS update and cleans up every Sunday." = "Pro stellt diese Einstellungen nach jedem macOS-Update wieder her und räumt jeden Sonntag auf.";
-"See RemoveMacAI Pro" = "RemoveMacAI Pro ansehen";
 "The macOS update reset %lld of your settings" = "Das macOS-Update hat %lld deiner Einstellungen zurückgesetzt";
 "Put Them Back" = "Wiederherstellen";
-"RemoveMacAI can put them back now. Pro puts them back by itself after every macOS update." = "RemoveMacAI kann sie jetzt wiederherstellen. Pro macht das nach jedem macOS-Update von selbst.";
-"Confirm Your Subscription" = "Abo bestätigen";
-"Pro is paused. Monthly keys are confirmed once a month, so RemoveMacAI can tell the subscription is still on." = "Pro ist pausiert. Monatliche Schlüssel werden einmal im Monat bestätigt, damit RemoveMacAI weiß, dass das Abo noch läuft.";
-"Confirm" = "Bestätigen";
-"RemoveMacAI asks Polar about the key only when you press Confirm." = "RemoveMacAI fragt Polar nur dann nach dem Schlüssel, wenn du auf „Bestätigen“ klickst.";
-"Confirm again by" = "Erneut bestätigen bis";
-"The subscription for this key has ended, so Pro is off on this Mac." = "Das Abo für diesen Schlüssel ist beendet, daher ist Pro auf diesem Mac aus.";
 "Stop the personal knowledge graph" = "Persönlichen Wissensgraphen stoppen";
 "Stops macOS building its database of the people, places and messages in your life, and empties the one it has." = "Verhindert, dass macOS seine Datenbank über die Personen, Orte und Nachrichten in deinem Leben aufbaut, und leert die vorhandene.";
 "Needs Full Disk Access. Siri and Spotlight may suggest people and places less well. Apps and Siri still keep their own activity logs on your Mac. Undo lets macOS build the database again." = "Benötigt Festplattenvollzugriff. Siri und Spotlight schlagen Personen und Orte eventuell schlechter vor. Apps und Siri führen weiterhin eigene Aktivitätsprotokolle auf deinem Mac. Nach dem Rückgängigmachen kann macOS die Datenbank neu aufbauen.";
-"RemoveMacAI needs Full Disk Access to change this. Turn it on in System Settings > Privacy & Security, then try again." = "RemoveMacAI benötigt Festplattenvollzugriff, um das zu ändern. Aktiviere ihn unter Systemeinstellungen > Datenschutz & Sicherheit und versuche es dann erneut.";
-"RemoveMacAI can't check the personal knowledge graph. Give it Full Disk Access again in System Settings > Privacy & Security." = "RemoveMacAI kann den persönlichen Wissensgraphen nicht prüfen. Gib der App unter Systemeinstellungen > Datenschutz & Sicherheit erneut Festplattenvollzugriff.";
-"The personal knowledge graph is back on. Open RemoveMacAI to turn it off again." = "Der persönliche Wissensgraph ist wieder an. Öffne RemoveMacAI, um ihn erneut auszuschalten.";
+"entgeist needs Full Disk Access to change this. Turn it on in System Settings > Privacy & Security, then try again." = "entgeist benötigt Festplattenvollzugriff, um das zu ändern. Aktiviere ihn unter Systemeinstellungen > Datenschutz & Sicherheit und versuche es dann erneut.";
+"entgeist can't check the personal knowledge graph. Give it Full Disk Access again in System Settings > Privacy & Security." = "entgeist kann den persönlichen Wissensgraphen nicht prüfen. Gib der App unter Systemeinstellungen > Datenschutz & Sicherheit erneut Festplattenvollzugriff.";
+"The personal knowledge graph is back on. Open entgeist to turn it off again." = "Der persönliche Wissensgraph ist wieder an. Öffne entgeist, um ihn erneut auszuschalten.";
 "macOS hasn't built a personal knowledge graph on this Mac." = "macOS hat auf diesem Mac keinen persönlichen Wissensgraphen aufgebaut.";
 "Check for updates every week" = "Jede Woche nach Updates suchen";
 "It asks GitHub for the latest version number and sends nothing about your Mac." = "Dabei wird GitHub nach der neuesten Versionsnummer gefragt und nichts über deinen Mac gesendet.";
-"RemoveMacAI %@ is available. Open the app and choose Check for Updates." = "RemoveMacAI %@ ist verfügbar. Öffne die App und wähle „Nach Updates suchen“.";
+"entgeist %@ is available. Open the app and choose Check for Updates." = "entgeist %@ ist verfügbar. Öffne die App und wähle „Nach Updates suchen“.";
 "Hear about new versions?" = "Über neue Versionen informiert werden?";
-"macOS updates switch things back on, and new versions of RemoveMacAI keep up with them. Once a week the app can ask GitHub for the latest version number. It sends nothing about your Mac." = "macOS-Updates schalten Dinge wieder ein, und neue Versionen von RemoveMacAI halten damit Schritt. Einmal pro Woche kann die App GitHub nach der neuesten Versionsnummer fragen. Dabei wird nichts über deinen Mac gesendet.";
+"macOS updates switch things back on, and new versions of entgeist keep up with them. Once a week the app can ask GitHub for the latest version number. It sends nothing about your Mac." = "macOS-Updates schalten Dinge wieder ein, und neue Versionen von entgeist halten damit Schritt. Einmal pro Woche kann die App GitHub nach der neuesten Versionsnummer fragen. Dabei wird nichts über deinen Mac gesendet.";
 "Check Every Week" = "Jede Woche suchen";
 "No Thanks" = "Nein danke";
 
-"The personal knowledge graph is stopped and empty. Pro checks it at every login and stops it again if macOS turned it back on." = "Der persönliche Wissensgraph ist gestoppt und leer. Pro prüft ihn bei jeder Anmeldung und stoppt ihn erneut, falls macOS ihn wieder eingeschaltet hat.";
 "What macOS has collected about you" = "Was macOS über dich gesammelt hat";
 "messages, calls and other interactions" = "Nachrichten, Anrufe und andere Interaktionen";
 "facts about people, places and events" = "Fakten über Personen, Orte und Ereignisse";
 
-"macOS builds this database even with Apple Intelligence off, and has no setting to stop it. RemoveMacAI counted it on this Mac and sent nothing." = "macOS baut diese Datenbank auch bei ausgeschalteter Apple Intelligence auf und bietet keine Einstellung, um das zu stoppen. RemoveMacAI hat sie auf diesem Mac gezählt und nichts gesendet.";
+"macOS builds this database even with Apple Intelligence off, and has no setting to stop it. entgeist counted it on this Mac and sent nothing." = "macOS baut diese Datenbank auch bei ausgeschalteter Apple Intelligence auf und bietet keine Einstellung, um das zu stoppen. entgeist hat sie auf diesem Mac gezählt und nichts gesendet.";
 "See what macOS has collected about you" = "Sieh dir an, was macOS über dich gesammelt hat";
-"macOS keeps a database of the people, messages and places in your life, even with Apple Intelligence off. To count what's in it, RemoveMacAI needs Full Disk Access. macOS will warn that the app can read your data. It only reads this one folder and sends nothing." = "macOS führt eine Datenbank über die Personen, Nachrichten und Orte in deinem Leben, auch bei ausgeschalteter Apple Intelligence. Um zu zählen, was darin steht, braucht RemoveMacAI Festplattenvollzugriff. macOS warnt, dass die App deine Daten lesen kann. Sie liest nur diesen einen Ordner und sendet nichts.";
+"macOS keeps a database of the people, messages and places in your life, even with Apple Intelligence off. To count what's in it, entgeist needs Full Disk Access. macOS will warn that the app can read your data. It only reads this one folder and sends nothing." = "macOS führt eine Datenbank über die Personen, Nachrichten und Orte in deinem Leben, auch bei ausgeschalteter Apple Intelligence. Um zu zählen, was darin steht, braucht entgeist Festplattenvollzugriff. macOS warnt, dass die App deine Daten lesen kann. Sie liest nur diesen einen Ordner und sendet nichts.";
 "Check Again" = "Erneut prüfen";
 "Stop It…" = "Stoppen …";
-"Stop It with Pro" = "Mit Pro stoppen";
-"Pro stops it and keeps it stopped after every restart." = "Pro stoppt ihn und hält ihn nach jedem Neustart gestoppt.";
-"Pro. Needs Full Disk Access. Siri and Spotlight may suggest people and places less well. Apps and Siri still keep their own activity logs on your Mac. Undo lets macOS build the database again." = "Pro. Benötigt Festplattenvollzugriff. Siri und Spotlight schlagen Personen und Orte eventuell schlechter vor. Apps und Siri führen weiterhin eigene Aktivitätsprotokolle auf deinem Mac. Nach dem Rückgängigmachen kann macOS die Datenbank neu aufbauen.";
 "people" = "Personen";
 
 "conversations" = "Unterhaltungen";
 "facts" = "Fakten";
-"once" = "einmalig";
 
 "Personal knowledge graph" = "Persönlicher Wissensgraph";
 "macOS has logged %@ of your conversations." = "macOS hat %@ deiner Unterhaltungen protokolliert.";
@@ -523,38 +494,16 @@
 "It holds who you talk to and how often, the names you gave faces in Photos, relationships like Mother or Partner, and places you have been." = "Er enthält, mit wem du wie oft sprichst, die Namen, die du Gesichtern in Fotos gegeben hast, Beziehungen wie Mutter oder Partner und Orte, an denen du warst.";
 "Your Mac keeps a record of who you talk to." = "Dein Mac führt Buch darüber, mit wem du sprichst.";
 "Apple calls it the knowledge graph. macOS fills it from your messages, calls and photos, even with Apple Intelligence turned off, and System Settings has nothing that stops it." = "Apple nennt das den Wissensgraphen. macOS füllt ihn aus deinen Nachrichten, Anrufen und Fotos, auch wenn Apple Intelligence aus ist, und die Systemeinstellungen haben nichts, um das zu stoppen.";
-"To count it, RemoveMacAI needs Full Disk Access" = "Zum Zählen braucht RemoveMacAI Festplattenvollzugriff";
+"To count it, entgeist needs Full Disk Access" = "Zum Zählen braucht entgeist Festplattenvollzugriff";
 "Open Full Disk Access Settings." = "Öffne die Einstellungen für Festplattenvollzugriff.";
-"Turn on RemoveMacAI." = "Schalte RemoveMacAI ein.";
-"Free. The count never leaves your Mac." = "Kostenlos. Die Zählung verlässt deinen Mac nie.";
+"Turn on entgeist." = "Schalte entgeist ein.";
 
 "Siri and Spotlight will be worse at suggesting people and places. Undo lets macOS start logging again." = "Siri und Spotlight schlagen Personen und Orte schlechter vor. Mit Widerrufen kann macOS wieder protokollieren.";
-"Already bought it?" = "Schon gekauft?";
-"Paste your license key" = "Lizenzschlüssel einfügen";
-"I build RemoveMacAI on my own." = "Ich entwickle RemoveMacAI allein.";
 
-"Stops the knowledge graph" = "Stoppt den Wissensgraphen";
-
-"Fixes what updates reset" = "Behebt, was Updates zurücksetzen";
-
-"Cleans up every Sunday" = "Räumt jeden Sonntag auf";
-
-"Lifetime" = "Lebenslang";
-
-"Yearly" = "Jährlich";
-"a year" = "pro Jahr";
-"Monthly" = "Monatlich";
-"a month" = "pro Monat";
-"Every plan covers up to three Macs." = "Jeder Plan gilt für bis zu drei Macs.";
-"Buy RemoveMacAI Pro" = "RemoveMacAI Pro kaufen";
-"Setting up Macs for a team? Pro Team covers 10 Macs for $99 a year." = "Macs für ein Team einrichten? Pro Team deckt 10 Macs für 99 $ pro Jahr ab.";
-"The personal knowledge graph is stopped and empty. macOS may turn it back on after a restart, and only Pro stops it again." = "Der persönliche Wissensgraph ist gestoppt und leer. macOS kann ihn nach einem Neustart wieder einschalten, und nur Pro stoppt ihn erneut.";
 "If macOS asks, choose Quit & Reopen, then come back here." = "Wenn macOS fragt, wähle „Beenden & erneut öffnen“ und komm dann hierher zurück.";
 
-"Stopping the personal knowledge graph is part of Pro, because macOS turns it back on at every restart and Pro puts it back. Get Pro at %@" = "Den persönlichen Wissensgraphen zu stoppen ist Teil von Pro, weil macOS ihn bei jedem Neustart wieder einschaltet und Pro ihn wieder stoppt. Pro gibt es unter %@";
 "%lld of %lld features are switched on here, so they stay on with their models. Switch off the ones you don't use." = "%1$lld von %2$lld Funktionen sind hier eingeschaltet, also bleiben sie samt ihren Modellen an. Schalte die aus, die du nicht nutzt.";
-"Confirm Subscription" = "Abonnement bestätigen";
-"macOS may call the profile unsigned. That's normal, because RemoveMacAI makes it on your Mac." = "macOS bezeichnet das Profil möglicherweise als unsigniert. Das ist normal, da RemoveMacAI es auf deinem Mac erstellt.";
+"macOS may call the profile unsigned. That's normal, because entgeist makes it on your Mac." = "macOS bezeichnet das Profil möglicherweise als unsigniert. Das ist normal, da entgeist es auf deinem Mac erstellt.";
 "If System Settings says the profile couldn't be removed, click Cancel here. Other settings may already have changed. Undo puts them back. You can report this on GitHub with Help › Report a Problem." = "Wenn die Systemeinstellungen melden, dass das Profil nicht entfernt werden konnte, klicke hier auf Abbrechen. Andere Einstellungen wurden möglicherweise bereits geändert. „Widerrufen“ stellt sie wieder her. Du kannst dies über Hilfe › Problem melden auf GitHub melden.";
 "If System Settings says the profile couldn't be installed, click Cancel here. Other settings may already have changed. Undo puts them back. You can report this on GitHub with Help › Report a Problem." = "Wenn die Systemeinstellungen melden, dass das Profil nicht installiert werden konnte, klicke hier auf Abbrechen. Andere Einstellungen wurden möglicherweise bereits geändert. „Widerrufen“ stellt sie wieder her. Du kannst dies über Hilfe › Problem melden auf GitHub melden.";
 "Could not save the undo history. No further changes were made." = "Der Verlauf zum Rückgängigmachen konnte nicht gespeichert werden. Es wurden keine weiteren Änderungen vorgenommen.";
@@ -562,11 +511,8 @@
 "Could not save the Dock settings." = "Die Dock-Einstellungen konnten nicht gespeichert werden.";
 "Could not restore %@ %@." = "%@ %@ konnte nicht wiederhergestellt werden.";
 "Could not restore Library visibility." = "Die Sichtbarkeit des Library-Ordners konnte nicht wiederhergestellt werden.";
-"Could not save Pro settings." = "Die Pro-Einstellungen konnten nicht gespeichert werden.";
-"Install the RemoveMacAI app first, then open it again." = "Installiere zuerst die RemoveMacAI-App und öffne sie dann erneut.";
-"Move RemoveMacAI to Applications and open it again." = "Verschiebe RemoveMacAI nach Programme und öffne es erneut.";
-"No Pro key is activated on this Mac." = "Auf diesem Mac ist kein Pro-Schlüssel aktiviert.";
-"This Pro key does not need monthly confirmation." = "Dieser Pro-Schlüssel benötigt keine monatliche Bestätigung.";
+"Install the entgeist app first, then open it again." = "Installiere zuerst die entgeist-App und öffne sie dann erneut.";
+"Move entgeist to Applications and open it again." = "Verschiebe entgeist nach Programme und öffne es erneut.";
 "GitHub is limiting requests right now. Try again in a while." = "GitHub begrenzt derzeit Anfragen. Versuche es später erneut.";
 "GitHub answered with HTTP %lld." = "GitHub hat mit HTTP %lld geantwortet.";
 "The latest release is tagged \"%@\", which isn't a version number." = "Die neueste Veröffentlichung hat das Tag „%@“, das keine Versionsnummer ist.";
@@ -600,11 +546,6 @@
 "Choose what to remove" = "Wähle, was entfernt werden soll";
 "Moves to Trash" = "Wird in den Papierkorb verschoben";
 "Deletes immediately" = "Wird sofort gelöscht";
-"Keep your Mac the way you set it." = "Dein Mac bleibt so, wie du ihn eingerichtet hast.";
-"Clear its personal records and block new entries. Pro checks again at login if macOS turns it back on." = "Löscht persönliche Einträge und blockiert neue. Pro prüft bei der Anmeldung erneut, ob macOS den Graphen wieder aktiviert hat.";
-"At login, Pro reapplies settings an update reset. Profile changes still need your approval." = "Bei der Anmeldung stellt Pro Einstellungen wieder her, die ein Update zurückgesetzt hat. Profiländerungen brauchen weiter deine Zustimmung.";
-"Turn on the Pro features you want after activation." = "Schalte nach der Aktivierung die gewünschten Pro-Funktionen ein.";
-"Monthly keys need confirmation each month. Pro pauses when overdue. No automatic online license checks." = "Monatsschlüssel müssen jeden Monat bestätigt werden. Bei Überfälligkeit pausiert Pro. Keine automatischen Online-Lizenzprüfungen.";
 
 "More tools, if you want them" = "Weitere Werkzeuge, falls du sie möchtest";
 
@@ -616,7 +557,7 @@
 
 "Cancelled. Completed changes remain. Use Undo to restore settings." = "Abgebrochen. Ausgeführte Änderungen bleiben bestehen. Nutze Rückgängig, um Einstellungen wiederherzustellen.";
 "Cancel stops the remaining steps after the current step finishes." = "Abbrechen stoppt die übrigen Schritte, sobald der aktuelle Schritt beendet ist.";
-"Quit RemoveMacAI?" = "RemoveMacAI beenden?";
+"Quit entgeist?" = "entgeist beenden?";
 "Changes are still running. Quitting can leave some steps unfinished. Completed changes remain in Undo." = "Änderungen werden noch ausgeführt. Beim Beenden können Schritte unvollständig bleiben. Ausgeführte Änderungen bleiben unter Rückgängig verfügbar.";
 "Quit" = "Beenden";
 
@@ -625,8 +566,6 @@
 "%@ of models out of %@ of storage" = "%1$@ Modelle von %2$@ Speicher";
 
 "macOS may ask for your password." = "macOS fragt möglicherweise nach deinem Passwort.";
-
-"Activation checks your key with Polar." = "Bei der Aktivierung wird dein Schlüssel bei Polar geprüft.";
 
 "Turn off its features and delete its models." = "Schalte die Funktionen aus und lösche ihre Modelle.";
 

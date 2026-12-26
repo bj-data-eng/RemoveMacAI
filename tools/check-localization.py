@@ -64,10 +64,10 @@ DATA_FIELD = re.compile(r'(?:title|detail|caveat|prompt):\s*(?:String\(localized
 NOT_UI = re.compile(r'^((?:%lld|%@)+$|https?:|/|~|com\.|io\.|group\.|[a-z0-9.\-_:]+$|[A-Z_]+$|[a-z][A-Za-z]*$|[A-Z][a-z]*[A-Z]\w*$|• $|.*\.(app|plist)$)')
 ENGINE = ["Tweaks.swift", "Catalog.swift", "Storage.swift", "BackgroundItems.swift"]
 # Words people know by their English name, used alone.
-NAMES = {"Finder", "Genmoji", "Image Playground", "Wi-Fi", "Bluetooth", "RemoveMacAI", "Apple Intelligence"}
+NAMES = {"Finder", "Genmoji", "Image Playground", "Wi-Fi", "Bluetooth", "entgeist", "Apple Intelligence"}
 
 missing = []
-files = sorted(glob.glob("Sources/removemacai/App/*.swift")) + [f"Sources/removemacai/{f}" for f in ENGINE]
+files = sorted(glob.glob("Sources/entgeist/App/*.swift")) + [f"Sources/entgeist/{f}" for f in ENGINE]
 for path in files:
     if path.endswith(("Snapshots.swift", "L10n.swift")):
         continue
@@ -87,7 +87,7 @@ for path in files:
         missing.append(f"{path}:{code.count(chr(10), 0, start) + 1}: {text!r}")
 
 # Messages built with String(localized:) anywhere else reach the window too.
-for path in sorted(glob.glob("Sources/removemacai/*.swift")):
+for path in sorted(glob.glob("Sources/entgeist/*.swift")):
     if path.split("/")[-1] in ENGINE:
         continue
     code = open(path, encoding="utf-8").read()
