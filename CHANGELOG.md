@@ -2,7 +2,7 @@
 
 entgeist starts from the source of [RemoveMacAI 1.5.0](https://github.com/omlahore/RemoveMacAI/blob/main/CHANGELOG.md).
 
-## Unreleased
+## 1.0.0
 
 - The app and the command are named entgeist, with a new icon and their own profile, settings and undo history. Undo what RemoveMacAI changed with RemoveMacAI first.
 - Every feature works without a license key. That includes stopping the personal knowledge graph, putting settings back after a macOS update, and the clean-up each Sunday.
