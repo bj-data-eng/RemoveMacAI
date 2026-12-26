@@ -278,6 +278,14 @@ final class AppModel {
 
   func isOn(_ tweak: Tweak) -> Bool { wanted.contains(tweak.id) }
 
+  /// Where the tweak's switch stands. Another profile decides for a managed one.
+  func switchIsOn(_ tweak: Tweak) -> Bool {
+    let inEffect = state(tweak) == .managed ? tweak.changes.allSatisfy(snapshot.applied) : isOn(tweak)
+    return inEffect != (tweak.feature != nil)
+  }
+
+  func setSwitch(_ tweak: Tweak, _ on: Bool) { toggle(tweak, on != (tweak.feature != nil)) }
+
   func toggle(_ tweak: Tweak, _ on: Bool) {
     guard wanted.contains(tweak.id) != on else { return }
     touched.insert(tweak.id)
@@ -328,10 +336,9 @@ final class AppModel {
 
   func pending(in group: TweakGroup) -> Int { pendingTweaks.filter { $0.tweak.group == group }.count }
 
-  /// Switches on in a group, out of the ones that can change, for the sidebar.
-  func switchedOn(in group: TweakGroup) -> (on: Int, total: Int) {
-    let tweaks = Tweaks.all.filter { $0.group == group && state($0) != .unsupported && state($0) != .managed }
-    return (tweaks.filter { wanted.contains($0.id) }.count, tweaks.count)
+  /// Tweaks chosen in a group, for the sidebar.
+  func chosenCount(in group: TweakGroup) -> Int {
+    Tweaks.all.filter { $0.group == group && state($0) != .unsupported && state($0) != .managed && isOn($0) }.count
   }
 
   func checkUpdateReset() {

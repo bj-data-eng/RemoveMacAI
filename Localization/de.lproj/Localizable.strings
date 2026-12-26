@@ -12,7 +12,6 @@
 "Turn Off" = "Ausschalten";
 "Customize" = "Anpassen";
 "Clean Up" = "Aufräumen";
-"%lld of %lld" = "%1$lld von %2$lld";
 "1 change ready" = "1 Änderung bereit";
 "Nothing has changed yet. You'll see the full list first." = "Noch hat sich nichts geändert. Du siehst zuerst die vollständige Liste.";
 "Discard" = "Verwerfen";
@@ -66,7 +65,6 @@
 
 "Choose What to Turn Off" = "Auswählen, was ausgeschaltet wird";
 "You'll see every change first." = "Du siehst jede Änderung zuerst.";
-"Turn off Apple Intelligence" = "Apple Intelligence ausschalten";
 "Switches off the features below, deletes their models and stops macOS downloading them again. Turn it back on any time and macOS re-downloads what it needs." = "Schaltet die Funktionen unten aus, löscht ihre Modelle und hindert macOS daran, sie erneut zu laden. Du kannst es jederzeit wieder einschalten, dann lädt macOS, was es braucht.";
 "Keep anything you use" = "Behalte, was du nutzt";
 "Switch on to keep" = "Einschalten, um es zu behalten";
@@ -80,9 +78,6 @@
 "Managed by another profile on this Mac." = "Wird von einem anderen Profil auf diesem Mac verwaltet.";
 "Needs macOS %lld.%lld or newer." = "Benötigt macOS %1$lld.%2$lld oder neuer.";
 "Partly applied. It stays as it is unless you switch it." = "Teilweise angewendet. Es bleibt so, bis du es umschaltest.";
-"Select All" = "Alle auswählen";
-"Select Recommended" = "Empfohlene auswählen";
-"Deselect All" = "Auswahl aufheben";
 "Select" = "Auswählen";
 "No background items from other apps." = "Keine Hintergrundobjekte anderer Apps.";
 "All users" = "Alle Benutzer";
@@ -278,7 +273,7 @@
 "Hides widgets on the desktop, including in Stage Manager." = "Blendet Widgets auf dem Schreibtisch aus, auch im Stage Manager.";
 "Turn off the play, pause and skip keys" = "Tasten für Wiedergabe, Pause und Überspringen ausschalten";
 "Turns off the service behind the media keys, so the play key can't open Music." = "Schaltet den Dienst hinter den Medientasten aus, damit die Wiedergabetaste die Musik-App nicht öffnen kann.";
-"The keys stop working in every app, including VLC and Spotify. To keep them and only stop Music opening, use Stop Music from opening instead." = "Die Tasten funktionieren in keiner App mehr, auch nicht in VLC und Spotify. Wenn du sie behalten und nur verhindern willst, dass sich die Musik-App öffnet, nimm stattdessen „Musik am Öffnen hindern“.";
+"The keys stop working in every app, including VLC and Spotify. To keep them and only stop Music opening, switch off “Music app can open” instead." = "Die Tasten funktionieren in keiner App mehr, auch nicht in VLC und Spotify. Wenn du sie behalten und nur verhindern willst, dass sich die Musik-App öffnet, schalte stattdessen „Musik-App lässt sich öffnen“ aus.";
 "Stop Music from opening, even by hand" = "Musik am Öffnen hindern, auch von Hand";
 "Disables Music's application launch entry, so an AirPod press no longer opens it. No background helper or configuration profile is installed." = "Deaktiviert den Starteintrag der Musik-App, damit ein Druck auf die AirPods sie nicht mehr öffnet. Es wird kein Hintergrundhelfer und kein Konfigurationsprofil installiert.";
 "Music won't open at all, not even when you click it, until you undo this. Reapply after a macOS update replaces Music's files." = "Die Musik-App öffnet sich gar nicht mehr, auch nicht wenn du sie anklickst, bis du das widerrufst. Wende es erneut an, nachdem ein macOS-Update die Dateien der Musik-App ersetzt hat.";
@@ -542,7 +537,6 @@
 "Open Storage" = "Speicher öffnen";
 "Turn It Off…" = "Ausschalten…";
 "AI models removed. Downloads blocked." = "KI-Modelle entfernt. Downloads blockiert.";
-"Each switch selects the action beside it. Review changes before applying them." = "Jeder Schalter wählt die Aktion daneben aus. Prüfe die Änderungen vor dem Anwenden.";
 "Choose what to remove" = "Wähle, was entfernt werden soll";
 "Moves to Trash" = "Wird in den Papierkorb verschoben";
 "Deletes immediately" = "Wird sofort gelöscht";
@@ -572,3 +566,40 @@
 "Undo restores settings" = "Widerrufen stellt Einstellungen wieder her";
 
 "The code is public on GitHub." = "Der Code ist auf GitHub öffentlich.";
+
+/* Switches: named after the feature, on while the feature is on */
+"Mac Analytics" = "Mac-Analyse";
+"Personalized ads" = "Personalisierte Werbung";
+"Improve Siri and Dictation" = "„Siri und Diktierfunktion verbessern“";
+"Improve Search" = "„Suche verbessern“";
+"Spotlight internet results" = "Internet-Ergebnisse in Spotlight";
+"Look Up suggestions" = "Nachschlagen-Vorschläge";
+"Safari search suggestions" = "Safari-Suchvorschläge";
+"Game Center" = "Game Center";
+"Click the wallpaper to show the desktop" = "Klick auf das Schreibtischbild zeigt den Schreibtisch";
+"Desktop widgets" = "Schreibtisch-Widgets";
+"Play, pause and skip keys" = "Tasten für Wiedergabe, Pause und Überspringen";
+"Music app can open" = "Musik-App lässt sich öffnen";
+"iPhone Mirroring" = "iPhone-Spiegelung";
+"Apple Music in the Music app" = "Apple Music in der Musik-App";
+"Book Store" = "Book Store";
+"Unused Apple apps in the Dock" = "Ungenutzte Apple-Apps im Dock";
+"Extension change warning" = "Warnung beim Ändern der Erweiterung";
+".DS_Store files on network drives" = ".DS_Store-Dateien auf Netzwerkvolumes";
+"Recent apps in the Dock" = "Zuletzt verwendete Apps im Dock";
+"Dock auto-hide delay" = "Verzögerung beim automatischen Ausblenden des Docks";
+"Bouncing Dock icons" = "Hüpfende Dock-Symbole";
+"Window opening animations" = "Animationen beim Öffnen von Fenstern";
+"Gaps between tiled windows" = "Abstände zwischen gekachelten Fenstern";
+"Shadows in window screenshots" = "Schatten in Fenster-Bildschirmfotos";
+"Autocorrect" = "Automatische Korrektur";
+"Smart quotes and dashes" = "Intelligente Anführungszeichen und Gedankenstriche";
+"Period on double space" = "Punkt bei doppeltem Leerzeichen";
+"Automatic capitals" = "Automatische Großbuchstaben";
+"When off: %@" = "Wenn aus: %@";
+"Choose Every Change" = "Alle Änderungen wählen";
+"Choose Recommended Changes" = "Empfohlene Änderungen wählen";
+"Choose No Changes" = "Keine Änderungen wählen";
+"A switch is on while the feature is on. Review changes before applying them." = "Ein Schalter ist an, solange die Funktion an ist. Prüfe die Änderungen vor dem Anwenden.";
+"%lld changed" = "%lld geändert";
+"%lld of %lld" = "%1$lld von %2$lld";

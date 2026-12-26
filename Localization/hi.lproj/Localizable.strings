@@ -11,7 +11,6 @@
 "Turn Off" = "बंद करें";
 "Customize" = "अपने हिसाब से चुनें";
 "Clean Up" = "सफ़ाई";
-"%lld of %lld" = "%2$lld में से %1$lld";
 "1 change ready" = "1 बदलाव तैयार है";
 "Nothing has changed yet. You'll see the full list first." = "अभी कुछ नहीं बदला है। पहले आपको पूरी सूची दिखेगी।";
 "Discard" = "चुनाव हटाएँ";
@@ -65,7 +64,6 @@
 
 "Choose What to Turn Off" = "चुनें क्या बंद करना है";
 "You'll see every change first." = "आपको हर बदलाव पहले दिखेगा।";
-"Turn off Apple Intelligence" = "Apple Intelligence बंद करें";
 "Switches off the features below, deletes their models and stops macOS downloading them again. Turn it back on any time and macOS re-downloads what it needs." = "नीचे दी गई सुविधाएँ बंद करता है, उनके मॉडल हटाता है और macOS को उन्हें फिर से डाउनलोड करने से रोकता है। कभी भी फिर से चालू करें, macOS ज़रूरी चीज़ें फिर से डाउनलोड कर लेगा।";
 "Keep anything you use" = "जो इस्तेमाल करते हैं, उसे रखें";
 "Switch on to keep" = "रखने के लिए चालू करें";
@@ -79,9 +77,6 @@
 "Managed by another profile on this Mac." = "इस Mac पर किसी दूसरी प्रोफ़ाइल द्वारा प्रबंधित।";
 "Needs macOS %lld.%lld or newer." = "macOS %1$lld.%2$lld या नया ज़रूरी है।";
 "Partly applied. It stays as it is unless you switch it." = "आंशिक रूप से लागू। जब तक आप इसे न बदलें, यह ऐसे ही रहेगा।";
-"Select All" = "सभी चुनें";
-"Select Recommended" = "सुझाए गए चुनें";
-"Deselect All" = "सभी का चुनाव हटाएँ";
 "Select" = "चुनें";
 "No background items from other apps." = "दूसरे ऐप्स का कोई बैकग्राउंड आइटम नहीं है।";
 "All users" = "सभी उपयोगकर्ता";
@@ -277,7 +272,7 @@
 "Hides widgets on the desktop, including in Stage Manager." = "डेस्कटॉप पर विजेट छिपाता है, Stage Manager में भी।";
 "Turn off the play, pause and skip keys" = "प्ले, पॉज़ और स्किप कुंजियाँ बंद करें";
 "Turns off the service behind the media keys, so the play key can't open Music." = "मीडिया कुंजियों के पीछे की सेवा बंद करता है, ताकि प्ले कुंजी Music न खोल सके।";
-"The keys stop working in every app, including VLC and Spotify. To keep them and only stop Music opening, use Stop Music from opening instead." = "कुंजियाँ हर ऐप में काम करना बंद कर देंगी, VLC और Spotify में भी। उन्हें रखकर सिर्फ़ Music का खुलना रोकने के लिए, इसके बजाय Music को खुलने से रोकें इस्तेमाल करें।";
+"The keys stop working in every app, including VLC and Spotify. To keep them and only stop Music opening, switch off “Music app can open” instead." = "ये कुंजियाँ VLC और Spotify समेत हर ऐप में काम करना बंद कर देंगी। इन्हें रखने और सिर्फ़ Music को खुलने से रोकने के लिए, इसके बजाय “Music ऐप खुल सकता है” बंद करें।";
 "Stop Music from opening, even by hand" = "Music को खुलने से रोकें, हाथ से भी";
 "Disables Music's application launch entry, so an AirPod press no longer opens it. No background helper or configuration profile is installed." = "Music की ऐप लॉन्च एंट्री बंद करता है, ताकि AirPod दबाने से वह न खुले। कोई बैकग्राउंड हेल्पर या कॉन्फ़िगरेशन प्रोफ़ाइल इंस्टॉल नहीं होती।";
 "Music won't open at all, not even when you click it, until you undo this. Reapply after a macOS update replaces Music's files." = "जब तक आप इसे पूर्ववत न करें, Music बिल्कुल नहीं खुलेगा, क्लिक करने पर भी नहीं। macOS अपडेट के Music की फ़ाइलें बदलने के बाद इसे फिर से लागू करें।";
@@ -542,7 +537,6 @@
 "Open Storage" = "स्टोरेज खोलें";
 "Turn It Off…" = "बंद करें…";
 "AI models removed. Downloads blocked." = "AI मॉडल हटाए गए। डाउनलोड रोके गए।";
-"Each switch selects the action beside it. Review changes before applying them." = "हर स्विच अपने पास की कार्रवाई चुनता है। लागू करने से पहले बदलावों की समीक्षा करें।";
 "Choose what to remove" = "चुनें कि क्या हटाना है";
 "Moves to Trash" = "ट्रैश में जाता है";
 "Deletes immediately" = "तुरंत मिटता है";
@@ -572,3 +566,40 @@
 "Undo restores settings" = "पूर्ववत करने से सेटिंग वापस आती हैं";
 
 "The code is public on GitHub." = "कोड GitHub पर सार्वजनिक है।";
+
+/* Switches: named after the feature, on while the feature is on */
+"Mac Analytics" = "Mac एनालिटिक्स";
+"Personalized ads" = "व्यक्तिगत विज्ञापन";
+"Improve Siri and Dictation" = "Siri और डिक्टेशन सुधारें";
+"Improve Search" = "खोज सुधारें";
+"Spotlight internet results" = "Spotlight के इंटरनेट परिणाम";
+"Look Up suggestions" = "Look Up सुझाव";
+"Safari search suggestions" = "Safari खोज सुझाव";
+"Game Center" = "Game Center";
+"Click the wallpaper to show the desktop" = "डेस्कटॉप दिखाने के लिए वॉलपेपर पर क्लिक";
+"Desktop widgets" = "डेस्कटॉप विजेट";
+"Play, pause and skip keys" = "प्ले, पॉज़ और स्किप कुंजियाँ";
+"Music app can open" = "Music ऐप खुल सकता है";
+"iPhone Mirroring" = "iPhone Mirroring";
+"Apple Music in the Music app" = "Music ऐप में Apple Music";
+"Book Store" = "Book Store";
+"Unused Apple apps in the Dock" = "Dock में इस्तेमाल न होने वाले Apple ऐप्स";
+"Extension change warning" = "एक्सटेंशन बदलने की चेतावनी";
+".DS_Store files on network drives" = "नेटवर्क ड्राइव पर .DS_Store फ़ाइलें";
+"Recent apps in the Dock" = "Dock में हाल के ऐप्स";
+"Dock auto-hide delay" = "Dock के अपने-आप छिपने की देरी";
+"Bouncing Dock icons" = "उछलते Dock आइकन";
+"Window opening animations" = "विंडो खुलने के एनिमेशन";
+"Gaps between tiled windows" = "टाइल की गई विंडो के बीच की जगह";
+"Shadows in window screenshots" = "विंडो स्क्रीनशॉट में परछाईं";
+"Autocorrect" = "ऑटोकरेक्ट";
+"Smart quotes and dashes" = "स्मार्ट कोट्स और डैश";
+"Period on double space" = "डबल स्पेस पर पूर्ण विराम";
+"Automatic capitals" = "अपने-आप बड़े अक्षर";
+"When off: %@" = "बंद होने पर: %@";
+"Choose Every Change" = "सभी बदलाव चुनें";
+"Choose Recommended Changes" = "सुझाए गए बदलाव चुनें";
+"Choose No Changes" = "कोई बदलाव न चुनें";
+"A switch is on while the feature is on. Review changes before applying them." = "फ़ीचर चालू रहने पर स्विच चालू रहता है। लागू करने से पहले बदलावों की समीक्षा करें।";
+"%lld changed" = "%lld बदले गए";
+"%lld of %lld" = "%2$lld में से %1$lld";

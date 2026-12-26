@@ -60,7 +60,7 @@ def literals(code):
         i += 1
 
 # In the shared engine files only these fields reach the window.
-DATA_FIELD = re.compile(r'(?:title|detail|caveat|prompt):\s*(?:String\(localized:\s*)?(?:[^"\n]*\?\s*)?$|case \.\w+: return $|isUpdater \? nil : $')
+DATA_FIELD = re.compile(r'(?:title|feature|detail|caveat|prompt):\s*(?:String\(localized:\s*)?(?:[^"\n]*\?\s*)?$|case \.\w+: return $|isUpdater \? nil : $')
 NOT_UI = re.compile(r'^((?:%lld|%@)+$|https?:|/|~|com\.|io\.|group\.|[a-z0-9.\-_:]+$|[A-Z_]+$|[a-z][A-Za-z]*$|[A-Z][a-z]*[A-Z]\w*$|• $|.*\.(app|plist)$)')
 ENGINE = ["Tweaks.swift", "Catalog.swift", "Storage.swift", "BackgroundItems.swift"]
 # Words people know by their English name, used alone.

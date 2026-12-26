@@ -8,7 +8,6 @@
 "Turn Off" = "关闭";
 "Customize" = "自定义";
 "Clean Up" = "清理";
-"%lld of %lld" = "%1$lld / %2$lld";
 "1 change ready" = "1 项更改已就绪";
 "Nothing has changed yet. You'll see the full list first." = "目前尚未进行任何更改。你会先看到完整列表。";
 "Discard" = "放弃";
@@ -62,7 +61,6 @@
 
 "Choose What to Turn Off" = "选择要关闭的内容";
 "You'll see every change first." = "你会先看到每项更改。";
-"Turn off Apple Intelligence" = "关闭 Apple Intelligence";
 "Switches off the features below, deletes their models and stops macOS downloading them again. Turn it back on any time and macOS re-downloads what it needs." = "关闭下列功能、删除它们的模型，并阻止 macOS 再次下载。你可以随时重新开启，macOS 会重新下载所需内容。";
 "Keep anything you use" = "保留你使用的功能";
 "Switch on to keep" = "开启以保留";
@@ -76,9 +74,6 @@
 "Managed by another profile on this Mac." = "由这台 Mac 上的另一个描述文件管理。";
 "Needs macOS %lld.%lld or newer." = "需要 macOS %1$lld.%2$lld 或更高版本。";
 "Partly applied. It stays as it is unless you switch it." = "已部分应用。除非你切换它，否则保持现状。";
-"Select All" = "全选";
-"Select Recommended" = "选择推荐项";
-"Deselect All" = "取消全选";
 "Select" = "选择";
 "No background items from other apps." = "没有来自其他应用的后台项目。";
 "All users" = "所有用户";
@@ -274,7 +269,7 @@
 "Hides widgets on the desktop, including in Stage Manager." = "隐藏桌面上的小组件，包括在“台前调度”中。";
 "Turn off the play, pause and skip keys" = "关闭播放、暂停和跳转按键";
 "Turns off the service behind the media keys, so the play key can't open Music." = "关闭媒体键背后的服务，这样播放键就不会打开“音乐”。";
-"The keys stop working in every app, including VLC and Spotify. To keep them and only stop Music opening, use Stop Music from opening instead." = "这些按键会在所有应用（包括 VLC 和 Spotify）中失效。若想保留它们、仅阻止打开“音乐”，请改用“阻止音乐打开”。";
+"The keys stop working in every app, including VLC and Spotify. To keep them and only stop Music opening, switch off “Music app can open” instead." = "这些按键在所有应用中都会停止工作，包括 VLC 和 Spotify。如果想保留按键，只阻止“音乐”打开，请改为关闭“‘音乐’应用可以打开”。";
 "Stop Music from opening, even by hand" = "阻止“音乐”打开，即使手动也不行";
 "Disables Music's application launch entry, so an AirPod press no longer opens it. No background helper or configuration profile is installed." = "禁用“音乐”的应用启动入口，这样按 AirPods 就不再打开它。不会安装后台助手或描述文件。";
 "Music won't open at all, not even when you click it, until you undo this. Reapply after a macOS update replaces Music's files." = "“音乐”将完全无法打开（即使点击也不行），直到你撤销此设置。macOS 更新替换“音乐”的文件后需重新应用。";
@@ -539,7 +534,6 @@
 "Open Storage" = "打开储存空间";
 "Turn It Off…" = "关闭…";
 "AI models removed. Downloads blocked." = "AI 模型已删除，下载已阻止。";
-"Each switch selects the action beside it. Review changes before applying them." = "每个开关选择旁边的操作。应用前请检查更改。";
 "Choose what to remove" = "选择要移除的项目";
 "Moves to Trash" = "移到废纸篓";
 "Deletes immediately" = "立即删除";
@@ -569,3 +563,40 @@
 "Undo restores settings" = "撤销可恢复设置";
 
 "The code is public on GitHub." = "代码在 GitHub 上公开。";
+
+/* Switches: named after the feature, on while the feature is on */
+"Mac Analytics" = "Mac 分析";
+"Personalized ads" = "个性化广告";
+"Improve Siri and Dictation" = "“改进 Siri 与听写”";
+"Improve Search" = "“改进搜索”";
+"Spotlight internet results" = "聚焦互联网结果";
+"Look Up suggestions" = "“查询”建议";
+"Safari search suggestions" = "Safari 搜索建议";
+"Game Center" = "Game Center";
+"Click the wallpaper to show the desktop" = "点击墙纸以显示桌面";
+"Desktop widgets" = "桌面小组件";
+"Play, pause and skip keys" = "播放、暂停和跳转按键";
+"Music app can open" = "“音乐”应用可以打开";
+"iPhone Mirroring" = "iPhone 镜像";
+"Apple Music in the Music app" = "“音乐”应用中的 Apple Music";
+"Book Store" = "书店";
+"Unused Apple apps in the Dock" = "程序坞中不使用的 Apple 应用";
+"Extension change warning" = "更改扩展名的警告";
+".DS_Store files on network drives" = "网络驱动器上的 .DS_Store 文件";
+"Recent apps in the Dock" = "程序坞中最近使用的应用";
+"Dock auto-hide delay" = "程序坞自动隐藏延迟";
+"Bouncing Dock icons" = "程序坞图标跳动";
+"Window opening animations" = "窗口打开动画";
+"Gaps between tiled windows" = "平铺窗口之间的间隙";
+"Shadows in window screenshots" = "窗口截图中的阴影";
+"Autocorrect" = "自动纠正";
+"Smart quotes and dashes" = "智能引号和破折号";
+"Period on double space" = "双击空格输入句号";
+"Automatic capitals" = "自动大写";
+"When off: %@" = "关闭时：%@";
+"Choose Every Change" = "选择所有更改";
+"Choose Recommended Changes" = "选择推荐的更改";
+"Choose No Changes" = "不选择任何更改";
+"A switch is on while the feature is on. Review changes before applying them." = "功能打开时，开关也处于打开状态。应用前请检查更改。";
+"%lld changed" = "%lld 项已更改";
+"%lld of %lld" = "%1$lld / %2$lld";
