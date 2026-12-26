@@ -915,6 +915,51 @@ func selfTest() -> Bool {
     model.toggle(graph, true)
     check(model.pendingTweaks.map(\.tweak.id) == [graph.id] && model.pendingTweaks.first?.apply == true,
       "anyone can choose to stop the knowledge graph")
+    let ending = ["Turn off ", "Stop ", "Hide ", "Remove ", "Skip "]
+    check(Tweaks.all.allSatisfy { tweak in !ending.contains { tweak.switchTitle.hasPrefix($0) } },
+      "a switch is named after what it controls, never after turning it off")
+    model.wanted = []
+    model.touched = []
+    let autocorrect = Tweaks.tweak("autocorrect")!, pathBar = Tweaks.tweak("path-bar")!
+    let untouched = model.switchIsOn(autocorrect) && !model.switchIsOn(pathBar)
+    model.setSwitch(autocorrect, false)
+    model.setSwitch(pathBar, true)
+    check(untouched && !model.switchIsOn(autocorrect) && model.switchIsOn(pathBar)
+      && Set(model.pendingTweaks.filter(\.apply).map(\.tweak.id)) == [autocorrect.id, pathBar.id],
+      "a switch is on while its feature is on, and moving it chooses the change")
+    model.setSwitch(autocorrect, true)
+    model.setSwitch(pathBar, false)
+    check(model.pendingTweaks.isEmpty, "moving a switch back drops the change")
+    model.states[autocorrect.id] = .managed
+    let another = Tweak(id: autocorrect.id, group: .typing, title: "", feature: "", detail: "", changes: [.service("sample")])
+    model.snapshot.disabledServices = ["sample"]
+    let heldOff = model.switchIsOn(another)
+    model.snapshot.disabledServices = []
+    check(!heldOff && model.switchIsOn(another), "a switch another profile controls shows the value of that profile")
+    model.states = Dictionary(uniqueKeysWithValues: Tweaks.all.map { ($0.id, TweakState.notApplied) })
+    model.states[autocorrect.id] = .applied
+    model.setSwitch(Tweaks.tweak("auto-capitalize")!, false)
+    check(model.changedCount(in: .typing) == 1, "the sidebar counts what is changed on this Mac, not what is chosen")
+    model.aiOff = false
+    model.aiKept = []
+    model.featureStates = ["genmoji": .on, "siri": .off, "mail": .lockedOff]
+    let reported = ["genmoji", "siri", "mail"].map(model.featureSwitchIsOn)
+    model.aiOff = true
+    model.aiKept = ["siri"]
+    check(reported == [true, false, false] && ["genmoji", "siri"].map(model.featureSwitchIsOn) == [false, true],
+      "a feature switch shows what macOS reports, and what is kept once Apple Intelligence is off")
+    model.snapshot.profile = Profile.Installed(on: true, ai: true, kept: ["genmoji"])
+    model.featureStates = ["genmoji": .off, "siri": .lockedOff]
+    model.aiOff = false
+    check(["genmoji", "siri"].map(model.featureSwitchIsOn) == [false, true],
+      "turning Apple Intelligence back on switches on what the entgeist profile holds off")
+    model.snapshot.profile = Profile.Installed()
+    model.states = [autocorrect.id: .partial, pathBar.id: .applied]
+    model.wanted = [pathBar.id]
+    model.touched = []
+    [autocorrect, pathBar, Tweaks.tweak("status-bar")!].forEach(model.putBack)
+    check(Set(model.pendingTweaks.filter { !$0.apply }.map(\.tweak.id)) == [autocorrect.id, pathBar.id] && model.pendingTweaks.count == 2,
+      "putting everything back also undoes a partly applied tweak")
   }
 
   if let local = Tweaks.all.first(where: { !$0.inProfile && $0.changes != [.knowledgeGraph] }), let profiled = Tweaks.all.first(where: { $0.inProfile }) {

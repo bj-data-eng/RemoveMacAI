@@ -132,8 +132,8 @@ struct Sidebar: View {
   }
 
   func count(_ group: TweakGroup) -> Text? {
-    let c = model.switchedOn(in: group)
-    return c.on > 0 ? Text("\(c.on) of \(c.total)") : nil
+    let count = model.changedCount(in: group)
+    return count > 0 ? Text("\(count) changed") : nil
   }
 }
 
