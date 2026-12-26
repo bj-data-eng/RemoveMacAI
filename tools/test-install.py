@@ -13,10 +13,13 @@ with tempfile.TemporaryDirectory(prefix="entgeist-installer-") as directory:
     scratch = Path(directory)
     release = scratch / "release"
     release.mkdir()
-    archive = release / "entgeist.zip"
-    subprocess.run(["/usr/bin/ditto", "-c", "-k", "--keepParent", str(app), str(archive)], check=True)
-    checksum = hashlib.sha256(archive.read_bytes()).hexdigest()
-    checksum_file = release / "entgeist.zip.sha256"
+    image = release / "entgeist.dmg"
+    contents = scratch / "contents"
+    subprocess.run(["/usr/bin/ditto", str(app), str(contents / "entgeist.app")], check=True)
+    subprocess.run(["/usr/bin/hdiutil", "create", "-volname", "entgeist", "-srcfolder", str(contents), "-format", "UDZO",
+                    "-quiet", str(image)], check=True)
+    checksum = hashlib.sha256(image.read_bytes()).hexdigest()
+    checksum_file = release / "entgeist.dmg.sha256"
     cases = ["fresh", "replace", "checksum", "signature", "running", "process-error", "move", "rollback", "symlink"]
     for case in cases:
         area = scratch / case
@@ -34,7 +37,7 @@ with tempfile.TemporaryDirectory(prefix="entgeist-installer-") as directory:
             else:
                 old.mkdir()
                 (old / "old").write_text("previous app")
-        checksum_file.write_text(("0" * 64 if case == "checksum" else checksum) + "  entgeist.zip\n")
+        checksum_file.write_text(("0" * 64 if case == "checksum" else checksum) + "  entgeist.dmg\n")
         scripts = {
             "sysctl": 'test "$*" = "-n hw.optional.arm64" || exit 1\nprintf "1\\n"\n',
             "open": 'printf "%s\\n" "$@" > "$TEST_AREA/opened"\n',
@@ -79,4 +82,10 @@ exec /bin/mv "$@"
             assert old.is_symlink(), case
         assert (area / "quit").exists() == (case == "running"), case
         print("pass installer " + case)
-print("9 installer tests passed")
+    checksum_file.write_text(checksum + "  entgeist.dmg\n")
+    version = subprocess.run([str(app / "Contents/MacOS/entgeist"), "--version"], capture_output=True, text=True, check=True).stdout
+    result = subprocess.run(["/bin/bash", str(root / "install.sh"), "version"], stdin=subprocess.DEVNULL,
+                            env=dict(os.environ, ENTGEIST_URL=release.as_uri()), capture_output=True, text=True, timeout=45)
+    assert (result.returncode, result.stdout) == (0, version), ("command", result.stdout, result.stderr)
+    print("pass installer command")
+print("10 installer tests passed")

@@ -28,7 +28,7 @@ body:
     attributes:
       label: How you installed it
       options:
-        - Downloaded the app (entgeist.zip)
+        - Downloaded the app (entgeist.dmg)
         - One-line installer
         - Built from source
     validations:

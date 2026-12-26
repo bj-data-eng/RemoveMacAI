@@ -7,6 +7,7 @@ entgeist starts from the source of [RemoveMacAI 1.5.0](https://github.com/omlaho
 - Every switch now shows whether a feature is on. Before, 29 of them named an action such as "Turn off autocorrect" and were on when the feature was off.
 - The Apple Intelligence switch is on while Apple Intelligence is on.
 - The sidebar shows how many settings are changed in a group.
+- The download is one disk image, `entgeist.dmg`. Open it and drag entgeist to Applications.
 
 ## 1.0.0
 
